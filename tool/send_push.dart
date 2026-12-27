@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,6 +12,10 @@ Map<String, Object?> pushPayload(String token) {
   };
 }
 
+bool wantsArmed(List<String> args) => args.contains('--armed');
+
+String blockingLog() => 'blocking';
+
 Future<void> main(List<String> args) async {
   final token = await _tokenFrom(args);
   if (token == null || token.isEmpty) {
@@ -19,6 +24,9 @@ Future<void> main(List<String> args) async {
     );
     stderr.writeln(
       '   or: dart run tool/send_push.dart --token-file <path>',
+    );
+    stderr.writeln(
+      'Add --armed to wait until the bench logs blocking, then send.',
     );
     exitCode = 64;
     return;
@@ -49,6 +57,10 @@ Future<void> main(List<String> args) async {
       clientEmail: clientEmail,
       privateKey: privateKey,
     );
+    if (wantsArmed(args)) {
+      stdout.writeln('armed');
+      await waitForBlockingLog();
+    }
     final client = HttpClient();
     final request = await client.postUrl(
       Uri.parse(
@@ -70,6 +82,31 @@ Future<void> main(List<String> args) async {
   } catch (_) {
     stderr.writeln('send failed');
     exitCode = 1;
+  }
+}
+
+Future<void> waitForBlockingLog({
+  Duration timeout = const Duration(seconds: 60),
+}) async {
+  final clear = await Process.run('adb', ['logcat', '-c']);
+  if (clear.exitCode != 0) {
+    throw StateError('adb logcat failed');
+  }
+  final process = await Process.start('adb', ['logcat', '-s', 'flutter:I']);
+  final found = Completer<void>();
+  final sub = process.stdout
+      .transform(utf8.decoder)
+      .transform(const LineSplitter())
+      .listen((line) {
+        if (line.contains(blockingLog()) && !found.isCompleted) {
+          found.complete();
+        }
+      });
+  try {
+    await found.future.timeout(timeout);
+  } finally {
+    await sub.cancel();
+    process.kill();
   }
 }
 

@@ -89,6 +89,15 @@ class Bench {
     while (DateTime.now().isBefore(end)) {}
   }
 
+  static const armBlockWait = Duration(seconds: 10);
+
+  static Future<void> waitBeforeArmedBlock({
+    Duration wait = armBlockWait,
+    Future<void> Function(Duration duration)? waitFor,
+  }) {
+    return (waitFor ?? Future<void>.delayed)(wait);
+  }
+
   Future<void> writeSyncDelay(Duration delay) async {
     syncDelaySeconds = delay.inSeconds;
     await delayFile.writeAsString('${delay.inSeconds}', flush: true);

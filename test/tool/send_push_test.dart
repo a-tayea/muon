@@ -13,4 +13,10 @@ void main() {
     expect(message['data'], {'bench': '1'});
     expect(message['android'], {'priority': 'HIGH'});
   });
+
+  test('armed send waits for the blocking log', () {
+    expect(wantsArmed(const ['--token', 'abc']), isFalse);
+    expect(wantsArmed(const ['--token', 'abc', '--armed']), isTrue);
+    expect(blockingLog(), 'blocking');
+  });
 }

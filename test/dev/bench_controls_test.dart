@@ -73,6 +73,17 @@ void main() {
     expect(bench.waitingCount, 0);
     notifyChat = defaultNotifyChat;
   });
+
+  test('armed block waits before the main thread is blocked', () async {
+    final waits = <Duration>[];
+    await Bench.waitBeforeArmedBlock(
+      waitFor: (duration) async {
+        waits.add(duration);
+      },
+    );
+    expect(waits, [Bench.armBlockWait]);
+    expect(Bench.armBlockWait, const Duration(seconds: 10));
+  });
 }
 
 class MemoryKeyStore implements WrappedDatabaseKeyStore {

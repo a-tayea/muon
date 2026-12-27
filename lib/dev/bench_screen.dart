@@ -10,6 +10,7 @@ import 'package:muon/dev/bench.dart';
 import 'package:muon/dev/receive_sync.dart';
 import 'package:muon/platform/notifications/chat_notifications.dart';
 import 'package:muon/platform/push/firebase_push.dart';
+import 'package:muon/platform/push/push_log.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
 import 'package:muon/platform/secure_storage/keystore_wrapped_database_key_store.dart';
@@ -138,6 +139,23 @@ class _BenchScreenState extends State<BenchScreen> {
     });
   }
 
+  Future<void> _armBlock() async {
+    for (var left = Bench.armBlockWait.inSeconds; left > 0; left--) {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _status = 'blocking in ${left}s';
+      });
+      await Bench.waitBeforeArmedBlock(wait: const Duration(seconds: 1));
+    }
+    if (!mounted) {
+      return;
+    }
+    debugPrint(blockingLog());
+    _block();
+  }
+
   Future<void> _addWaiting() async {
     await _bench!.addWaitingMessage('waiting');
     setState(() {
@@ -215,6 +233,10 @@ class _BenchScreenState extends State<BenchScreen> {
               ElevatedButton(
                 onPressed: _block,
                 child: const Text('block main thread'),
+              ),
+              ElevatedButton(
+                onPressed: _armBlock,
+                child: const Text('arm block'),
               ),
               ElevatedButton(
                 onPressed: _notifyTwice,

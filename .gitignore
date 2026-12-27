@@ -46,3 +46,22 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Local secrets. Never commit.
+/secrets/
+**/google-services.json
+**/*service-account*.json
+**/*service_account*.json
+
+# Signing keys. Never commit.
+**/key.properties
+**/*.keystore
+**/*.jks
+**/*.p12
+
+# Local settings. Copy settings.example.json to settings.json and fill it in.
+/settings.json
+
+# Plan, agent notes and the original brief stay local. Never commit.
+/docs/
+

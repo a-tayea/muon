@@ -63,6 +63,9 @@ Future<void> backgroundMain() async {
       clock: ProductionHandoffClock(),
     ),
     keys: keys,
-    sync: () => receiveAndNotifyFromOpenKeys(keys),
+    sync: () async {
+      await recordHandlerKeyOpen();
+      await receiveAndNotifyFromOpenKeys(keys);
+    },
   );
 }

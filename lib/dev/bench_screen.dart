@@ -1,12 +1,17 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:muon/data/crypto/key_database_path.dart';
 import 'package:muon/data/crypto/key_service.dart';
 import 'package:muon/dev/bench.dart';
 import 'package:muon/dev/receive_sync.dart';
 import 'package:muon/platform/notifications/chat_notifications.dart';
 import 'package:muon/platform/push/firebase_push.dart';
+import 'package:muon/domain/failures.dart';
+import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
 import 'package:muon/platform/secure_storage/keystore_wrapped_database_key_store.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -30,6 +35,7 @@ class _BenchScreenState extends State<BenchScreen> {
   Bench? _bench;
   String _status = '';
   final _blockSeconds = TextEditingController(text: '1');
+  final _syncDelaySeconds = TextEditingController(text: '0');
 
   String get _token => widget.pushToken ?? pushToken ?? '';
 
@@ -75,13 +81,28 @@ class _BenchScreenState extends State<BenchScreen> {
         keyStore: KeystoreWrappedDatabaseKeyStore(),
       ),
       serverFile: File('${support.path}${Platform.pathSeparator}fake_server.json'),
+      senderStore: _BenchSenderStore(),
     );
-    await bench.start();
+    while (true) {
+      try {
+        await bench.start();
+        break;
+      } on KeyDatabaseRefused {
+        if (mounted) {
+          setState(() => _status = 'keys busy');
+        }
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
+    }
     if (!mounted) {
       await bench.stop();
       return;
     }
     activeBench = bench;
+    syncDelayFile = bench.delayFile;
+    if (bench.delayFile.existsSync()) {
+      _syncDelaySeconds.text = bench.delayFile.readAsStringSync().trim();
+    }
     setState(() => _bench = bench);
   }
 
@@ -91,6 +112,7 @@ class _BenchScreenState extends State<BenchScreen> {
     onPushToken = null;
     onReceiveSync = null;
     _blockSeconds.dispose();
+    _syncDelaySeconds.dispose();
     final bench = _bench;
     if (widget.bench == null && bench != null) {
       if (identical(activeBench, bench)) {
@@ -113,6 +135,23 @@ class _BenchScreenState extends State<BenchScreen> {
     _bench!.blockMainThread(Duration(seconds: seconds));
     setState(() {
       _status = 'blocked ${seconds}s';
+    });
+  }
+
+  Future<void> _addWaiting() async {
+    await _bench!.addWaitingMessage('waiting');
+    setState(() {
+      _status = 'waiting ${_bench!.waitingCount}';
+    });
+  }
+
+  Future<void> _setSyncDelay() async {
+    final seconds = int.tryParse(_syncDelaySeconds.text) ?? 0;
+    final delay = Duration(seconds: seconds < 0 ? 0 : seconds);
+    syncDelay = delay;
+    await _bench!.writeSyncDelay(delay);
+    setState(() {
+      _status = 'sync delay ${delay.inSeconds}s';
     });
   }
 
@@ -151,6 +190,21 @@ class _BenchScreenState extends State<BenchScreen> {
                 onPressed: _receiveNow,
                 child: const Text('receive now'),
               ),
+              ElevatedButton(
+                onPressed: _addWaiting,
+                child: const Text('add waiting'),
+              ),
+              TextField(
+                controller: _syncDelaySeconds,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'sync delay seconds',
+                ),
+              ),
+              ElevatedButton(
+                onPressed: _setSyncDelay,
+                child: const Text('set sync delay'),
+              ),
               TextField(
                 controller: _blockSeconds,
                 keyboardType: TextInputType.number,
@@ -176,5 +230,30 @@ class _BenchScreenState extends State<BenchScreen> {
         ),
       ),
     );
+  }
+}
+
+class _BenchSenderStore implements WrappedDatabaseKeyStore {
+  _BenchSenderStore()
+    : _storage = const FlutterSecureStorage(
+        aOptions: AndroidOptions(resetOnError: false),
+      );
+
+  static const _storageKey = 'muon.bench_sender';
+
+  final FlutterSecureStorage _storage;
+
+  @override
+  Future<Uint8List?> readKey() async {
+    final stored = await _storage.read(key: _storageKey);
+    if (stored == null || stored.isEmpty) {
+      return null;
+    }
+    return Uint8List.fromList(base64Decode(stored));
+  }
+
+  @override
+  Future<void> writeKey(Uint8List key) {
+    return _storage.write(key: _storageKey, value: base64Encode(key));
   }
 }

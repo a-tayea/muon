@@ -10,6 +10,9 @@ import 'package:path_provider/path_provider.dart';
 
 Bench? activeBench;
 void Function()? onReceiveSync;
+Duration syncDelay = Duration.zero;
+Future<void> Function(Duration duration) waitForSync = Future<void>.delayed;
+File? syncDelayFile;
 
 Future<void> Function({required String chatId, required bool quiet}) notifyChat =
     defaultNotifyChat;
@@ -28,8 +31,10 @@ Future<void> receiveAndNotify([Bench? bench]) {
   final current = () async {
     if (previous != null) {
       await previous;
+      await _receiveAndNotify(bench ?? activeBench, delay: false);
+      return;
     }
-    await _receiveAndNotify(bench ?? activeBench);
+    await _receiveAndNotify(bench ?? activeBench, delay: true);
   }();
   _running = current;
   return current.whenComplete(() {
@@ -46,7 +51,15 @@ Future<void> receiveAndNotifyFromOpenKeys(KeyService keys) async {
     serverFile: File('${support.path}${Platform.pathSeparator}fake_server.json'),
   );
   await bench.loadExisting();
+  syncDelayFile = bench.delayFile;
   await receiveAndNotify(bench);
+}
+
+Future<void> recordHandlerKeyOpen() async {
+  final support = await getApplicationSupportDirectory();
+  await Bench.recordHandlerOpen(
+    File('${support.path}${Platform.pathSeparator}fake_server.json'),
+  );
 }
 
 Future<KeyService> openHandlerKeys() async {
@@ -57,9 +70,15 @@ Future<KeyService> openHandlerKeys() async {
   return keys;
 }
 
-Future<void> _receiveAndNotify(Bench? bench) async {
+Future<void> _receiveAndNotify(Bench? bench, {required bool delay}) async {
   if (bench == null) {
     return;
+  }
+  if (delay) {
+    final wait = await _currentDelay();
+    if (wait > Duration.zero) {
+      await waitForSync(wait);
+    }
   }
   var opened = 0;
   while (await bench.receiveNow() == 1) {
@@ -69,4 +88,13 @@ Future<void> _receiveAndNotify(Bench? bench) async {
     await notifyChat(chatId: 'bench', quiet: false);
   }
   onReceiveSync?.call();
+}
+
+Future<Duration> _currentDelay() async {
+  final file = syncDelayFile ?? activeBench?.delayFile;
+  if (file != null && file.existsSync()) {
+    final seconds = int.tryParse(file.readAsStringSync().trim()) ?? 0;
+    return Duration(seconds: seconds < 0 ? 0 : seconds);
+  }
+  return syncDelay;
 }

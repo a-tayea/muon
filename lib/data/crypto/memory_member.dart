@@ -5,21 +5,33 @@ import 'package:muon/data/crypto/mls_group_config.dart';
 import 'package:openmls/openmls.dart';
 
 class MemoryMember {
-  MemoryMember._(this.engine, this.signer, this.publicKey, this.name);
+  MemoryMember._(
+    this.engine,
+    this.signer,
+    this.publicKey,
+    this.name,
+    this.encryptionKey,
+  );
 
   final MlsEngine engine;
   final Uint8List signer;
   final Uint8List publicKey;
   final String name;
+  final Uint8List encryptionKey;
 
-  static Future<MemoryMember> create(String name) async {
+  static Future<MemoryMember> create(
+    String name, {
+    String dbPath = ':memory:',
+    Uint8List? encryptionKey,
+  }) async {
     await Openmls.init();
     final pair = MlsSignatureKeyPair.generate(ciphersuite: mlsCiphersuite);
     final publicKey = pair.publicKey();
+    final key = encryptionKey ?? _randomKey();
     return MemoryMember._(
       await MlsEngine.create(
-        dbPath: ':memory:',
-        encryptionKey: _randomKey(),
+        dbPath: dbPath,
+        encryptionKey: key,
       ),
       serializeSigner(
         ciphersuite: mlsCiphersuite,
@@ -28,6 +40,27 @@ class MemoryMember {
       ),
       publicKey,
       name,
+      key,
+    );
+  }
+
+  static Future<MemoryMember> restore({
+    required String name,
+    required String dbPath,
+    required Uint8List encryptionKey,
+    required Uint8List signer,
+    required Uint8List publicKey,
+  }) async {
+    await Openmls.init();
+    return MemoryMember._(
+      await MlsEngine.create(
+        dbPath: dbPath,
+        encryptionKey: encryptionKey,
+      ),
+      signer,
+      publicKey,
+      name,
+      encryptionKey,
     );
   }
 

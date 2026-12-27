@@ -37,6 +37,7 @@ class _BenchScreenState extends State<BenchScreen> {
   String _status = '';
   final _blockSeconds = TextEditingController(text: '1');
   final _syncDelaySeconds = TextEditingController(text: '0');
+  final _handoverStallSeconds = TextEditingController(text: '0');
 
   String get _token => widget.pushToken ?? pushToken ?? '';
 
@@ -114,6 +115,7 @@ class _BenchScreenState extends State<BenchScreen> {
     onReceiveSync = null;
     _blockSeconds.dispose();
     _syncDelaySeconds.dispose();
+    _handoverStallSeconds.dispose();
     final bench = _bench;
     if (widget.bench == null && bench != null) {
       if (identical(activeBench, bench)) {
@@ -173,6 +175,14 @@ class _BenchScreenState extends State<BenchScreen> {
     });
   }
 
+  void _setHandoverStall() {
+    final seconds = int.tryParse(_handoverStallSeconds.text) ?? 0;
+    handoverStall = Duration(seconds: seconds < 0 ? 0 : seconds);
+    setState(() {
+      _status = 'handover stall ${handoverStall.inSeconds}s';
+    });
+  }
+
   Future<void> _notifyTwice() async {
     await showChatNotification(chatId: 'bench', quiet: false);
     await showChatNotification(chatId: 'bench', quiet: false);
@@ -222,6 +232,17 @@ class _BenchScreenState extends State<BenchScreen> {
               ElevatedButton(
                 onPressed: _setSyncDelay,
                 child: const Text('set sync delay'),
+              ),
+              TextField(
+                controller: _handoverStallSeconds,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'stall handover seconds',
+                ),
+              ),
+              ElevatedButton(
+                onPressed: _setHandoverStall,
+                child: const Text('set handover stall'),
               ),
               TextField(
                 controller: _blockSeconds,

@@ -8,6 +8,7 @@ import 'package:muon/domain/handoff.dart';
 import 'package:muon/domain/interfaces/handoff_clock.dart';
 import 'package:muon/domain/interfaces/handoff_ports.dart';
 import 'package:muon/domain/interfaces/key_service.dart';
+import 'package:muon/platform/background/handoff_clock.dart';
 import 'package:muon/platform/background/port_sync_handoff.dart';
 
 void main() {
@@ -126,6 +127,20 @@ void main() {
     expect(await env.handler.waitUntilDone(), isTrue);
     expect(await env.handlerB.waitUntilDone(), isTrue);
     expect(syncs, 1);
+  });
+
+  test('a handover stall longer than 2 seconds is no answer', () async {
+    final env = _Env.withLiveApp();
+    env.app.acceptDelay = () => const Duration(seconds: 3);
+    await env.app.attachApp(runSync: env.appSync);
+    final handler = PortSyncHandoff(
+      nameServer: env.server,
+      clock: ProductionHandoffClock(),
+    );
+
+    expect(await handler.requestSync(), PortAttempt.noAnswer);
+    expect(env.appSyncCount, 0);
+    await env.app.detachApp();
   });
 
   test('a late done to a dead port is harmless', () async {

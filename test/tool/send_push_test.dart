@@ -21,4 +21,10 @@ void main() {
     expect(adbLogcatClearArgs(), ['-s', '94639493', 'logcat', '-c']);
     expect(adbLogcatWatchArgs(), ['-s', '94639493', 'logcat', '-s', 'flutter:I']);
   });
+
+  test('count sends several pushes after one sign-in', () {
+    expect(countFrom(const ['--token', 'abc']), 1);
+    expect(countFrom(const ['--token', 'abc', '--count', '5']), 5);
+    expect(countFrom(const ['--count', '0', '--token', 'abc']), 0);
+  });
 }

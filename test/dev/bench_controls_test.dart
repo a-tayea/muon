@@ -34,6 +34,7 @@ void main() {
 
   tearDown(() async {
     syncDelay = Duration.zero;
+    handoverStall = Duration.zero;
     waitForSync = Future<void>.delayed;
     await bench.stop();
     if (dir.existsSync()) {

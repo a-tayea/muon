@@ -14,6 +14,15 @@ Map<String, Object?> pushPayload(String token) {
 
 bool wantsArmed(List<String> args) => args.contains('--armed');
 
+int countFrom(List<String> args) {
+  for (var i = 0; i < args.length; i++) {
+    if (args[i] == '--count' && i + 1 < args.length) {
+      return int.tryParse(args[i + 1]) ?? 0;
+    }
+  }
+  return 1;
+}
+
 String blockingLog() => 'blocking';
 
 const benchDeviceId = '94639493';
@@ -30,7 +39,8 @@ List<String> adbLogcatWatchArgs() => [
 
 Future<void> main(List<String> args) async {
   final token = await _tokenFrom(args);
-  if (token == null || token.isEmpty) {
+  final count = countFrom(args);
+  if (token == null || token.isEmpty || count < 1) {
     stderr.writeln(
       'Usage: dart run tool/send_push.dart --token <token>',
     );
@@ -39,6 +49,9 @@ Future<void> main(List<String> args) async {
     );
     stderr.writeln(
       'Add --armed to wait until the bench logs blocking, then send.',
+    );
+    stderr.writeln(
+      'Add --count 5 to send five pushes after one sign-in.',
     );
     exitCode = 64;
     return;
@@ -74,23 +87,26 @@ Future<void> main(List<String> args) async {
       await waitForBlockingLog();
     }
     final client = HttpClient();
-    final request = await client.postUrl(
-      Uri.parse(
-        'https://fcm.googleapis.com/v1/projects/$projectId/messages:send',
-      ),
-    );
-    request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $accessToken');
-    request.headers.contentType = ContentType.json;
-    request.write(jsonEncode(pushPayload(token)));
-    final response = await request.close();
-    await response.drain<void>();
-    client.close();
-    if (response.statusCode >= 200 && response.statusCode < 300) {
+    for (var i = 0; i < count; i++) {
+      final request = await client.postUrl(
+        Uri.parse(
+          'https://fcm.googleapis.com/v1/projects/$projectId/messages:send',
+        ),
+      );
+      request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $accessToken');
+      request.headers.contentType = ContentType.json;
+      request.write(jsonEncode(pushPayload(token)));
+      final response = await request.close();
+      await response.drain<void>();
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        client.close();
+        stderr.writeln('send failed: ${response.statusCode}');
+        exitCode = 1;
+        return;
+      }
       stdout.writeln('sent');
-      return;
     }
-    stderr.writeln('send failed: ${response.statusCode}');
-    exitCode = 1;
+    client.close();
   } catch (_) {
     stderr.writeln('send failed');
     exitCode = 1;

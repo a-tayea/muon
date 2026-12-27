@@ -13,6 +13,7 @@ Future<void> startUp() async {
     nameServer: IsolateHandoffNameServer(),
     clock: ProductionHandoffClock(),
   );
+  handoff.acceptDelay = () => handoverStall;
   await handoff.attachApp(runSync: receiveAndNotify);
   appHandoff = handoff;
   await startPush(

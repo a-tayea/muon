@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 Bench? activeBench;
 void Function()? onReceiveSync;
 Duration syncDelay = Duration.zero;
+Duration handoverStall = Duration.zero;
 Future<void> Function(Duration duration) waitForSync = Future<void>.delayed;
 File? syncDelayFile;
 

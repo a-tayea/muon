@@ -18,5 +18,7 @@ void main() {
     expect(wantsArmed(const ['--token', 'abc']), isFalse);
     expect(wantsArmed(const ['--token', 'abc', '--armed']), isTrue);
     expect(blockingLog(), 'blocking');
+    expect(adbLogcatClearArgs(), ['-s', '94639493', 'logcat', '-c']);
+    expect(adbLogcatWatchArgs(), ['-s', '94639493', 'logcat', '-s', 'flutter:I']);
   });
 }

@@ -16,6 +16,18 @@ bool wantsArmed(List<String> args) => args.contains('--armed');
 
 String blockingLog() => 'blocking';
 
+const benchDeviceId = '94639493';
+
+List<String> adbLogcatClearArgs() => ['-s', benchDeviceId, 'logcat', '-c'];
+
+List<String> adbLogcatWatchArgs() => [
+  '-s',
+  benchDeviceId,
+  'logcat',
+  '-s',
+  'flutter:I',
+];
+
 Future<void> main(List<String> args) async {
   final token = await _tokenFrom(args);
   if (token == null || token.isEmpty) {
@@ -88,11 +100,11 @@ Future<void> main(List<String> args) async {
 Future<void> waitForBlockingLog({
   Duration timeout = const Duration(seconds: 60),
 }) async {
-  final clear = await Process.run('adb', ['logcat', '-c']);
+  final clear = await Process.run('adb', adbLogcatClearArgs());
   if (clear.exitCode != 0) {
     throw StateError('adb logcat failed');
   }
-  final process = await Process.start('adb', ['logcat', '-s', 'flutter:I']);
+  final process = await Process.start('adb', adbLogcatWatchArgs());
   final found = Completer<void>();
   final sub = process.stdout
       .transform(utf8.decoder)

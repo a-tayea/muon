@@ -1,3 +1,5 @@
+import 'package:muon/app/background.dart';
+import 'package:muon/dev/receive_sync.dart';
 import 'package:muon/platform/background/handoff_clock.dart';
 import 'package:muon/platform/background/isolate_name_server.dart';
 import 'package:muon/platform/background/port_sync_handoff.dart';
@@ -11,8 +13,11 @@ Future<void> startUp() async {
     nameServer: IsolateHandoffNameServer(),
     clock: ProductionHandoffClock(),
   );
-  await handoff.attachApp(runSync: () async {});
+  await handoff.attachApp(runSync: receiveAndNotify);
   appHandoff = handoff;
-  await startPush();
+  await startPush(
+    backgroundHandler: firebaseMessagingBackground,
+    onPush: receiveAndNotify,
+  );
   await startNotifications();
 }

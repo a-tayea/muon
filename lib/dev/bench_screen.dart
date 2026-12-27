@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:muon/data/crypto/key_database_path.dart';
 import 'package:muon/data/crypto/key_service.dart';
 import 'package:muon/dev/bench.dart';
+import 'package:muon/dev/receive_sync.dart';
 import 'package:muon/platform/notifications/chat_notifications.dart';
 import 'package:muon/platform/push/firebase_push.dart';
 import 'package:muon/platform/secure_storage/keystore_wrapped_database_key_store.dart';
@@ -47,6 +48,11 @@ class _BenchScreenState extends State<BenchScreen> {
         setState(() {});
       }
     };
+    onReceiveSync = () {
+      if (mounted) {
+        setState(() {});
+      }
+    };
     _start();
   }
 
@@ -75,6 +81,7 @@ class _BenchScreenState extends State<BenchScreen> {
       await bench.stop();
       return;
     }
+    activeBench = bench;
     setState(() => _bench = bench);
   }
 
@@ -82,9 +89,13 @@ class _BenchScreenState extends State<BenchScreen> {
   void dispose() {
     onPushReceived = null;
     onPushToken = null;
+    onReceiveSync = null;
     _blockSeconds.dispose();
     final bench = _bench;
     if (widget.bench == null && bench != null) {
+      if (identical(activeBench, bench)) {
+        activeBench = null;
+      }
       bench.stop();
     }
     super.dispose();

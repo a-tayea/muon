@@ -36,6 +36,12 @@ class Bench {
     await _createPeopleAndOneMessage();
   }
 
+  Future<void> loadExisting() async {
+    if (serverFile.existsSync()) {
+      _loadServer();
+    }
+  }
+
   Future<void> stop() async {
     await _sender?.close();
     _sender = null;

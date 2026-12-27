@@ -1,7 +1,16 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/widgets.dart';
+import 'package:muon/dev/receive_sync.dart';
+import 'package:muon/platform/push/push_log.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/handoff.dart';
 import 'package:muon/domain/interfaces/key_service.dart';
 import 'package:muon/domain/interfaces/sync_handoff.dart';
+import 'package:muon/platform/background/handoff_clock.dart';
+import 'package:muon/platform/background/isolate_name_server.dart';
+import 'package:muon/platform/background/port_sync_handoff.dart';
+import 'package:muon/platform/notifications/chat_notifications.dart';
 
 Future<void> runBackgroundSync({
   required SyncHandoff handoff,
@@ -36,6 +45,24 @@ Future<void> runBackgroundSync({
 }
 
 @pragma('vm:entry-point')
+Future<void> firebaseMessagingBackground(RemoteMessage message) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  debugPrint(pushReceivedLog());
+  await backgroundMain();
+}
+
+@pragma('vm:entry-point')
 Future<void> backgroundMain() async {
-  // Push registration arrives in M0-06. The hand-over itself is runBackgroundSync.
+  WidgetsFlutterBinding.ensureInitialized();
+  await startNotifications();
+  final keys = await openHandlerKeys();
+  await runBackgroundSync(
+    handoff: PortSyncHandoff(
+      nameServer: IsolateHandoffNameServer(),
+      clock: ProductionHandoffClock(),
+    ),
+    keys: keys,
+    sync: () => receiveAndNotifyFromOpenKeys(keys),
+  );
 }

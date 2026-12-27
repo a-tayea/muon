@@ -9,12 +9,18 @@ String? pushToken;
 int pushReceivedCount = 0;
 void Function()? onPushReceived;
 void Function()? onPushToken;
+Future<void> Function()? onForegroundPush;
 
-Future<void> startPush() async {
+Future<void> startPush({
+  required BackgroundMessageHandler backgroundHandler,
+  Future<void> Function()? onPush,
+}) async {
+  onForegroundPush = onPush;
   await Firebase.initializeApp();
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackground);
+  FirebaseMessaging.onBackgroundMessage(backgroundHandler);
   FirebaseMessaging.onMessage.listen((_) {
     notePushReceived();
+    onForegroundPush?.call();
   });
 
   final registered = Completer<String>();
@@ -33,10 +39,4 @@ void notePushReceived() {
   pushReceivedCount++;
   debugPrint(pushReceivedLog());
   onPushReceived?.call();
-}
-
-@pragma('vm:entry-point')
-Future<void> firebaseMessagingBackground(RemoteMessage message) async {
-  await Firebase.initializeApp();
-  debugPrint(pushReceivedLog());
 }

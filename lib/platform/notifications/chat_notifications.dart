@@ -31,7 +31,6 @@ Future<void> showChatNotification({
   if (!_ready) {
     await startNotifications();
   }
-  await requestNotificationPermission();
   final channel = quiet ? quietMessagesChannel : messagesChannel;
   await _plugin.show(
     id: notificationIdForChat(chatId),

@@ -20,4 +20,5 @@ Future<void> startUp() async {
     onPush: receiveAndNotify,
   );
   await startNotifications();
+  await requestNotificationPermission();
 }

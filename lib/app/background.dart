@@ -20,7 +20,14 @@ Future<void> runBackgroundSync({
   Future<bool> tryPort() async {
     final attempt = await handoff.requestSync();
     if (attempt == PortAttempt.accepted) {
-      await handoff.waitUntilDone();
+      final started = DateTime.now();
+      final finished = await handoff.waitUntilDone();
+      debugPrint(
+        handlerDoneLog(
+          finished: finished,
+          seconds: DateTime.now().difference(started).inSeconds,
+        ),
+      );
       return true;
     }
     return false;

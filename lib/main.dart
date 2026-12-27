@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'package:muon/app/start_up.dart';
 import 'package:muon/dev/bench_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await startUp();
   runApp(const MuonApp());
 }
 

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:muon/data/crypto/mls_group_config.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/key_service.dart';
 import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
@@ -17,6 +18,8 @@ class MlsKeyService implements KeyService {
   final WrappedDatabaseKeyStore keyStore;
 
   MlsEngine? _engine;
+  Uint8List? _signer;
+  Uint8List? _publicKey;
   Future<void> _tail = Future<void>.value();
 
   @override
@@ -47,6 +50,43 @@ class MlsKeyService implements KeyService {
     });
   }
 
+  @override
+  Future<Uint8List> createKeyPackage() {
+    return enqueue(() async {
+      _ensureIdentity();
+      final created = await _engine!.createKeyPackage(
+        ciphersuite: mlsCiphersuite,
+        signerBytes: _signer!,
+        credentialIdentity: 'local'.codeUnits,
+        signerPublicKey: _publicKey!,
+      );
+      return created.keyPackageBytes;
+    });
+  }
+
+  @override
+  Future<void> joinGroup(List<int> welcomeBytes) {
+    return enqueue(() async {
+      await _engine!.joinGroupFromWelcome(
+        config: muonMlsGroupConfig(),
+        welcomeBytes: welcomeBytes,
+      );
+    });
+  }
+
+  void _ensureIdentity() {
+    if (_signer != null) {
+      return;
+    }
+    final pair = MlsSignatureKeyPair.generate(ciphersuite: mlsCiphersuite);
+    _publicKey = pair.publicKey();
+    _signer = serializeSigner(
+      ciphersuite: mlsCiphersuite,
+      privateKey: pair.privateKey(),
+      publicKey: _publicKey!,
+    );
+  }
+
   Future<void> _openUnlocked() async {
     if (_engine != null) {
       throw const KeyDatabaseRefused();
@@ -66,6 +106,8 @@ class MlsKeyService implements KeyService {
   Future<void> _closeUnlocked() async {
     final engine = _engine;
     _engine = null;
+    _signer = null;
+    _publicKey = null;
     if (engine != null) {
       await engine.close();
     }

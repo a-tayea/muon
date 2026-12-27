@@ -289,6 +289,16 @@ class FakeKeyService implements KeyService {
   }) {
     throw UnimplementedError();
   }
+
+  @override
+  Future<Uint8List> createKeyPackage() {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> joinGroup(List<int> welcomeBytes) {
+    throw UnimplementedError();
+  }
 }
 
 class MemoryNameServer implements HandoffNameServer {

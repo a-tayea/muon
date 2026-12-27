@@ -11,4 +11,8 @@ abstract class KeyService {
     required List<int> groupId,
     required List<int> messageBytes,
   });
+
+  Future<Uint8List> createKeyPackage();
+
+  Future<void> joinGroup(List<int> welcomeBytes);
 }

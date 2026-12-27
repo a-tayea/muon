@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:muon/data/crypto/key_database_path.dart';
 import 'package:muon/data/crypto/key_service.dart';
 import 'package:muon/dev/bench.dart';
+import 'package:muon/platform/notifications/chat_notifications.dart';
 import 'package:muon/platform/push/firebase_push.dart';
 import 'package:muon/platform/secure_storage/keystore_wrapped_database_key_store.dart';
 import 'package:path_provider/path_provider.dart';
@@ -104,6 +105,21 @@ class _BenchScreenState extends State<BenchScreen> {
     });
   }
 
+  Future<void> _notifyTwice() async {
+    await showChatNotification(chatId: 'bench', quiet: false);
+    await showChatNotification(chatId: 'bench', quiet: false);
+    setState(() {
+      _status = 'notified twice';
+    });
+  }
+
+  Future<void> _notifyQuiet() async {
+    await showChatNotification(chatId: 'bench-quiet', quiet: true);
+    setState(() {
+      _status = 'quiet notified';
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final bench = _bench;
@@ -134,6 +150,14 @@ class _BenchScreenState extends State<BenchScreen> {
               ElevatedButton(
                 onPressed: _block,
                 child: const Text('block main thread'),
+              ),
+              ElevatedButton(
+                onPressed: _notifyTwice,
+                child: const Text('notify twice'),
+              ),
+              ElevatedButton(
+                onPressed: _notifyQuiet,
+                child: const Text('notify quiet'),
               ),
             ] else if (_status.isNotEmpty)
               Text(_status),

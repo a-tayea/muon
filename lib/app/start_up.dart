@@ -1,4 +1,5 @@
 import 'package:muon/app/background.dart';
+import 'package:muon/design/strings.dart';
 import 'package:muon/platform/background/handoff_clock.dart';
 import 'package:muon/platform/background/isolate_name_server.dart';
 import 'package:muon/platform/background/port_sync_handoff.dart';
@@ -17,6 +18,10 @@ Future<void> startUp() async {
   await startPush(
     backgroundHandler: firebaseMessagingBackground,
   );
-  await startNotifications();
+  await startNotifications(
+    newMessageText: Strings.newMessage,
+    messagesChannelName: Strings.messagesChannelName,
+    quietMessagesChannelName: Strings.quietMessagesChannelName,
+  );
   await requestNotificationPermission();
 }

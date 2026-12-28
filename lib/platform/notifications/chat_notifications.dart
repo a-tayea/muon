@@ -3,18 +3,29 @@ import 'package:muon/platform/notifications/notification_channels.dart';
 
 final _plugin = FlutterLocalNotificationsPlugin();
 var _ready = false;
+String? _newMessageText;
+AndroidNotificationChannel? _messagesChannel;
+AndroidNotificationChannel? _quietMessagesChannel;
 
 int notificationIdForChat(String chatId) => chatId.hashCode & 0x7fffffff;
 
-Future<void> startNotifications() async {
+Future<void> startNotifications({
+  required String newMessageText,
+  required String messagesChannelName,
+  required String quietMessagesChannelName,
+}) async {
+  _newMessageText = newMessageText;
+  _messagesChannel = messagesChannel(messagesChannelName);
+  _quietMessagesChannel = quietMessagesChannel(quietMessagesChannelName);
+
   const settings = InitializationSettings(
     android: AndroidInitializationSettings('@mipmap/ic_launcher'),
   );
   await _plugin.initialize(settings: settings);
   final android = _plugin.resolvePlatformSpecificImplementation<
       AndroidFlutterLocalNotificationsPlugin>();
-  await android?.createNotificationChannel(messagesChannel);
-  await android?.createNotificationChannel(quietMessagesChannel);
+  await android?.createNotificationChannel(_messagesChannel!);
+  await android?.createNotificationChannel(_quietMessagesChannel!);
   _ready = true;
 }
 
@@ -29,13 +40,14 @@ Future<void> showChatNotification({
   required bool quiet,
 }) async {
   if (!_ready) {
-    await startNotifications();
+    throw StateError('Notifications are not started.');
   }
-  final channel = quiet ? quietMessagesChannel : messagesChannel;
+  final channel = quiet ? _quietMessagesChannel! : _messagesChannel!;
+  final text = _newMessageText!;
   await _plugin.show(
     id: notificationIdForChat(chatId),
-    title: notificationTitle,
-    body: notificationBody,
+    title: text,
+    body: text,
     notificationDetails: NotificationDetails(
       android: AndroidNotificationDetails(
         channel.id,
@@ -46,7 +58,7 @@ Future<void> showChatNotification({
         playSound: channel.playSound,
         enableVibration: channel.enableVibration,
         visibility: NotificationVisibility.public,
-        ticker: lockScreenText,
+        ticker: text,
       ),
     ),
   );

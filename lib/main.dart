@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:muon/app/start_up.dart';
+import 'package:muon/design/strings.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,6 +15,7 @@ class MuonApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
+      title: Strings.appName,
       home: Scaffold(),
     );
   }

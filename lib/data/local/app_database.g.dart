@@ -5198,6 +5198,5183 @@ class BlocksCompanion extends UpdateCompanion<BlockRow> {
   }
 }
 
+class $ChatsTable extends Chats with TableInfo<$ChatsTable, ChatRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ChatsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _peerProfileKeyMeta = const VerificationMeta(
+    'peerProfileKey',
+  );
+  @override
+  late final GeneratedColumn<String> peerProfileKey = GeneratedColumn<String>(
+    'peer_profile_key',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _circleIdMeta = const VerificationMeta(
+    'circleId',
+  );
+  @override
+  late final GeneratedColumn<String> circleId = GeneratedColumn<String>(
+    'circle_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES circles (id)',
+    ),
+  );
+  static const VerificationMeta _placeMeta = const VerificationMeta('place');
+  @override
+  late final GeneratedColumn<String> place = GeneratedColumn<String>(
+    'place',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _photoPathMeta = const VerificationMeta(
+    'photoPath',
+  );
+  @override
+  late final GeneratedColumn<String> photoPath = GeneratedColumn<String>(
+    'photo_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _allowVoiceMeta = const VerificationMeta(
+    'allowVoice',
+  );
+  @override
+  late final GeneratedColumn<bool> allowVoice = GeneratedColumn<bool>(
+    'allow_voice',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("allow_voice" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _allowImageMeta = const VerificationMeta(
+    'allowImage',
+  );
+  @override
+  late final GeneratedColumn<bool> allowImage = GeneratedColumn<bool>(
+    'allow_image',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("allow_image" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _allowFileMeta = const VerificationMeta(
+    'allowFile',
+  );
+  @override
+  late final GeneratedColumn<bool> allowFile = GeneratedColumn<bool>(
+    'allow_file',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("allow_file" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _myTagMeta = const VerificationMeta('myTag');
+  @override
+  late final GeneratedColumn<String> myTag = GeneratedColumn<String>(
+    'my_tag',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _myRoleMeta = const VerificationMeta('myRole');
+  @override
+  late final GeneratedColumn<String> myRole = GeneratedColumn<String>(
+    'my_role',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _hideMyUsernameMeta = const VerificationMeta(
+    'hideMyUsername',
+  );
+  @override
+  late final GeneratedColumn<bool> hideMyUsername = GeneratedColumn<bool>(
+    'hide_my_username',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("hide_my_username" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _isVisibleMeta = const VerificationMeta(
+    'isVisible',
+  );
+  @override
+  late final GeneratedColumn<bool> isVisible = GeneratedColumn<bool>(
+    'is_visible',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_visible" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sendBlockedMeta = const VerificationMeta(
+    'sendBlocked',
+  );
+  @override
+  late final GeneratedColumn<String> sendBlocked = GeneratedColumn<String>(
+    'send_blocked',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastMessageIdMeta = const VerificationMeta(
+    'lastMessageId',
+  );
+  @override
+  late final GeneratedColumn<String> lastMessageId = GeneratedColumn<String>(
+    'last_message_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastActivityAtMeta = const VerificationMeta(
+    'lastActivityAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastActivityAt =
+      GeneratedColumn<DateTime>(
+        'last_activity_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _unreadCountMeta = const VerificationMeta(
+    'unreadCount',
+  );
+  @override
+  late final GeneratedColumn<int> unreadCount = GeneratedColumn<int>(
+    'unread_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _draftMeta = const VerificationMeta('draft');
+  @override
+  late final GeneratedColumn<String> draft = GeneratedColumn<String>(
+    'draft',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    peerProfileKey,
+    circleId,
+    place,
+    title,
+    photoPath,
+    allowVoice,
+    allowImage,
+    allowFile,
+    myTag,
+    myRole,
+    hideMyUsername,
+    isVisible,
+    state,
+    sendBlocked,
+    lastMessageId,
+    lastActivityAt,
+    unreadCount,
+    draft,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'chats';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ChatRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('peer_profile_key')) {
+      context.handle(
+        _peerProfileKeyMeta,
+        peerProfileKey.isAcceptableOrUnknown(
+          data['peer_profile_key']!,
+          _peerProfileKeyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('circle_id')) {
+      context.handle(
+        _circleIdMeta,
+        circleId.isAcceptableOrUnknown(data['circle_id']!, _circleIdMeta),
+      );
+    }
+    if (data.containsKey('place')) {
+      context.handle(
+        _placeMeta,
+        place.isAcceptableOrUnknown(data['place']!, _placeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_placeMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    if (data.containsKey('photo_path')) {
+      context.handle(
+        _photoPathMeta,
+        photoPath.isAcceptableOrUnknown(data['photo_path']!, _photoPathMeta),
+      );
+    }
+    if (data.containsKey('allow_voice')) {
+      context.handle(
+        _allowVoiceMeta,
+        allowVoice.isAcceptableOrUnknown(data['allow_voice']!, _allowVoiceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_allowVoiceMeta);
+    }
+    if (data.containsKey('allow_image')) {
+      context.handle(
+        _allowImageMeta,
+        allowImage.isAcceptableOrUnknown(data['allow_image']!, _allowImageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_allowImageMeta);
+    }
+    if (data.containsKey('allow_file')) {
+      context.handle(
+        _allowFileMeta,
+        allowFile.isAcceptableOrUnknown(data['allow_file']!, _allowFileMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_allowFileMeta);
+    }
+    if (data.containsKey('my_tag')) {
+      context.handle(
+        _myTagMeta,
+        myTag.isAcceptableOrUnknown(data['my_tag']!, _myTagMeta),
+      );
+    }
+    if (data.containsKey('my_role')) {
+      context.handle(
+        _myRoleMeta,
+        myRole.isAcceptableOrUnknown(data['my_role']!, _myRoleMeta),
+      );
+    }
+    if (data.containsKey('hide_my_username')) {
+      context.handle(
+        _hideMyUsernameMeta,
+        hideMyUsername.isAcceptableOrUnknown(
+          data['hide_my_username']!,
+          _hideMyUsernameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_hideMyUsernameMeta);
+    }
+    if (data.containsKey('is_visible')) {
+      context.handle(
+        _isVisibleMeta,
+        isVisible.isAcceptableOrUnknown(data['is_visible']!, _isVisibleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_isVisibleMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('send_blocked')) {
+      context.handle(
+        _sendBlockedMeta,
+        sendBlocked.isAcceptableOrUnknown(
+          data['send_blocked']!,
+          _sendBlockedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_message_id')) {
+      context.handle(
+        _lastMessageIdMeta,
+        lastMessageId.isAcceptableOrUnknown(
+          data['last_message_id']!,
+          _lastMessageIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_activity_at')) {
+      context.handle(
+        _lastActivityAtMeta,
+        lastActivityAt.isAcceptableOrUnknown(
+          data['last_activity_at']!,
+          _lastActivityAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('unread_count')) {
+      context.handle(
+        _unreadCountMeta,
+        unreadCount.isAcceptableOrUnknown(
+          data['unread_count']!,
+          _unreadCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_unreadCountMeta);
+    }
+    if (data.containsKey('draft')) {
+      context.handle(
+        _draftMeta,
+        draft.isAcceptableOrUnknown(data['draft']!, _draftMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ChatRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ChatRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      peerProfileKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}peer_profile_key'],
+      ),
+      circleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}circle_id'],
+      ),
+      place: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}place'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      ),
+      photoPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}photo_path'],
+      ),
+      allowVoice: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}allow_voice'],
+      )!,
+      allowImage: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}allow_image'],
+      )!,
+      allowFile: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}allow_file'],
+      )!,
+      myTag: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}my_tag'],
+      ),
+      myRole: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}my_role'],
+      ),
+      hideMyUsername: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}hide_my_username'],
+      )!,
+      isVisible: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_visible'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      sendBlocked: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}send_blocked'],
+      ),
+      lastMessageId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_message_id'],
+      ),
+      lastActivityAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_activity_at'],
+      ),
+      unreadCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unread_count'],
+      )!,
+      draft: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}draft'],
+      ),
+    );
+  }
+
+  @override
+  $ChatsTable createAlias(String alias) {
+    return $ChatsTable(attachedDatabase, alias);
+  }
+}
+
+class ChatRow extends DataClass implements Insertable<ChatRow> {
+  final String id;
+  final String kind;
+  final String? peerProfileKey;
+  final String? circleId;
+  final String place;
+  final String? title;
+  final String? photoPath;
+  final bool allowVoice;
+  final bool allowImage;
+  final bool allowFile;
+  final String? myTag;
+  final String? myRole;
+  final bool hideMyUsername;
+  final bool isVisible;
+  final String state;
+  final String? sendBlocked;
+  final String? lastMessageId;
+  final DateTime? lastActivityAt;
+  final int unreadCount;
+  final String? draft;
+  const ChatRow({
+    required this.id,
+    required this.kind,
+    this.peerProfileKey,
+    this.circleId,
+    required this.place,
+    this.title,
+    this.photoPath,
+    required this.allowVoice,
+    required this.allowImage,
+    required this.allowFile,
+    this.myTag,
+    this.myRole,
+    required this.hideMyUsername,
+    required this.isVisible,
+    required this.state,
+    this.sendBlocked,
+    this.lastMessageId,
+    this.lastActivityAt,
+    required this.unreadCount,
+    this.draft,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || peerProfileKey != null) {
+      map['peer_profile_key'] = Variable<String>(peerProfileKey);
+    }
+    if (!nullToAbsent || circleId != null) {
+      map['circle_id'] = Variable<String>(circleId);
+    }
+    map['place'] = Variable<String>(place);
+    if (!nullToAbsent || title != null) {
+      map['title'] = Variable<String>(title);
+    }
+    if (!nullToAbsent || photoPath != null) {
+      map['photo_path'] = Variable<String>(photoPath);
+    }
+    map['allow_voice'] = Variable<bool>(allowVoice);
+    map['allow_image'] = Variable<bool>(allowImage);
+    map['allow_file'] = Variable<bool>(allowFile);
+    if (!nullToAbsent || myTag != null) {
+      map['my_tag'] = Variable<String>(myTag);
+    }
+    if (!nullToAbsent || myRole != null) {
+      map['my_role'] = Variable<String>(myRole);
+    }
+    map['hide_my_username'] = Variable<bool>(hideMyUsername);
+    map['is_visible'] = Variable<bool>(isVisible);
+    map['state'] = Variable<String>(state);
+    if (!nullToAbsent || sendBlocked != null) {
+      map['send_blocked'] = Variable<String>(sendBlocked);
+    }
+    if (!nullToAbsent || lastMessageId != null) {
+      map['last_message_id'] = Variable<String>(lastMessageId);
+    }
+    if (!nullToAbsent || lastActivityAt != null) {
+      map['last_activity_at'] = Variable<DateTime>(lastActivityAt);
+    }
+    map['unread_count'] = Variable<int>(unreadCount);
+    if (!nullToAbsent || draft != null) {
+      map['draft'] = Variable<String>(draft);
+    }
+    return map;
+  }
+
+  ChatsCompanion toCompanion(bool nullToAbsent) {
+    return ChatsCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      peerProfileKey: peerProfileKey == null && nullToAbsent
+          ? const Value.absent()
+          : Value(peerProfileKey),
+      circleId: circleId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(circleId),
+      place: Value(place),
+      title: title == null && nullToAbsent
+          ? const Value.absent()
+          : Value(title),
+      photoPath: photoPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(photoPath),
+      allowVoice: Value(allowVoice),
+      allowImage: Value(allowImage),
+      allowFile: Value(allowFile),
+      myTag: myTag == null && nullToAbsent
+          ? const Value.absent()
+          : Value(myTag),
+      myRole: myRole == null && nullToAbsent
+          ? const Value.absent()
+          : Value(myRole),
+      hideMyUsername: Value(hideMyUsername),
+      isVisible: Value(isVisible),
+      state: Value(state),
+      sendBlocked: sendBlocked == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sendBlocked),
+      lastMessageId: lastMessageId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastMessageId),
+      lastActivityAt: lastActivityAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastActivityAt),
+      unreadCount: Value(unreadCount),
+      draft: draft == null && nullToAbsent
+          ? const Value.absent()
+          : Value(draft),
+    );
+  }
+
+  factory ChatRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ChatRow(
+      id: serializer.fromJson<String>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      peerProfileKey: serializer.fromJson<String?>(json['peerProfileKey']),
+      circleId: serializer.fromJson<String?>(json['circleId']),
+      place: serializer.fromJson<String>(json['place']),
+      title: serializer.fromJson<String?>(json['title']),
+      photoPath: serializer.fromJson<String?>(json['photoPath']),
+      allowVoice: serializer.fromJson<bool>(json['allowVoice']),
+      allowImage: serializer.fromJson<bool>(json['allowImage']),
+      allowFile: serializer.fromJson<bool>(json['allowFile']),
+      myTag: serializer.fromJson<String?>(json['myTag']),
+      myRole: serializer.fromJson<String?>(json['myRole']),
+      hideMyUsername: serializer.fromJson<bool>(json['hideMyUsername']),
+      isVisible: serializer.fromJson<bool>(json['isVisible']),
+      state: serializer.fromJson<String>(json['state']),
+      sendBlocked: serializer.fromJson<String?>(json['sendBlocked']),
+      lastMessageId: serializer.fromJson<String?>(json['lastMessageId']),
+      lastActivityAt: serializer.fromJson<DateTime?>(json['lastActivityAt']),
+      unreadCount: serializer.fromJson<int>(json['unreadCount']),
+      draft: serializer.fromJson<String?>(json['draft']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'kind': serializer.toJson<String>(kind),
+      'peerProfileKey': serializer.toJson<String?>(peerProfileKey),
+      'circleId': serializer.toJson<String?>(circleId),
+      'place': serializer.toJson<String>(place),
+      'title': serializer.toJson<String?>(title),
+      'photoPath': serializer.toJson<String?>(photoPath),
+      'allowVoice': serializer.toJson<bool>(allowVoice),
+      'allowImage': serializer.toJson<bool>(allowImage),
+      'allowFile': serializer.toJson<bool>(allowFile),
+      'myTag': serializer.toJson<String?>(myTag),
+      'myRole': serializer.toJson<String?>(myRole),
+      'hideMyUsername': serializer.toJson<bool>(hideMyUsername),
+      'isVisible': serializer.toJson<bool>(isVisible),
+      'state': serializer.toJson<String>(state),
+      'sendBlocked': serializer.toJson<String?>(sendBlocked),
+      'lastMessageId': serializer.toJson<String?>(lastMessageId),
+      'lastActivityAt': serializer.toJson<DateTime?>(lastActivityAt),
+      'unreadCount': serializer.toJson<int>(unreadCount),
+      'draft': serializer.toJson<String?>(draft),
+    };
+  }
+
+  ChatRow copyWith({
+    String? id,
+    String? kind,
+    Value<String?> peerProfileKey = const Value.absent(),
+    Value<String?> circleId = const Value.absent(),
+    String? place,
+    Value<String?> title = const Value.absent(),
+    Value<String?> photoPath = const Value.absent(),
+    bool? allowVoice,
+    bool? allowImage,
+    bool? allowFile,
+    Value<String?> myTag = const Value.absent(),
+    Value<String?> myRole = const Value.absent(),
+    bool? hideMyUsername,
+    bool? isVisible,
+    String? state,
+    Value<String?> sendBlocked = const Value.absent(),
+    Value<String?> lastMessageId = const Value.absent(),
+    Value<DateTime?> lastActivityAt = const Value.absent(),
+    int? unreadCount,
+    Value<String?> draft = const Value.absent(),
+  }) => ChatRow(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    peerProfileKey: peerProfileKey.present
+        ? peerProfileKey.value
+        : this.peerProfileKey,
+    circleId: circleId.present ? circleId.value : this.circleId,
+    place: place ?? this.place,
+    title: title.present ? title.value : this.title,
+    photoPath: photoPath.present ? photoPath.value : this.photoPath,
+    allowVoice: allowVoice ?? this.allowVoice,
+    allowImage: allowImage ?? this.allowImage,
+    allowFile: allowFile ?? this.allowFile,
+    myTag: myTag.present ? myTag.value : this.myTag,
+    myRole: myRole.present ? myRole.value : this.myRole,
+    hideMyUsername: hideMyUsername ?? this.hideMyUsername,
+    isVisible: isVisible ?? this.isVisible,
+    state: state ?? this.state,
+    sendBlocked: sendBlocked.present ? sendBlocked.value : this.sendBlocked,
+    lastMessageId: lastMessageId.present
+        ? lastMessageId.value
+        : this.lastMessageId,
+    lastActivityAt: lastActivityAt.present
+        ? lastActivityAt.value
+        : this.lastActivityAt,
+    unreadCount: unreadCount ?? this.unreadCount,
+    draft: draft.present ? draft.value : this.draft,
+  );
+  ChatRow copyWithCompanion(ChatsCompanion data) {
+    return ChatRow(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      peerProfileKey: data.peerProfileKey.present
+          ? data.peerProfileKey.value
+          : this.peerProfileKey,
+      circleId: data.circleId.present ? data.circleId.value : this.circleId,
+      place: data.place.present ? data.place.value : this.place,
+      title: data.title.present ? data.title.value : this.title,
+      photoPath: data.photoPath.present ? data.photoPath.value : this.photoPath,
+      allowVoice: data.allowVoice.present
+          ? data.allowVoice.value
+          : this.allowVoice,
+      allowImage: data.allowImage.present
+          ? data.allowImage.value
+          : this.allowImage,
+      allowFile: data.allowFile.present ? data.allowFile.value : this.allowFile,
+      myTag: data.myTag.present ? data.myTag.value : this.myTag,
+      myRole: data.myRole.present ? data.myRole.value : this.myRole,
+      hideMyUsername: data.hideMyUsername.present
+          ? data.hideMyUsername.value
+          : this.hideMyUsername,
+      isVisible: data.isVisible.present ? data.isVisible.value : this.isVisible,
+      state: data.state.present ? data.state.value : this.state,
+      sendBlocked: data.sendBlocked.present
+          ? data.sendBlocked.value
+          : this.sendBlocked,
+      lastMessageId: data.lastMessageId.present
+          ? data.lastMessageId.value
+          : this.lastMessageId,
+      lastActivityAt: data.lastActivityAt.present
+          ? data.lastActivityAt.value
+          : this.lastActivityAt,
+      unreadCount: data.unreadCount.present
+          ? data.unreadCount.value
+          : this.unreadCount,
+      draft: data.draft.present ? data.draft.value : this.draft,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ChatRow(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('peerProfileKey: $peerProfileKey, ')
+          ..write('circleId: $circleId, ')
+          ..write('place: $place, ')
+          ..write('title: $title, ')
+          ..write('photoPath: $photoPath, ')
+          ..write('allowVoice: $allowVoice, ')
+          ..write('allowImage: $allowImage, ')
+          ..write('allowFile: $allowFile, ')
+          ..write('myTag: $myTag, ')
+          ..write('myRole: $myRole, ')
+          ..write('hideMyUsername: $hideMyUsername, ')
+          ..write('isVisible: $isVisible, ')
+          ..write('state: $state, ')
+          ..write('sendBlocked: $sendBlocked, ')
+          ..write('lastMessageId: $lastMessageId, ')
+          ..write('lastActivityAt: $lastActivityAt, ')
+          ..write('unreadCount: $unreadCount, ')
+          ..write('draft: $draft')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    kind,
+    peerProfileKey,
+    circleId,
+    place,
+    title,
+    photoPath,
+    allowVoice,
+    allowImage,
+    allowFile,
+    myTag,
+    myRole,
+    hideMyUsername,
+    isVisible,
+    state,
+    sendBlocked,
+    lastMessageId,
+    lastActivityAt,
+    unreadCount,
+    draft,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ChatRow &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.peerProfileKey == this.peerProfileKey &&
+          other.circleId == this.circleId &&
+          other.place == this.place &&
+          other.title == this.title &&
+          other.photoPath == this.photoPath &&
+          other.allowVoice == this.allowVoice &&
+          other.allowImage == this.allowImage &&
+          other.allowFile == this.allowFile &&
+          other.myTag == this.myTag &&
+          other.myRole == this.myRole &&
+          other.hideMyUsername == this.hideMyUsername &&
+          other.isVisible == this.isVisible &&
+          other.state == this.state &&
+          other.sendBlocked == this.sendBlocked &&
+          other.lastMessageId == this.lastMessageId &&
+          other.lastActivityAt == this.lastActivityAt &&
+          other.unreadCount == this.unreadCount &&
+          other.draft == this.draft);
+}
+
+class ChatsCompanion extends UpdateCompanion<ChatRow> {
+  final Value<String> id;
+  final Value<String> kind;
+  final Value<String?> peerProfileKey;
+  final Value<String?> circleId;
+  final Value<String> place;
+  final Value<String?> title;
+  final Value<String?> photoPath;
+  final Value<bool> allowVoice;
+  final Value<bool> allowImage;
+  final Value<bool> allowFile;
+  final Value<String?> myTag;
+  final Value<String?> myRole;
+  final Value<bool> hideMyUsername;
+  final Value<bool> isVisible;
+  final Value<String> state;
+  final Value<String?> sendBlocked;
+  final Value<String?> lastMessageId;
+  final Value<DateTime?> lastActivityAt;
+  final Value<int> unreadCount;
+  final Value<String?> draft;
+  final Value<int> rowid;
+  const ChatsCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.peerProfileKey = const Value.absent(),
+    this.circleId = const Value.absent(),
+    this.place = const Value.absent(),
+    this.title = const Value.absent(),
+    this.photoPath = const Value.absent(),
+    this.allowVoice = const Value.absent(),
+    this.allowImage = const Value.absent(),
+    this.allowFile = const Value.absent(),
+    this.myTag = const Value.absent(),
+    this.myRole = const Value.absent(),
+    this.hideMyUsername = const Value.absent(),
+    this.isVisible = const Value.absent(),
+    this.state = const Value.absent(),
+    this.sendBlocked = const Value.absent(),
+    this.lastMessageId = const Value.absent(),
+    this.lastActivityAt = const Value.absent(),
+    this.unreadCount = const Value.absent(),
+    this.draft = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ChatsCompanion.insert({
+    required String id,
+    required String kind,
+    this.peerProfileKey = const Value.absent(),
+    this.circleId = const Value.absent(),
+    required String place,
+    this.title = const Value.absent(),
+    this.photoPath = const Value.absent(),
+    required bool allowVoice,
+    required bool allowImage,
+    required bool allowFile,
+    this.myTag = const Value.absent(),
+    this.myRole = const Value.absent(),
+    required bool hideMyUsername,
+    required bool isVisible,
+    required String state,
+    this.sendBlocked = const Value.absent(),
+    this.lastMessageId = const Value.absent(),
+    this.lastActivityAt = const Value.absent(),
+    required int unreadCount,
+    this.draft = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       kind = Value(kind),
+       place = Value(place),
+       allowVoice = Value(allowVoice),
+       allowImage = Value(allowImage),
+       allowFile = Value(allowFile),
+       hideMyUsername = Value(hideMyUsername),
+       isVisible = Value(isVisible),
+       state = Value(state),
+       unreadCount = Value(unreadCount);
+  static Insertable<ChatRow> custom({
+    Expression<String>? id,
+    Expression<String>? kind,
+    Expression<String>? peerProfileKey,
+    Expression<String>? circleId,
+    Expression<String>? place,
+    Expression<String>? title,
+    Expression<String>? photoPath,
+    Expression<bool>? allowVoice,
+    Expression<bool>? allowImage,
+    Expression<bool>? allowFile,
+    Expression<String>? myTag,
+    Expression<String>? myRole,
+    Expression<bool>? hideMyUsername,
+    Expression<bool>? isVisible,
+    Expression<String>? state,
+    Expression<String>? sendBlocked,
+    Expression<String>? lastMessageId,
+    Expression<DateTime>? lastActivityAt,
+    Expression<int>? unreadCount,
+    Expression<String>? draft,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (peerProfileKey != null) 'peer_profile_key': peerProfileKey,
+      if (circleId != null) 'circle_id': circleId,
+      if (place != null) 'place': place,
+      if (title != null) 'title': title,
+      if (photoPath != null) 'photo_path': photoPath,
+      if (allowVoice != null) 'allow_voice': allowVoice,
+      if (allowImage != null) 'allow_image': allowImage,
+      if (allowFile != null) 'allow_file': allowFile,
+      if (myTag != null) 'my_tag': myTag,
+      if (myRole != null) 'my_role': myRole,
+      if (hideMyUsername != null) 'hide_my_username': hideMyUsername,
+      if (isVisible != null) 'is_visible': isVisible,
+      if (state != null) 'state': state,
+      if (sendBlocked != null) 'send_blocked': sendBlocked,
+      if (lastMessageId != null) 'last_message_id': lastMessageId,
+      if (lastActivityAt != null) 'last_activity_at': lastActivityAt,
+      if (unreadCount != null) 'unread_count': unreadCount,
+      if (draft != null) 'draft': draft,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ChatsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? kind,
+    Value<String?>? peerProfileKey,
+    Value<String?>? circleId,
+    Value<String>? place,
+    Value<String?>? title,
+    Value<String?>? photoPath,
+    Value<bool>? allowVoice,
+    Value<bool>? allowImage,
+    Value<bool>? allowFile,
+    Value<String?>? myTag,
+    Value<String?>? myRole,
+    Value<bool>? hideMyUsername,
+    Value<bool>? isVisible,
+    Value<String>? state,
+    Value<String?>? sendBlocked,
+    Value<String?>? lastMessageId,
+    Value<DateTime?>? lastActivityAt,
+    Value<int>? unreadCount,
+    Value<String?>? draft,
+    Value<int>? rowid,
+  }) {
+    return ChatsCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      peerProfileKey: peerProfileKey ?? this.peerProfileKey,
+      circleId: circleId ?? this.circleId,
+      place: place ?? this.place,
+      title: title ?? this.title,
+      photoPath: photoPath ?? this.photoPath,
+      allowVoice: allowVoice ?? this.allowVoice,
+      allowImage: allowImage ?? this.allowImage,
+      allowFile: allowFile ?? this.allowFile,
+      myTag: myTag ?? this.myTag,
+      myRole: myRole ?? this.myRole,
+      hideMyUsername: hideMyUsername ?? this.hideMyUsername,
+      isVisible: isVisible ?? this.isVisible,
+      state: state ?? this.state,
+      sendBlocked: sendBlocked ?? this.sendBlocked,
+      lastMessageId: lastMessageId ?? this.lastMessageId,
+      lastActivityAt: lastActivityAt ?? this.lastActivityAt,
+      unreadCount: unreadCount ?? this.unreadCount,
+      draft: draft ?? this.draft,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (peerProfileKey.present) {
+      map['peer_profile_key'] = Variable<String>(peerProfileKey.value);
+    }
+    if (circleId.present) {
+      map['circle_id'] = Variable<String>(circleId.value);
+    }
+    if (place.present) {
+      map['place'] = Variable<String>(place.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (photoPath.present) {
+      map['photo_path'] = Variable<String>(photoPath.value);
+    }
+    if (allowVoice.present) {
+      map['allow_voice'] = Variable<bool>(allowVoice.value);
+    }
+    if (allowImage.present) {
+      map['allow_image'] = Variable<bool>(allowImage.value);
+    }
+    if (allowFile.present) {
+      map['allow_file'] = Variable<bool>(allowFile.value);
+    }
+    if (myTag.present) {
+      map['my_tag'] = Variable<String>(myTag.value);
+    }
+    if (myRole.present) {
+      map['my_role'] = Variable<String>(myRole.value);
+    }
+    if (hideMyUsername.present) {
+      map['hide_my_username'] = Variable<bool>(hideMyUsername.value);
+    }
+    if (isVisible.present) {
+      map['is_visible'] = Variable<bool>(isVisible.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (sendBlocked.present) {
+      map['send_blocked'] = Variable<String>(sendBlocked.value);
+    }
+    if (lastMessageId.present) {
+      map['last_message_id'] = Variable<String>(lastMessageId.value);
+    }
+    if (lastActivityAt.present) {
+      map['last_activity_at'] = Variable<DateTime>(lastActivityAt.value);
+    }
+    if (unreadCount.present) {
+      map['unread_count'] = Variable<int>(unreadCount.value);
+    }
+    if (draft.present) {
+      map['draft'] = Variable<String>(draft.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ChatsCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('peerProfileKey: $peerProfileKey, ')
+          ..write('circleId: $circleId, ')
+          ..write('place: $place, ')
+          ..write('title: $title, ')
+          ..write('photoPath: $photoPath, ')
+          ..write('allowVoice: $allowVoice, ')
+          ..write('allowImage: $allowImage, ')
+          ..write('allowFile: $allowFile, ')
+          ..write('myTag: $myTag, ')
+          ..write('myRole: $myRole, ')
+          ..write('hideMyUsername: $hideMyUsername, ')
+          ..write('isVisible: $isVisible, ')
+          ..write('state: $state, ')
+          ..write('sendBlocked: $sendBlocked, ')
+          ..write('lastMessageId: $lastMessageId, ')
+          ..write('lastActivityAt: $lastActivityAt, ')
+          ..write('unreadCount: $unreadCount, ')
+          ..write('draft: $draft, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ChatMembersTable extends ChatMembers
+    with TableInfo<$ChatMembersTable, ChatMemberRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ChatMembersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _chatIdMeta = const VerificationMeta('chatId');
+  @override
+  late final GeneratedColumn<String> chatId = GeneratedColumn<String>(
+    'chat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES chats (id)',
+    ),
+  );
+  static const VerificationMeta _memberTagMeta = const VerificationMeta(
+    'memberTag',
+  );
+  @override
+  late final GeneratedColumn<String> memberTag = GeneratedColumn<String>(
+    'member_tag',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _profileKeyMeta = const VerificationMeta(
+    'profileKey',
+  );
+  @override
+  late final GeneratedColumn<String> profileKey = GeneratedColumn<String>(
+    'profile_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _joinedAtMeta = const VerificationMeta(
+    'joinedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> joinedAt = GeneratedColumn<DateTime>(
+    'joined_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _leftAtMeta = const VerificationMeta('leftAt');
+  @override
+  late final GeneratedColumn<DateTime> leftAt = GeneratedColumn<DateTime>(
+    'left_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    chatId,
+    memberTag,
+    profileKey,
+    role,
+    joinedAt,
+    leftAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'chat_members';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ChatMemberRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('chat_id')) {
+      context.handle(
+        _chatIdMeta,
+        chatId.isAcceptableOrUnknown(data['chat_id']!, _chatIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_chatIdMeta);
+    }
+    if (data.containsKey('member_tag')) {
+      context.handle(
+        _memberTagMeta,
+        memberTag.isAcceptableOrUnknown(data['member_tag']!, _memberTagMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_memberTagMeta);
+    }
+    if (data.containsKey('profile_key')) {
+      context.handle(
+        _profileKeyMeta,
+        profileKey.isAcceptableOrUnknown(data['profile_key']!, _profileKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileKeyMeta);
+    }
+    if (data.containsKey('role')) {
+      context.handle(
+        _roleMeta,
+        role.isAcceptableOrUnknown(data['role']!, _roleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roleMeta);
+    }
+    if (data.containsKey('joined_at')) {
+      context.handle(
+        _joinedAtMeta,
+        joinedAt.isAcceptableOrUnknown(data['joined_at']!, _joinedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_joinedAtMeta);
+    }
+    if (data.containsKey('left_at')) {
+      context.handle(
+        _leftAtMeta,
+        leftAt.isAcceptableOrUnknown(data['left_at']!, _leftAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {chatId, memberTag};
+  @override
+  ChatMemberRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ChatMemberRow(
+      chatId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}chat_id'],
+      )!,
+      memberTag: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}member_tag'],
+      )!,
+      profileKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_key'],
+      )!,
+      role: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}role'],
+      )!,
+      joinedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}joined_at'],
+      )!,
+      leftAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}left_at'],
+      ),
+    );
+  }
+
+  @override
+  $ChatMembersTable createAlias(String alias) {
+    return $ChatMembersTable(attachedDatabase, alias);
+  }
+}
+
+class ChatMemberRow extends DataClass implements Insertable<ChatMemberRow> {
+  final String chatId;
+  final String memberTag;
+  final String profileKey;
+  final String role;
+  final DateTime joinedAt;
+  final DateTime? leftAt;
+  const ChatMemberRow({
+    required this.chatId,
+    required this.memberTag,
+    required this.profileKey,
+    required this.role,
+    required this.joinedAt,
+    this.leftAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['chat_id'] = Variable<String>(chatId);
+    map['member_tag'] = Variable<String>(memberTag);
+    map['profile_key'] = Variable<String>(profileKey);
+    map['role'] = Variable<String>(role);
+    map['joined_at'] = Variable<DateTime>(joinedAt);
+    if (!nullToAbsent || leftAt != null) {
+      map['left_at'] = Variable<DateTime>(leftAt);
+    }
+    return map;
+  }
+
+  ChatMembersCompanion toCompanion(bool nullToAbsent) {
+    return ChatMembersCompanion(
+      chatId: Value(chatId),
+      memberTag: Value(memberTag),
+      profileKey: Value(profileKey),
+      role: Value(role),
+      joinedAt: Value(joinedAt),
+      leftAt: leftAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(leftAt),
+    );
+  }
+
+  factory ChatMemberRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ChatMemberRow(
+      chatId: serializer.fromJson<String>(json['chatId']),
+      memberTag: serializer.fromJson<String>(json['memberTag']),
+      profileKey: serializer.fromJson<String>(json['profileKey']),
+      role: serializer.fromJson<String>(json['role']),
+      joinedAt: serializer.fromJson<DateTime>(json['joinedAt']),
+      leftAt: serializer.fromJson<DateTime?>(json['leftAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'chatId': serializer.toJson<String>(chatId),
+      'memberTag': serializer.toJson<String>(memberTag),
+      'profileKey': serializer.toJson<String>(profileKey),
+      'role': serializer.toJson<String>(role),
+      'joinedAt': serializer.toJson<DateTime>(joinedAt),
+      'leftAt': serializer.toJson<DateTime?>(leftAt),
+    };
+  }
+
+  ChatMemberRow copyWith({
+    String? chatId,
+    String? memberTag,
+    String? profileKey,
+    String? role,
+    DateTime? joinedAt,
+    Value<DateTime?> leftAt = const Value.absent(),
+  }) => ChatMemberRow(
+    chatId: chatId ?? this.chatId,
+    memberTag: memberTag ?? this.memberTag,
+    profileKey: profileKey ?? this.profileKey,
+    role: role ?? this.role,
+    joinedAt: joinedAt ?? this.joinedAt,
+    leftAt: leftAt.present ? leftAt.value : this.leftAt,
+  );
+  ChatMemberRow copyWithCompanion(ChatMembersCompanion data) {
+    return ChatMemberRow(
+      chatId: data.chatId.present ? data.chatId.value : this.chatId,
+      memberTag: data.memberTag.present ? data.memberTag.value : this.memberTag,
+      profileKey: data.profileKey.present
+          ? data.profileKey.value
+          : this.profileKey,
+      role: data.role.present ? data.role.value : this.role,
+      joinedAt: data.joinedAt.present ? data.joinedAt.value : this.joinedAt,
+      leftAt: data.leftAt.present ? data.leftAt.value : this.leftAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ChatMemberRow(')
+          ..write('chatId: $chatId, ')
+          ..write('memberTag: $memberTag, ')
+          ..write('profileKey: $profileKey, ')
+          ..write('role: $role, ')
+          ..write('joinedAt: $joinedAt, ')
+          ..write('leftAt: $leftAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(chatId, memberTag, profileKey, role, joinedAt, leftAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ChatMemberRow &&
+          other.chatId == this.chatId &&
+          other.memberTag == this.memberTag &&
+          other.profileKey == this.profileKey &&
+          other.role == this.role &&
+          other.joinedAt == this.joinedAt &&
+          other.leftAt == this.leftAt);
+}
+
+class ChatMembersCompanion extends UpdateCompanion<ChatMemberRow> {
+  final Value<String> chatId;
+  final Value<String> memberTag;
+  final Value<String> profileKey;
+  final Value<String> role;
+  final Value<DateTime> joinedAt;
+  final Value<DateTime?> leftAt;
+  final Value<int> rowid;
+  const ChatMembersCompanion({
+    this.chatId = const Value.absent(),
+    this.memberTag = const Value.absent(),
+    this.profileKey = const Value.absent(),
+    this.role = const Value.absent(),
+    this.joinedAt = const Value.absent(),
+    this.leftAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ChatMembersCompanion.insert({
+    required String chatId,
+    required String memberTag,
+    required String profileKey,
+    required String role,
+    required DateTime joinedAt,
+    this.leftAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : chatId = Value(chatId),
+       memberTag = Value(memberTag),
+       profileKey = Value(profileKey),
+       role = Value(role),
+       joinedAt = Value(joinedAt);
+  static Insertable<ChatMemberRow> custom({
+    Expression<String>? chatId,
+    Expression<String>? memberTag,
+    Expression<String>? profileKey,
+    Expression<String>? role,
+    Expression<DateTime>? joinedAt,
+    Expression<DateTime>? leftAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (chatId != null) 'chat_id': chatId,
+      if (memberTag != null) 'member_tag': memberTag,
+      if (profileKey != null) 'profile_key': profileKey,
+      if (role != null) 'role': role,
+      if (joinedAt != null) 'joined_at': joinedAt,
+      if (leftAt != null) 'left_at': leftAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ChatMembersCompanion copyWith({
+    Value<String>? chatId,
+    Value<String>? memberTag,
+    Value<String>? profileKey,
+    Value<String>? role,
+    Value<DateTime>? joinedAt,
+    Value<DateTime?>? leftAt,
+    Value<int>? rowid,
+  }) {
+    return ChatMembersCompanion(
+      chatId: chatId ?? this.chatId,
+      memberTag: memberTag ?? this.memberTag,
+      profileKey: profileKey ?? this.profileKey,
+      role: role ?? this.role,
+      joinedAt: joinedAt ?? this.joinedAt,
+      leftAt: leftAt ?? this.leftAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (chatId.present) {
+      map['chat_id'] = Variable<String>(chatId.value);
+    }
+    if (memberTag.present) {
+      map['member_tag'] = Variable<String>(memberTag.value);
+    }
+    if (profileKey.present) {
+      map['profile_key'] = Variable<String>(profileKey.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (joinedAt.present) {
+      map['joined_at'] = Variable<DateTime>(joinedAt.value);
+    }
+    if (leftAt.present) {
+      map['left_at'] = Variable<DateTime>(leftAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ChatMembersCompanion(')
+          ..write('chatId: $chatId, ')
+          ..write('memberTag: $memberTag, ')
+          ..write('profileKey: $profileKey, ')
+          ..write('role: $role, ')
+          ..write('joinedAt: $joinedAt, ')
+          ..write('leftAt: $leftAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MediaFilesTable extends MediaFiles
+    with TableInfo<$MediaFilesTable, MediaFileRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MediaFilesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _mediaIdMeta = const VerificationMeta(
+    'mediaId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaId = GeneratedColumn<String>(
+    'media_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fileKeyMeta = const VerificationMeta(
+    'fileKey',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> fileKey = GeneratedColumn<Uint8List>(
+    'file_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fileHashMeta = const VerificationMeta(
+    'fileHash',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> fileHash = GeneratedColumn<Uint8List>(
+    'file_hash',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mimeTypeMeta = const VerificationMeta(
+    'mimeType',
+  );
+  @override
+  late final GeneratedColumn<String> mimeType = GeneratedColumn<String>(
+    'mime_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fileNameMeta = const VerificationMeta(
+    'fileName',
+  );
+  @override
+  late final GeneratedColumn<String> fileName = GeneratedColumn<String>(
+    'file_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sizeBytesMeta = const VerificationMeta(
+    'sizeBytes',
+  );
+  @override
+  late final GeneratedColumn<int> sizeBytes = GeneratedColumn<int>(
+    'size_bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _widthMeta = const VerificationMeta('width');
+  @override
+  late final GeneratedColumn<int> width = GeneratedColumn<int>(
+    'width',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _heightMeta = const VerificationMeta('height');
+  @override
+  late final GeneratedColumn<int> height = GeneratedColumn<int>(
+    'height',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _localPathMeta = const VerificationMeta(
+    'localPath',
+  );
+  @override
+  late final GeneratedColumn<String> localPath = GeneratedColumn<String>(
+    'local_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _expiresAtMeta = const VerificationMeta(
+    'expiresAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> expiresAt = GeneratedColumn<DateTime>(
+    'expires_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    mediaId,
+    fileKey,
+    fileHash,
+    mimeType,
+    fileName,
+    sizeBytes,
+    durationMs,
+    width,
+    height,
+    localPath,
+    state,
+    expiresAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'media_files';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MediaFileRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('media_id')) {
+      context.handle(
+        _mediaIdMeta,
+        mediaId.isAcceptableOrUnknown(data['media_id']!, _mediaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mediaIdMeta);
+    }
+    if (data.containsKey('file_key')) {
+      context.handle(
+        _fileKeyMeta,
+        fileKey.isAcceptableOrUnknown(data['file_key']!, _fileKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileKeyMeta);
+    }
+    if (data.containsKey('file_hash')) {
+      context.handle(
+        _fileHashMeta,
+        fileHash.isAcceptableOrUnknown(data['file_hash']!, _fileHashMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileHashMeta);
+    }
+    if (data.containsKey('mime_type')) {
+      context.handle(
+        _mimeTypeMeta,
+        mimeType.isAcceptableOrUnknown(data['mime_type']!, _mimeTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mimeTypeMeta);
+    }
+    if (data.containsKey('file_name')) {
+      context.handle(
+        _fileNameMeta,
+        fileName.isAcceptableOrUnknown(data['file_name']!, _fileNameMeta),
+      );
+    }
+    if (data.containsKey('size_bytes')) {
+      context.handle(
+        _sizeBytesMeta,
+        sizeBytes.isAcceptableOrUnknown(data['size_bytes']!, _sizeBytesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sizeBytesMeta);
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    }
+    if (data.containsKey('width')) {
+      context.handle(
+        _widthMeta,
+        width.isAcceptableOrUnknown(data['width']!, _widthMeta),
+      );
+    }
+    if (data.containsKey('height')) {
+      context.handle(
+        _heightMeta,
+        height.isAcceptableOrUnknown(data['height']!, _heightMeta),
+      );
+    }
+    if (data.containsKey('local_path')) {
+      context.handle(
+        _localPathMeta,
+        localPath.isAcceptableOrUnknown(data['local_path']!, _localPathMeta),
+      );
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('expires_at')) {
+      context.handle(
+        _expiresAtMeta,
+        expiresAt.isAcceptableOrUnknown(data['expires_at']!, _expiresAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expiresAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {mediaId};
+  @override
+  MediaFileRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MediaFileRow(
+      mediaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_id'],
+      )!,
+      fileKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}file_key'],
+      )!,
+      fileHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}file_hash'],
+      )!,
+      mimeType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mime_type'],
+      )!,
+      fileName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_name'],
+      ),
+      sizeBytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}size_bytes'],
+      )!,
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_ms'],
+      ),
+      width: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}width'],
+      ),
+      height: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}height'],
+      ),
+      localPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_path'],
+      ),
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      expiresAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}expires_at'],
+      )!,
+    );
+  }
+
+  @override
+  $MediaFilesTable createAlias(String alias) {
+    return $MediaFilesTable(attachedDatabase, alias);
+  }
+}
+
+class MediaFileRow extends DataClass implements Insertable<MediaFileRow> {
+  final String mediaId;
+  final Uint8List fileKey;
+  final Uint8List fileHash;
+  final String mimeType;
+  final String? fileName;
+  final int sizeBytes;
+  final int? durationMs;
+  final int? width;
+  final int? height;
+  final String? localPath;
+  final String state;
+  final DateTime expiresAt;
+  const MediaFileRow({
+    required this.mediaId,
+    required this.fileKey,
+    required this.fileHash,
+    required this.mimeType,
+    this.fileName,
+    required this.sizeBytes,
+    this.durationMs,
+    this.width,
+    this.height,
+    this.localPath,
+    required this.state,
+    required this.expiresAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['media_id'] = Variable<String>(mediaId);
+    map['file_key'] = Variable<Uint8List>(fileKey);
+    map['file_hash'] = Variable<Uint8List>(fileHash);
+    map['mime_type'] = Variable<String>(mimeType);
+    if (!nullToAbsent || fileName != null) {
+      map['file_name'] = Variable<String>(fileName);
+    }
+    map['size_bytes'] = Variable<int>(sizeBytes);
+    if (!nullToAbsent || durationMs != null) {
+      map['duration_ms'] = Variable<int>(durationMs);
+    }
+    if (!nullToAbsent || width != null) {
+      map['width'] = Variable<int>(width);
+    }
+    if (!nullToAbsent || height != null) {
+      map['height'] = Variable<int>(height);
+    }
+    if (!nullToAbsent || localPath != null) {
+      map['local_path'] = Variable<String>(localPath);
+    }
+    map['state'] = Variable<String>(state);
+    map['expires_at'] = Variable<DateTime>(expiresAt);
+    return map;
+  }
+
+  MediaFilesCompanion toCompanion(bool nullToAbsent) {
+    return MediaFilesCompanion(
+      mediaId: Value(mediaId),
+      fileKey: Value(fileKey),
+      fileHash: Value(fileHash),
+      mimeType: Value(mimeType),
+      fileName: fileName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fileName),
+      sizeBytes: Value(sizeBytes),
+      durationMs: durationMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(durationMs),
+      width: width == null && nullToAbsent
+          ? const Value.absent()
+          : Value(width),
+      height: height == null && nullToAbsent
+          ? const Value.absent()
+          : Value(height),
+      localPath: localPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(localPath),
+      state: Value(state),
+      expiresAt: Value(expiresAt),
+    );
+  }
+
+  factory MediaFileRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MediaFileRow(
+      mediaId: serializer.fromJson<String>(json['mediaId']),
+      fileKey: serializer.fromJson<Uint8List>(json['fileKey']),
+      fileHash: serializer.fromJson<Uint8List>(json['fileHash']),
+      mimeType: serializer.fromJson<String>(json['mimeType']),
+      fileName: serializer.fromJson<String?>(json['fileName']),
+      sizeBytes: serializer.fromJson<int>(json['sizeBytes']),
+      durationMs: serializer.fromJson<int?>(json['durationMs']),
+      width: serializer.fromJson<int?>(json['width']),
+      height: serializer.fromJson<int?>(json['height']),
+      localPath: serializer.fromJson<String?>(json['localPath']),
+      state: serializer.fromJson<String>(json['state']),
+      expiresAt: serializer.fromJson<DateTime>(json['expiresAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'mediaId': serializer.toJson<String>(mediaId),
+      'fileKey': serializer.toJson<Uint8List>(fileKey),
+      'fileHash': serializer.toJson<Uint8List>(fileHash),
+      'mimeType': serializer.toJson<String>(mimeType),
+      'fileName': serializer.toJson<String?>(fileName),
+      'sizeBytes': serializer.toJson<int>(sizeBytes),
+      'durationMs': serializer.toJson<int?>(durationMs),
+      'width': serializer.toJson<int?>(width),
+      'height': serializer.toJson<int?>(height),
+      'localPath': serializer.toJson<String?>(localPath),
+      'state': serializer.toJson<String>(state),
+      'expiresAt': serializer.toJson<DateTime>(expiresAt),
+    };
+  }
+
+  MediaFileRow copyWith({
+    String? mediaId,
+    Uint8List? fileKey,
+    Uint8List? fileHash,
+    String? mimeType,
+    Value<String?> fileName = const Value.absent(),
+    int? sizeBytes,
+    Value<int?> durationMs = const Value.absent(),
+    Value<int?> width = const Value.absent(),
+    Value<int?> height = const Value.absent(),
+    Value<String?> localPath = const Value.absent(),
+    String? state,
+    DateTime? expiresAt,
+  }) => MediaFileRow(
+    mediaId: mediaId ?? this.mediaId,
+    fileKey: fileKey ?? this.fileKey,
+    fileHash: fileHash ?? this.fileHash,
+    mimeType: mimeType ?? this.mimeType,
+    fileName: fileName.present ? fileName.value : this.fileName,
+    sizeBytes: sizeBytes ?? this.sizeBytes,
+    durationMs: durationMs.present ? durationMs.value : this.durationMs,
+    width: width.present ? width.value : this.width,
+    height: height.present ? height.value : this.height,
+    localPath: localPath.present ? localPath.value : this.localPath,
+    state: state ?? this.state,
+    expiresAt: expiresAt ?? this.expiresAt,
+  );
+  MediaFileRow copyWithCompanion(MediaFilesCompanion data) {
+    return MediaFileRow(
+      mediaId: data.mediaId.present ? data.mediaId.value : this.mediaId,
+      fileKey: data.fileKey.present ? data.fileKey.value : this.fileKey,
+      fileHash: data.fileHash.present ? data.fileHash.value : this.fileHash,
+      mimeType: data.mimeType.present ? data.mimeType.value : this.mimeType,
+      fileName: data.fileName.present ? data.fileName.value : this.fileName,
+      sizeBytes: data.sizeBytes.present ? data.sizeBytes.value : this.sizeBytes,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+      width: data.width.present ? data.width.value : this.width,
+      height: data.height.present ? data.height.value : this.height,
+      localPath: data.localPath.present ? data.localPath.value : this.localPath,
+      state: data.state.present ? data.state.value : this.state,
+      expiresAt: data.expiresAt.present ? data.expiresAt.value : this.expiresAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaFileRow(')
+          ..write('mediaId: $mediaId, ')
+          ..write('fileKey: $fileKey, ')
+          ..write('fileHash: $fileHash, ')
+          ..write('mimeType: $mimeType, ')
+          ..write('fileName: $fileName, ')
+          ..write('sizeBytes: $sizeBytes, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('localPath: $localPath, ')
+          ..write('state: $state, ')
+          ..write('expiresAt: $expiresAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    mediaId,
+    $driftBlobEquality.hash(fileKey),
+    $driftBlobEquality.hash(fileHash),
+    mimeType,
+    fileName,
+    sizeBytes,
+    durationMs,
+    width,
+    height,
+    localPath,
+    state,
+    expiresAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MediaFileRow &&
+          other.mediaId == this.mediaId &&
+          $driftBlobEquality.equals(other.fileKey, this.fileKey) &&
+          $driftBlobEquality.equals(other.fileHash, this.fileHash) &&
+          other.mimeType == this.mimeType &&
+          other.fileName == this.fileName &&
+          other.sizeBytes == this.sizeBytes &&
+          other.durationMs == this.durationMs &&
+          other.width == this.width &&
+          other.height == this.height &&
+          other.localPath == this.localPath &&
+          other.state == this.state &&
+          other.expiresAt == this.expiresAt);
+}
+
+class MediaFilesCompanion extends UpdateCompanion<MediaFileRow> {
+  final Value<String> mediaId;
+  final Value<Uint8List> fileKey;
+  final Value<Uint8List> fileHash;
+  final Value<String> mimeType;
+  final Value<String?> fileName;
+  final Value<int> sizeBytes;
+  final Value<int?> durationMs;
+  final Value<int?> width;
+  final Value<int?> height;
+  final Value<String?> localPath;
+  final Value<String> state;
+  final Value<DateTime> expiresAt;
+  final Value<int> rowid;
+  const MediaFilesCompanion({
+    this.mediaId = const Value.absent(),
+    this.fileKey = const Value.absent(),
+    this.fileHash = const Value.absent(),
+    this.mimeType = const Value.absent(),
+    this.fileName = const Value.absent(),
+    this.sizeBytes = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
+    this.localPath = const Value.absent(),
+    this.state = const Value.absent(),
+    this.expiresAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MediaFilesCompanion.insert({
+    required String mediaId,
+    required Uint8List fileKey,
+    required Uint8List fileHash,
+    required String mimeType,
+    this.fileName = const Value.absent(),
+    required int sizeBytes,
+    this.durationMs = const Value.absent(),
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
+    this.localPath = const Value.absent(),
+    required String state,
+    required DateTime expiresAt,
+    this.rowid = const Value.absent(),
+  }) : mediaId = Value(mediaId),
+       fileKey = Value(fileKey),
+       fileHash = Value(fileHash),
+       mimeType = Value(mimeType),
+       sizeBytes = Value(sizeBytes),
+       state = Value(state),
+       expiresAt = Value(expiresAt);
+  static Insertable<MediaFileRow> custom({
+    Expression<String>? mediaId,
+    Expression<Uint8List>? fileKey,
+    Expression<Uint8List>? fileHash,
+    Expression<String>? mimeType,
+    Expression<String>? fileName,
+    Expression<int>? sizeBytes,
+    Expression<int>? durationMs,
+    Expression<int>? width,
+    Expression<int>? height,
+    Expression<String>? localPath,
+    Expression<String>? state,
+    Expression<DateTime>? expiresAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (mediaId != null) 'media_id': mediaId,
+      if (fileKey != null) 'file_key': fileKey,
+      if (fileHash != null) 'file_hash': fileHash,
+      if (mimeType != null) 'mime_type': mimeType,
+      if (fileName != null) 'file_name': fileName,
+      if (sizeBytes != null) 'size_bytes': sizeBytes,
+      if (durationMs != null) 'duration_ms': durationMs,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (localPath != null) 'local_path': localPath,
+      if (state != null) 'state': state,
+      if (expiresAt != null) 'expires_at': expiresAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MediaFilesCompanion copyWith({
+    Value<String>? mediaId,
+    Value<Uint8List>? fileKey,
+    Value<Uint8List>? fileHash,
+    Value<String>? mimeType,
+    Value<String?>? fileName,
+    Value<int>? sizeBytes,
+    Value<int?>? durationMs,
+    Value<int?>? width,
+    Value<int?>? height,
+    Value<String?>? localPath,
+    Value<String>? state,
+    Value<DateTime>? expiresAt,
+    Value<int>? rowid,
+  }) {
+    return MediaFilesCompanion(
+      mediaId: mediaId ?? this.mediaId,
+      fileKey: fileKey ?? this.fileKey,
+      fileHash: fileHash ?? this.fileHash,
+      mimeType: mimeType ?? this.mimeType,
+      fileName: fileName ?? this.fileName,
+      sizeBytes: sizeBytes ?? this.sizeBytes,
+      durationMs: durationMs ?? this.durationMs,
+      width: width ?? this.width,
+      height: height ?? this.height,
+      localPath: localPath ?? this.localPath,
+      state: state ?? this.state,
+      expiresAt: expiresAt ?? this.expiresAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (mediaId.present) {
+      map['media_id'] = Variable<String>(mediaId.value);
+    }
+    if (fileKey.present) {
+      map['file_key'] = Variable<Uint8List>(fileKey.value);
+    }
+    if (fileHash.present) {
+      map['file_hash'] = Variable<Uint8List>(fileHash.value);
+    }
+    if (mimeType.present) {
+      map['mime_type'] = Variable<String>(mimeType.value);
+    }
+    if (fileName.present) {
+      map['file_name'] = Variable<String>(fileName.value);
+    }
+    if (sizeBytes.present) {
+      map['size_bytes'] = Variable<int>(sizeBytes.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    if (width.present) {
+      map['width'] = Variable<int>(width.value);
+    }
+    if (height.present) {
+      map['height'] = Variable<int>(height.value);
+    }
+    if (localPath.present) {
+      map['local_path'] = Variable<String>(localPath.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (expiresAt.present) {
+      map['expires_at'] = Variable<DateTime>(expiresAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaFilesCompanion(')
+          ..write('mediaId: $mediaId, ')
+          ..write('fileKey: $fileKey, ')
+          ..write('fileHash: $fileHash, ')
+          ..write('mimeType: $mimeType, ')
+          ..write('fileName: $fileName, ')
+          ..write('sizeBytes: $sizeBytes, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('localPath: $localPath, ')
+          ..write('state: $state, ')
+          ..write('expiresAt: $expiresAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MessagesTable extends Messages
+    with TableInfo<$MessagesTable, MessageRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MessagesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _chatIdMeta = const VerificationMeta('chatId');
+  @override
+  late final GeneratedColumn<String> chatId = GeneratedColumn<String>(
+    'chat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES chats (id)',
+    ),
+  );
+  static const VerificationMeta _senderTagMeta = const VerificationMeta(
+    'senderTag',
+  );
+  @override
+  late final GeneratedColumn<String> senderTag = GeneratedColumn<String>(
+    'sender_tag',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isMineMeta = const VerificationMeta('isMine');
+  @override
+  late final GeneratedColumn<bool> isMine = GeneratedColumn<bool>(
+    'is_mine',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_mine" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _serverSeqMeta = const VerificationMeta(
+    'serverSeq',
+  );
+  @override
+  late final GeneratedColumn<int> serverSeq = GeneratedColumn<int>(
+    'server_seq',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+    'label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _mediaIdMeta = const VerificationMeta(
+    'mediaId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaId = GeneratedColumn<String>(
+    'media_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES media_files (media_id)',
+    ),
+  );
+  static const VerificationMeta _sentAtMeta = const VerificationMeta('sentAt');
+  @override
+  late final GeneratedColumn<DateTime> sentAt = GeneratedColumn<DateTime>(
+    'sent_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _receivedAtMeta = const VerificationMeta(
+    'receivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> receivedAt = GeneratedColumn<DateTime>(
+    'received_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sortKeyMeta = const VerificationMeta(
+    'sortKey',
+  );
+  @override
+  late final GeneratedColumn<int> sortKey = GeneratedColumn<int>(
+    'sort_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _failReasonMeta = const VerificationMeta(
+    'failReason',
+  );
+  @override
+  late final GeneratedColumn<String> failReason = GeneratedColumn<String>(
+    'fail_reason',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    chatId,
+    senderTag,
+    isMine,
+    serverSeq,
+    label,
+    body,
+    mediaId,
+    sentAt,
+    receivedAt,
+    sortKey,
+    state,
+    failReason,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'messages';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MessageRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('chat_id')) {
+      context.handle(
+        _chatIdMeta,
+        chatId.isAcceptableOrUnknown(data['chat_id']!, _chatIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_chatIdMeta);
+    }
+    if (data.containsKey('sender_tag')) {
+      context.handle(
+        _senderTagMeta,
+        senderTag.isAcceptableOrUnknown(data['sender_tag']!, _senderTagMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_senderTagMeta);
+    }
+    if (data.containsKey('is_mine')) {
+      context.handle(
+        _isMineMeta,
+        isMine.isAcceptableOrUnknown(data['is_mine']!, _isMineMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_isMineMeta);
+    }
+    if (data.containsKey('server_seq')) {
+      context.handle(
+        _serverSeqMeta,
+        serverSeq.isAcceptableOrUnknown(data['server_seq']!, _serverSeqMeta),
+      );
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+        _labelMeta,
+        label.isAcceptableOrUnknown(data['label']!, _labelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_labelMeta);
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    }
+    if (data.containsKey('media_id')) {
+      context.handle(
+        _mediaIdMeta,
+        mediaId.isAcceptableOrUnknown(data['media_id']!, _mediaIdMeta),
+      );
+    }
+    if (data.containsKey('sent_at')) {
+      context.handle(
+        _sentAtMeta,
+        sentAt.isAcceptableOrUnknown(data['sent_at']!, _sentAtMeta),
+      );
+    }
+    if (data.containsKey('received_at')) {
+      context.handle(
+        _receivedAtMeta,
+        receivedAt.isAcceptableOrUnknown(data['received_at']!, _receivedAtMeta),
+      );
+    }
+    if (data.containsKey('sort_key')) {
+      context.handle(
+        _sortKeyMeta,
+        sortKey.isAcceptableOrUnknown(data['sort_key']!, _sortKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sortKeyMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('fail_reason')) {
+      context.handle(
+        _failReasonMeta,
+        failReason.isAcceptableOrUnknown(data['fail_reason']!, _failReasonMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MessageRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MessageRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      chatId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}chat_id'],
+      )!,
+      senderTag: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sender_tag'],
+      )!,
+      isMine: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_mine'],
+      )!,
+      serverSeq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}server_seq'],
+      ),
+      label: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label'],
+      )!,
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      ),
+      mediaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_id'],
+      ),
+      sentAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}sent_at'],
+      ),
+      receivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}received_at'],
+      ),
+      sortKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_key'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      failReason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fail_reason'],
+      ),
+    );
+  }
+
+  @override
+  $MessagesTable createAlias(String alias) {
+    return $MessagesTable(attachedDatabase, alias);
+  }
+}
+
+class MessageRow extends DataClass implements Insertable<MessageRow> {
+  final String id;
+  final String chatId;
+  final String senderTag;
+  final bool isMine;
+  final int? serverSeq;
+  final String label;
+  final String? body;
+  final String? mediaId;
+  final DateTime? sentAt;
+  final DateTime? receivedAt;
+  final int sortKey;
+  final String state;
+  final String? failReason;
+  const MessageRow({
+    required this.id,
+    required this.chatId,
+    required this.senderTag,
+    required this.isMine,
+    this.serverSeq,
+    required this.label,
+    this.body,
+    this.mediaId,
+    this.sentAt,
+    this.receivedAt,
+    required this.sortKey,
+    required this.state,
+    this.failReason,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['chat_id'] = Variable<String>(chatId);
+    map['sender_tag'] = Variable<String>(senderTag);
+    map['is_mine'] = Variable<bool>(isMine);
+    if (!nullToAbsent || serverSeq != null) {
+      map['server_seq'] = Variable<int>(serverSeq);
+    }
+    map['label'] = Variable<String>(label);
+    if (!nullToAbsent || body != null) {
+      map['body'] = Variable<String>(body);
+    }
+    if (!nullToAbsent || mediaId != null) {
+      map['media_id'] = Variable<String>(mediaId);
+    }
+    if (!nullToAbsent || sentAt != null) {
+      map['sent_at'] = Variable<DateTime>(sentAt);
+    }
+    if (!nullToAbsent || receivedAt != null) {
+      map['received_at'] = Variable<DateTime>(receivedAt);
+    }
+    map['sort_key'] = Variable<int>(sortKey);
+    map['state'] = Variable<String>(state);
+    if (!nullToAbsent || failReason != null) {
+      map['fail_reason'] = Variable<String>(failReason);
+    }
+    return map;
+  }
+
+  MessagesCompanion toCompanion(bool nullToAbsent) {
+    return MessagesCompanion(
+      id: Value(id),
+      chatId: Value(chatId),
+      senderTag: Value(senderTag),
+      isMine: Value(isMine),
+      serverSeq: serverSeq == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverSeq),
+      label: Value(label),
+      body: body == null && nullToAbsent ? const Value.absent() : Value(body),
+      mediaId: mediaId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(mediaId),
+      sentAt: sentAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sentAt),
+      receivedAt: receivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(receivedAt),
+      sortKey: Value(sortKey),
+      state: Value(state),
+      failReason: failReason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(failReason),
+    );
+  }
+
+  factory MessageRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MessageRow(
+      id: serializer.fromJson<String>(json['id']),
+      chatId: serializer.fromJson<String>(json['chatId']),
+      senderTag: serializer.fromJson<String>(json['senderTag']),
+      isMine: serializer.fromJson<bool>(json['isMine']),
+      serverSeq: serializer.fromJson<int?>(json['serverSeq']),
+      label: serializer.fromJson<String>(json['label']),
+      body: serializer.fromJson<String?>(json['body']),
+      mediaId: serializer.fromJson<String?>(json['mediaId']),
+      sentAt: serializer.fromJson<DateTime?>(json['sentAt']),
+      receivedAt: serializer.fromJson<DateTime?>(json['receivedAt']),
+      sortKey: serializer.fromJson<int>(json['sortKey']),
+      state: serializer.fromJson<String>(json['state']),
+      failReason: serializer.fromJson<String?>(json['failReason']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'chatId': serializer.toJson<String>(chatId),
+      'senderTag': serializer.toJson<String>(senderTag),
+      'isMine': serializer.toJson<bool>(isMine),
+      'serverSeq': serializer.toJson<int?>(serverSeq),
+      'label': serializer.toJson<String>(label),
+      'body': serializer.toJson<String?>(body),
+      'mediaId': serializer.toJson<String?>(mediaId),
+      'sentAt': serializer.toJson<DateTime?>(sentAt),
+      'receivedAt': serializer.toJson<DateTime?>(receivedAt),
+      'sortKey': serializer.toJson<int>(sortKey),
+      'state': serializer.toJson<String>(state),
+      'failReason': serializer.toJson<String?>(failReason),
+    };
+  }
+
+  MessageRow copyWith({
+    String? id,
+    String? chatId,
+    String? senderTag,
+    bool? isMine,
+    Value<int?> serverSeq = const Value.absent(),
+    String? label,
+    Value<String?> body = const Value.absent(),
+    Value<String?> mediaId = const Value.absent(),
+    Value<DateTime?> sentAt = const Value.absent(),
+    Value<DateTime?> receivedAt = const Value.absent(),
+    int? sortKey,
+    String? state,
+    Value<String?> failReason = const Value.absent(),
+  }) => MessageRow(
+    id: id ?? this.id,
+    chatId: chatId ?? this.chatId,
+    senderTag: senderTag ?? this.senderTag,
+    isMine: isMine ?? this.isMine,
+    serverSeq: serverSeq.present ? serverSeq.value : this.serverSeq,
+    label: label ?? this.label,
+    body: body.present ? body.value : this.body,
+    mediaId: mediaId.present ? mediaId.value : this.mediaId,
+    sentAt: sentAt.present ? sentAt.value : this.sentAt,
+    receivedAt: receivedAt.present ? receivedAt.value : this.receivedAt,
+    sortKey: sortKey ?? this.sortKey,
+    state: state ?? this.state,
+    failReason: failReason.present ? failReason.value : this.failReason,
+  );
+  MessageRow copyWithCompanion(MessagesCompanion data) {
+    return MessageRow(
+      id: data.id.present ? data.id.value : this.id,
+      chatId: data.chatId.present ? data.chatId.value : this.chatId,
+      senderTag: data.senderTag.present ? data.senderTag.value : this.senderTag,
+      isMine: data.isMine.present ? data.isMine.value : this.isMine,
+      serverSeq: data.serverSeq.present ? data.serverSeq.value : this.serverSeq,
+      label: data.label.present ? data.label.value : this.label,
+      body: data.body.present ? data.body.value : this.body,
+      mediaId: data.mediaId.present ? data.mediaId.value : this.mediaId,
+      sentAt: data.sentAt.present ? data.sentAt.value : this.sentAt,
+      receivedAt: data.receivedAt.present
+          ? data.receivedAt.value
+          : this.receivedAt,
+      sortKey: data.sortKey.present ? data.sortKey.value : this.sortKey,
+      state: data.state.present ? data.state.value : this.state,
+      failReason: data.failReason.present
+          ? data.failReason.value
+          : this.failReason,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MessageRow(')
+          ..write('id: $id, ')
+          ..write('chatId: $chatId, ')
+          ..write('senderTag: $senderTag, ')
+          ..write('isMine: $isMine, ')
+          ..write('serverSeq: $serverSeq, ')
+          ..write('label: $label, ')
+          ..write('body: $body, ')
+          ..write('mediaId: $mediaId, ')
+          ..write('sentAt: $sentAt, ')
+          ..write('receivedAt: $receivedAt, ')
+          ..write('sortKey: $sortKey, ')
+          ..write('state: $state, ')
+          ..write('failReason: $failReason')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    chatId,
+    senderTag,
+    isMine,
+    serverSeq,
+    label,
+    body,
+    mediaId,
+    sentAt,
+    receivedAt,
+    sortKey,
+    state,
+    failReason,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MessageRow &&
+          other.id == this.id &&
+          other.chatId == this.chatId &&
+          other.senderTag == this.senderTag &&
+          other.isMine == this.isMine &&
+          other.serverSeq == this.serverSeq &&
+          other.label == this.label &&
+          other.body == this.body &&
+          other.mediaId == this.mediaId &&
+          other.sentAt == this.sentAt &&
+          other.receivedAt == this.receivedAt &&
+          other.sortKey == this.sortKey &&
+          other.state == this.state &&
+          other.failReason == this.failReason);
+}
+
+class MessagesCompanion extends UpdateCompanion<MessageRow> {
+  final Value<String> id;
+  final Value<String> chatId;
+  final Value<String> senderTag;
+  final Value<bool> isMine;
+  final Value<int?> serverSeq;
+  final Value<String> label;
+  final Value<String?> body;
+  final Value<String?> mediaId;
+  final Value<DateTime?> sentAt;
+  final Value<DateTime?> receivedAt;
+  final Value<int> sortKey;
+  final Value<String> state;
+  final Value<String?> failReason;
+  final Value<int> rowid;
+  const MessagesCompanion({
+    this.id = const Value.absent(),
+    this.chatId = const Value.absent(),
+    this.senderTag = const Value.absent(),
+    this.isMine = const Value.absent(),
+    this.serverSeq = const Value.absent(),
+    this.label = const Value.absent(),
+    this.body = const Value.absent(),
+    this.mediaId = const Value.absent(),
+    this.sentAt = const Value.absent(),
+    this.receivedAt = const Value.absent(),
+    this.sortKey = const Value.absent(),
+    this.state = const Value.absent(),
+    this.failReason = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MessagesCompanion.insert({
+    required String id,
+    required String chatId,
+    required String senderTag,
+    required bool isMine,
+    this.serverSeq = const Value.absent(),
+    required String label,
+    this.body = const Value.absent(),
+    this.mediaId = const Value.absent(),
+    this.sentAt = const Value.absent(),
+    this.receivedAt = const Value.absent(),
+    required int sortKey,
+    required String state,
+    this.failReason = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       chatId = Value(chatId),
+       senderTag = Value(senderTag),
+       isMine = Value(isMine),
+       label = Value(label),
+       sortKey = Value(sortKey),
+       state = Value(state);
+  static Insertable<MessageRow> custom({
+    Expression<String>? id,
+    Expression<String>? chatId,
+    Expression<String>? senderTag,
+    Expression<bool>? isMine,
+    Expression<int>? serverSeq,
+    Expression<String>? label,
+    Expression<String>? body,
+    Expression<String>? mediaId,
+    Expression<DateTime>? sentAt,
+    Expression<DateTime>? receivedAt,
+    Expression<int>? sortKey,
+    Expression<String>? state,
+    Expression<String>? failReason,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (chatId != null) 'chat_id': chatId,
+      if (senderTag != null) 'sender_tag': senderTag,
+      if (isMine != null) 'is_mine': isMine,
+      if (serverSeq != null) 'server_seq': serverSeq,
+      if (label != null) 'label': label,
+      if (body != null) 'body': body,
+      if (mediaId != null) 'media_id': mediaId,
+      if (sentAt != null) 'sent_at': sentAt,
+      if (receivedAt != null) 'received_at': receivedAt,
+      if (sortKey != null) 'sort_key': sortKey,
+      if (state != null) 'state': state,
+      if (failReason != null) 'fail_reason': failReason,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MessagesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? chatId,
+    Value<String>? senderTag,
+    Value<bool>? isMine,
+    Value<int?>? serverSeq,
+    Value<String>? label,
+    Value<String?>? body,
+    Value<String?>? mediaId,
+    Value<DateTime?>? sentAt,
+    Value<DateTime?>? receivedAt,
+    Value<int>? sortKey,
+    Value<String>? state,
+    Value<String?>? failReason,
+    Value<int>? rowid,
+  }) {
+    return MessagesCompanion(
+      id: id ?? this.id,
+      chatId: chatId ?? this.chatId,
+      senderTag: senderTag ?? this.senderTag,
+      isMine: isMine ?? this.isMine,
+      serverSeq: serverSeq ?? this.serverSeq,
+      label: label ?? this.label,
+      body: body ?? this.body,
+      mediaId: mediaId ?? this.mediaId,
+      sentAt: sentAt ?? this.sentAt,
+      receivedAt: receivedAt ?? this.receivedAt,
+      sortKey: sortKey ?? this.sortKey,
+      state: state ?? this.state,
+      failReason: failReason ?? this.failReason,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (chatId.present) {
+      map['chat_id'] = Variable<String>(chatId.value);
+    }
+    if (senderTag.present) {
+      map['sender_tag'] = Variable<String>(senderTag.value);
+    }
+    if (isMine.present) {
+      map['is_mine'] = Variable<bool>(isMine.value);
+    }
+    if (serverSeq.present) {
+      map['server_seq'] = Variable<int>(serverSeq.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (mediaId.present) {
+      map['media_id'] = Variable<String>(mediaId.value);
+    }
+    if (sentAt.present) {
+      map['sent_at'] = Variable<DateTime>(sentAt.value);
+    }
+    if (receivedAt.present) {
+      map['received_at'] = Variable<DateTime>(receivedAt.value);
+    }
+    if (sortKey.present) {
+      map['sort_key'] = Variable<int>(sortKey.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (failReason.present) {
+      map['fail_reason'] = Variable<String>(failReason.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MessagesCompanion(')
+          ..write('id: $id, ')
+          ..write('chatId: $chatId, ')
+          ..write('senderTag: $senderTag, ')
+          ..write('isMine: $isMine, ')
+          ..write('serverSeq: $serverSeq, ')
+          ..write('label: $label, ')
+          ..write('body: $body, ')
+          ..write('mediaId: $mediaId, ')
+          ..write('sentAt: $sentAt, ')
+          ..write('receivedAt: $receivedAt, ')
+          ..write('sortKey: $sortKey, ')
+          ..write('state: $state, ')
+          ..write('failReason: $failReason, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $OutboxTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _messageIdMeta = const VerificationMeta(
+    'messageId',
+  );
+  @override
+  late final GeneratedColumn<String> messageId = GeneratedColumn<String>(
+    'message_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES messages (id)',
+    ),
+  );
+  static const VerificationMeta _attemptsMeta = const VerificationMeta(
+    'attempts',
+  );
+  @override
+  late final GeneratedColumn<int> attempts = GeneratedColumn<int>(
+    'attempts',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nextAttemptAtMeta = const VerificationMeta(
+    'nextAttemptAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> nextAttemptAt =
+      GeneratedColumn<DateTime>(
+        'next_attempt_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _uploadDoneMeta = const VerificationMeta(
+    'uploadDone',
+  );
+  @override
+  late final GeneratedColumn<bool> uploadDone = GeneratedColumn<bool>(
+    'upload_done',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("upload_done" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _lastErrorMeta = const VerificationMeta(
+    'lastError',
+  );
+  @override
+  late final GeneratedColumn<String> lastError = GeneratedColumn<String>(
+    'last_error',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    messageId,
+    attempts,
+    nextAttemptAt,
+    uploadDone,
+    lastError,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'outbox';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<OutboxRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('message_id')) {
+      context.handle(
+        _messageIdMeta,
+        messageId.isAcceptableOrUnknown(data['message_id']!, _messageIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_messageIdMeta);
+    }
+    if (data.containsKey('attempts')) {
+      context.handle(
+        _attemptsMeta,
+        attempts.isAcceptableOrUnknown(data['attempts']!, _attemptsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_attemptsMeta);
+    }
+    if (data.containsKey('next_attempt_at')) {
+      context.handle(
+        _nextAttemptAtMeta,
+        nextAttemptAt.isAcceptableOrUnknown(
+          data['next_attempt_at']!,
+          _nextAttemptAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('upload_done')) {
+      context.handle(
+        _uploadDoneMeta,
+        uploadDone.isAcceptableOrUnknown(data['upload_done']!, _uploadDoneMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uploadDoneMeta);
+    }
+    if (data.containsKey('last_error')) {
+      context.handle(
+        _lastErrorMeta,
+        lastError.isAcceptableOrUnknown(data['last_error']!, _lastErrorMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {messageId};
+  @override
+  OutboxRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return OutboxRow(
+      messageId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}message_id'],
+      )!,
+      attempts: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}attempts'],
+      )!,
+      nextAttemptAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}next_attempt_at'],
+      ),
+      uploadDone: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}upload_done'],
+      )!,
+      lastError: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_error'],
+      ),
+    );
+  }
+
+  @override
+  $OutboxTable createAlias(String alias) {
+    return $OutboxTable(attachedDatabase, alias);
+  }
+}
+
+class OutboxRow extends DataClass implements Insertable<OutboxRow> {
+  final String messageId;
+  final int attempts;
+  final DateTime? nextAttemptAt;
+  final bool uploadDone;
+  final String? lastError;
+  const OutboxRow({
+    required this.messageId,
+    required this.attempts,
+    this.nextAttemptAt,
+    required this.uploadDone,
+    this.lastError,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['message_id'] = Variable<String>(messageId);
+    map['attempts'] = Variable<int>(attempts);
+    if (!nullToAbsent || nextAttemptAt != null) {
+      map['next_attempt_at'] = Variable<DateTime>(nextAttemptAt);
+    }
+    map['upload_done'] = Variable<bool>(uploadDone);
+    if (!nullToAbsent || lastError != null) {
+      map['last_error'] = Variable<String>(lastError);
+    }
+    return map;
+  }
+
+  OutboxCompanion toCompanion(bool nullToAbsent) {
+    return OutboxCompanion(
+      messageId: Value(messageId),
+      attempts: Value(attempts),
+      nextAttemptAt: nextAttemptAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nextAttemptAt),
+      uploadDone: Value(uploadDone),
+      lastError: lastError == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastError),
+    );
+  }
+
+  factory OutboxRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return OutboxRow(
+      messageId: serializer.fromJson<String>(json['messageId']),
+      attempts: serializer.fromJson<int>(json['attempts']),
+      nextAttemptAt: serializer.fromJson<DateTime?>(json['nextAttemptAt']),
+      uploadDone: serializer.fromJson<bool>(json['uploadDone']),
+      lastError: serializer.fromJson<String?>(json['lastError']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'messageId': serializer.toJson<String>(messageId),
+      'attempts': serializer.toJson<int>(attempts),
+      'nextAttemptAt': serializer.toJson<DateTime?>(nextAttemptAt),
+      'uploadDone': serializer.toJson<bool>(uploadDone),
+      'lastError': serializer.toJson<String?>(lastError),
+    };
+  }
+
+  OutboxRow copyWith({
+    String? messageId,
+    int? attempts,
+    Value<DateTime?> nextAttemptAt = const Value.absent(),
+    bool? uploadDone,
+    Value<String?> lastError = const Value.absent(),
+  }) => OutboxRow(
+    messageId: messageId ?? this.messageId,
+    attempts: attempts ?? this.attempts,
+    nextAttemptAt: nextAttemptAt.present
+        ? nextAttemptAt.value
+        : this.nextAttemptAt,
+    uploadDone: uploadDone ?? this.uploadDone,
+    lastError: lastError.present ? lastError.value : this.lastError,
+  );
+  OutboxRow copyWithCompanion(OutboxCompanion data) {
+    return OutboxRow(
+      messageId: data.messageId.present ? data.messageId.value : this.messageId,
+      attempts: data.attempts.present ? data.attempts.value : this.attempts,
+      nextAttemptAt: data.nextAttemptAt.present
+          ? data.nextAttemptAt.value
+          : this.nextAttemptAt,
+      uploadDone: data.uploadDone.present
+          ? data.uploadDone.value
+          : this.uploadDone,
+      lastError: data.lastError.present ? data.lastError.value : this.lastError,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OutboxRow(')
+          ..write('messageId: $messageId, ')
+          ..write('attempts: $attempts, ')
+          ..write('nextAttemptAt: $nextAttemptAt, ')
+          ..write('uploadDone: $uploadDone, ')
+          ..write('lastError: $lastError')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(messageId, attempts, nextAttemptAt, uploadDone, lastError);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is OutboxRow &&
+          other.messageId == this.messageId &&
+          other.attempts == this.attempts &&
+          other.nextAttemptAt == this.nextAttemptAt &&
+          other.uploadDone == this.uploadDone &&
+          other.lastError == this.lastError);
+}
+
+class OutboxCompanion extends UpdateCompanion<OutboxRow> {
+  final Value<String> messageId;
+  final Value<int> attempts;
+  final Value<DateTime?> nextAttemptAt;
+  final Value<bool> uploadDone;
+  final Value<String?> lastError;
+  final Value<int> rowid;
+  const OutboxCompanion({
+    this.messageId = const Value.absent(),
+    this.attempts = const Value.absent(),
+    this.nextAttemptAt = const Value.absent(),
+    this.uploadDone = const Value.absent(),
+    this.lastError = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  OutboxCompanion.insert({
+    required String messageId,
+    required int attempts,
+    this.nextAttemptAt = const Value.absent(),
+    required bool uploadDone,
+    this.lastError = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : messageId = Value(messageId),
+       attempts = Value(attempts),
+       uploadDone = Value(uploadDone);
+  static Insertable<OutboxRow> custom({
+    Expression<String>? messageId,
+    Expression<int>? attempts,
+    Expression<DateTime>? nextAttemptAt,
+    Expression<bool>? uploadDone,
+    Expression<String>? lastError,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (messageId != null) 'message_id': messageId,
+      if (attempts != null) 'attempts': attempts,
+      if (nextAttemptAt != null) 'next_attempt_at': nextAttemptAt,
+      if (uploadDone != null) 'upload_done': uploadDone,
+      if (lastError != null) 'last_error': lastError,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  OutboxCompanion copyWith({
+    Value<String>? messageId,
+    Value<int>? attempts,
+    Value<DateTime?>? nextAttemptAt,
+    Value<bool>? uploadDone,
+    Value<String?>? lastError,
+    Value<int>? rowid,
+  }) {
+    return OutboxCompanion(
+      messageId: messageId ?? this.messageId,
+      attempts: attempts ?? this.attempts,
+      nextAttemptAt: nextAttemptAt ?? this.nextAttemptAt,
+      uploadDone: uploadDone ?? this.uploadDone,
+      lastError: lastError ?? this.lastError,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (messageId.present) {
+      map['message_id'] = Variable<String>(messageId.value);
+    }
+    if (attempts.present) {
+      map['attempts'] = Variable<int>(attempts.value);
+    }
+    if (nextAttemptAt.present) {
+      map['next_attempt_at'] = Variable<DateTime>(nextAttemptAt.value);
+    }
+    if (uploadDone.present) {
+      map['upload_done'] = Variable<bool>(uploadDone.value);
+    }
+    if (lastError.present) {
+      map['last_error'] = Variable<String>(lastError.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OutboxCompanion(')
+          ..write('messageId: $messageId, ')
+          ..write('attempts: $attempts, ')
+          ..write('nextAttemptAt: $nextAttemptAt, ')
+          ..write('uploadDone: $uploadDone, ')
+          ..write('lastError: $lastError, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ChatKeysTable extends ChatKeys
+    with TableInfo<$ChatKeysTable, ChatKeyRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ChatKeysTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _chatIdMeta = const VerificationMeta('chatId');
+  @override
+  late final GeneratedColumn<String> chatId = GeneratedColumn<String>(
+    'chat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES chats (id)',
+    ),
+  );
+  static const VerificationMeta _generationMeta = const VerificationMeta(
+    'generation',
+  );
+  @override
+  late final GeneratedColumn<int> generation = GeneratedColumn<int>(
+    'generation',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cryptoGroupIdMeta = const VerificationMeta(
+    'cryptoGroupId',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> cryptoGroupId =
+      GeneratedColumn<Uint8List>(
+        'crypto_group_id',
+        aliasedName,
+        false,
+        type: DriftSqlType.blob,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _epochMeta = const VerificationMeta('epoch');
+  @override
+  late final GeneratedColumn<int> epoch = GeneratedColumn<int>(
+    'epoch',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isCurrentMeta = const VerificationMeta(
+    'isCurrent',
+  );
+  @override
+  late final GeneratedColumn<bool> isCurrent = GeneratedColumn<bool>(
+    'is_current',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_current" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _mySignerMeta = const VerificationMeta(
+    'mySigner',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> mySigner = GeneratedColumn<Uint8List>(
+    'my_signer',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hasOldKeysMeta = const VerificationMeta(
+    'hasOldKeys',
+  );
+  @override
+  late final GeneratedColumn<bool> hasOldKeys = GeneratedColumn<bool>(
+    'has_old_keys',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("has_old_keys" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _needsRejoinMeta = const VerificationMeta(
+    'needsRejoin',
+  );
+  @override
+  late final GeneratedColumn<bool> needsRejoin = GeneratedColumn<bool>(
+    'needs_rejoin',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("needs_rejoin" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    chatId,
+    generation,
+    cryptoGroupId,
+    epoch,
+    isCurrent,
+    mySigner,
+    hasOldKeys,
+    needsRejoin,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'chat_keys';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ChatKeyRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('chat_id')) {
+      context.handle(
+        _chatIdMeta,
+        chatId.isAcceptableOrUnknown(data['chat_id']!, _chatIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_chatIdMeta);
+    }
+    if (data.containsKey('generation')) {
+      context.handle(
+        _generationMeta,
+        generation.isAcceptableOrUnknown(data['generation']!, _generationMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_generationMeta);
+    }
+    if (data.containsKey('crypto_group_id')) {
+      context.handle(
+        _cryptoGroupIdMeta,
+        cryptoGroupId.isAcceptableOrUnknown(
+          data['crypto_group_id']!,
+          _cryptoGroupIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_cryptoGroupIdMeta);
+    }
+    if (data.containsKey('epoch')) {
+      context.handle(
+        _epochMeta,
+        epoch.isAcceptableOrUnknown(data['epoch']!, _epochMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_epochMeta);
+    }
+    if (data.containsKey('is_current')) {
+      context.handle(
+        _isCurrentMeta,
+        isCurrent.isAcceptableOrUnknown(data['is_current']!, _isCurrentMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_isCurrentMeta);
+    }
+    if (data.containsKey('my_signer')) {
+      context.handle(
+        _mySignerMeta,
+        mySigner.isAcceptableOrUnknown(data['my_signer']!, _mySignerMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mySignerMeta);
+    }
+    if (data.containsKey('has_old_keys')) {
+      context.handle(
+        _hasOldKeysMeta,
+        hasOldKeys.isAcceptableOrUnknown(
+          data['has_old_keys']!,
+          _hasOldKeysMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_hasOldKeysMeta);
+    }
+    if (data.containsKey('needs_rejoin')) {
+      context.handle(
+        _needsRejoinMeta,
+        needsRejoin.isAcceptableOrUnknown(
+          data['needs_rejoin']!,
+          _needsRejoinMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_needsRejoinMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {chatId, generation};
+  @override
+  ChatKeyRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ChatKeyRow(
+      chatId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}chat_id'],
+      )!,
+      generation: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}generation'],
+      )!,
+      cryptoGroupId: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}crypto_group_id'],
+      )!,
+      epoch: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}epoch'],
+      )!,
+      isCurrent: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_current'],
+      )!,
+      mySigner: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}my_signer'],
+      )!,
+      hasOldKeys: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}has_old_keys'],
+      )!,
+      needsRejoin: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}needs_rejoin'],
+      )!,
+    );
+  }
+
+  @override
+  $ChatKeysTable createAlias(String alias) {
+    return $ChatKeysTable(attachedDatabase, alias);
+  }
+}
+
+class ChatKeyRow extends DataClass implements Insertable<ChatKeyRow> {
+  final String chatId;
+  final int generation;
+  final Uint8List cryptoGroupId;
+  final int epoch;
+  final bool isCurrent;
+  final Uint8List mySigner;
+  final bool hasOldKeys;
+  final bool needsRejoin;
+  const ChatKeyRow({
+    required this.chatId,
+    required this.generation,
+    required this.cryptoGroupId,
+    required this.epoch,
+    required this.isCurrent,
+    required this.mySigner,
+    required this.hasOldKeys,
+    required this.needsRejoin,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['chat_id'] = Variable<String>(chatId);
+    map['generation'] = Variable<int>(generation);
+    map['crypto_group_id'] = Variable<Uint8List>(cryptoGroupId);
+    map['epoch'] = Variable<int>(epoch);
+    map['is_current'] = Variable<bool>(isCurrent);
+    map['my_signer'] = Variable<Uint8List>(mySigner);
+    map['has_old_keys'] = Variable<bool>(hasOldKeys);
+    map['needs_rejoin'] = Variable<bool>(needsRejoin);
+    return map;
+  }
+
+  ChatKeysCompanion toCompanion(bool nullToAbsent) {
+    return ChatKeysCompanion(
+      chatId: Value(chatId),
+      generation: Value(generation),
+      cryptoGroupId: Value(cryptoGroupId),
+      epoch: Value(epoch),
+      isCurrent: Value(isCurrent),
+      mySigner: Value(mySigner),
+      hasOldKeys: Value(hasOldKeys),
+      needsRejoin: Value(needsRejoin),
+    );
+  }
+
+  factory ChatKeyRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ChatKeyRow(
+      chatId: serializer.fromJson<String>(json['chatId']),
+      generation: serializer.fromJson<int>(json['generation']),
+      cryptoGroupId: serializer.fromJson<Uint8List>(json['cryptoGroupId']),
+      epoch: serializer.fromJson<int>(json['epoch']),
+      isCurrent: serializer.fromJson<bool>(json['isCurrent']),
+      mySigner: serializer.fromJson<Uint8List>(json['mySigner']),
+      hasOldKeys: serializer.fromJson<bool>(json['hasOldKeys']),
+      needsRejoin: serializer.fromJson<bool>(json['needsRejoin']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'chatId': serializer.toJson<String>(chatId),
+      'generation': serializer.toJson<int>(generation),
+      'cryptoGroupId': serializer.toJson<Uint8List>(cryptoGroupId),
+      'epoch': serializer.toJson<int>(epoch),
+      'isCurrent': serializer.toJson<bool>(isCurrent),
+      'mySigner': serializer.toJson<Uint8List>(mySigner),
+      'hasOldKeys': serializer.toJson<bool>(hasOldKeys),
+      'needsRejoin': serializer.toJson<bool>(needsRejoin),
+    };
+  }
+
+  ChatKeyRow copyWith({
+    String? chatId,
+    int? generation,
+    Uint8List? cryptoGroupId,
+    int? epoch,
+    bool? isCurrent,
+    Uint8List? mySigner,
+    bool? hasOldKeys,
+    bool? needsRejoin,
+  }) => ChatKeyRow(
+    chatId: chatId ?? this.chatId,
+    generation: generation ?? this.generation,
+    cryptoGroupId: cryptoGroupId ?? this.cryptoGroupId,
+    epoch: epoch ?? this.epoch,
+    isCurrent: isCurrent ?? this.isCurrent,
+    mySigner: mySigner ?? this.mySigner,
+    hasOldKeys: hasOldKeys ?? this.hasOldKeys,
+    needsRejoin: needsRejoin ?? this.needsRejoin,
+  );
+  ChatKeyRow copyWithCompanion(ChatKeysCompanion data) {
+    return ChatKeyRow(
+      chatId: data.chatId.present ? data.chatId.value : this.chatId,
+      generation: data.generation.present
+          ? data.generation.value
+          : this.generation,
+      cryptoGroupId: data.cryptoGroupId.present
+          ? data.cryptoGroupId.value
+          : this.cryptoGroupId,
+      epoch: data.epoch.present ? data.epoch.value : this.epoch,
+      isCurrent: data.isCurrent.present ? data.isCurrent.value : this.isCurrent,
+      mySigner: data.mySigner.present ? data.mySigner.value : this.mySigner,
+      hasOldKeys: data.hasOldKeys.present
+          ? data.hasOldKeys.value
+          : this.hasOldKeys,
+      needsRejoin: data.needsRejoin.present
+          ? data.needsRejoin.value
+          : this.needsRejoin,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ChatKeyRow(')
+          ..write('chatId: $chatId, ')
+          ..write('generation: $generation, ')
+          ..write('cryptoGroupId: $cryptoGroupId, ')
+          ..write('epoch: $epoch, ')
+          ..write('isCurrent: $isCurrent, ')
+          ..write('mySigner: $mySigner, ')
+          ..write('hasOldKeys: $hasOldKeys, ')
+          ..write('needsRejoin: $needsRejoin')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    chatId,
+    generation,
+    $driftBlobEquality.hash(cryptoGroupId),
+    epoch,
+    isCurrent,
+    $driftBlobEquality.hash(mySigner),
+    hasOldKeys,
+    needsRejoin,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ChatKeyRow &&
+          other.chatId == this.chatId &&
+          other.generation == this.generation &&
+          $driftBlobEquality.equals(other.cryptoGroupId, this.cryptoGroupId) &&
+          other.epoch == this.epoch &&
+          other.isCurrent == this.isCurrent &&
+          $driftBlobEquality.equals(other.mySigner, this.mySigner) &&
+          other.hasOldKeys == this.hasOldKeys &&
+          other.needsRejoin == this.needsRejoin);
+}
+
+class ChatKeysCompanion extends UpdateCompanion<ChatKeyRow> {
+  final Value<String> chatId;
+  final Value<int> generation;
+  final Value<Uint8List> cryptoGroupId;
+  final Value<int> epoch;
+  final Value<bool> isCurrent;
+  final Value<Uint8List> mySigner;
+  final Value<bool> hasOldKeys;
+  final Value<bool> needsRejoin;
+  final Value<int> rowid;
+  const ChatKeysCompanion({
+    this.chatId = const Value.absent(),
+    this.generation = const Value.absent(),
+    this.cryptoGroupId = const Value.absent(),
+    this.epoch = const Value.absent(),
+    this.isCurrent = const Value.absent(),
+    this.mySigner = const Value.absent(),
+    this.hasOldKeys = const Value.absent(),
+    this.needsRejoin = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ChatKeysCompanion.insert({
+    required String chatId,
+    required int generation,
+    required Uint8List cryptoGroupId,
+    required int epoch,
+    required bool isCurrent,
+    required Uint8List mySigner,
+    required bool hasOldKeys,
+    required bool needsRejoin,
+    this.rowid = const Value.absent(),
+  }) : chatId = Value(chatId),
+       generation = Value(generation),
+       cryptoGroupId = Value(cryptoGroupId),
+       epoch = Value(epoch),
+       isCurrent = Value(isCurrent),
+       mySigner = Value(mySigner),
+       hasOldKeys = Value(hasOldKeys),
+       needsRejoin = Value(needsRejoin);
+  static Insertable<ChatKeyRow> custom({
+    Expression<String>? chatId,
+    Expression<int>? generation,
+    Expression<Uint8List>? cryptoGroupId,
+    Expression<int>? epoch,
+    Expression<bool>? isCurrent,
+    Expression<Uint8List>? mySigner,
+    Expression<bool>? hasOldKeys,
+    Expression<bool>? needsRejoin,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (chatId != null) 'chat_id': chatId,
+      if (generation != null) 'generation': generation,
+      if (cryptoGroupId != null) 'crypto_group_id': cryptoGroupId,
+      if (epoch != null) 'epoch': epoch,
+      if (isCurrent != null) 'is_current': isCurrent,
+      if (mySigner != null) 'my_signer': mySigner,
+      if (hasOldKeys != null) 'has_old_keys': hasOldKeys,
+      if (needsRejoin != null) 'needs_rejoin': needsRejoin,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ChatKeysCompanion copyWith({
+    Value<String>? chatId,
+    Value<int>? generation,
+    Value<Uint8List>? cryptoGroupId,
+    Value<int>? epoch,
+    Value<bool>? isCurrent,
+    Value<Uint8List>? mySigner,
+    Value<bool>? hasOldKeys,
+    Value<bool>? needsRejoin,
+    Value<int>? rowid,
+  }) {
+    return ChatKeysCompanion(
+      chatId: chatId ?? this.chatId,
+      generation: generation ?? this.generation,
+      cryptoGroupId: cryptoGroupId ?? this.cryptoGroupId,
+      epoch: epoch ?? this.epoch,
+      isCurrent: isCurrent ?? this.isCurrent,
+      mySigner: mySigner ?? this.mySigner,
+      hasOldKeys: hasOldKeys ?? this.hasOldKeys,
+      needsRejoin: needsRejoin ?? this.needsRejoin,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (chatId.present) {
+      map['chat_id'] = Variable<String>(chatId.value);
+    }
+    if (generation.present) {
+      map['generation'] = Variable<int>(generation.value);
+    }
+    if (cryptoGroupId.present) {
+      map['crypto_group_id'] = Variable<Uint8List>(cryptoGroupId.value);
+    }
+    if (epoch.present) {
+      map['epoch'] = Variable<int>(epoch.value);
+    }
+    if (isCurrent.present) {
+      map['is_current'] = Variable<bool>(isCurrent.value);
+    }
+    if (mySigner.present) {
+      map['my_signer'] = Variable<Uint8List>(mySigner.value);
+    }
+    if (hasOldKeys.present) {
+      map['has_old_keys'] = Variable<bool>(hasOldKeys.value);
+    }
+    if (needsRejoin.present) {
+      map['needs_rejoin'] = Variable<bool>(needsRejoin.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ChatKeysCompanion(')
+          ..write('chatId: $chatId, ')
+          ..write('generation: $generation, ')
+          ..write('cryptoGroupId: $cryptoGroupId, ')
+          ..write('epoch: $epoch, ')
+          ..write('isCurrent: $isCurrent, ')
+          ..write('mySigner: $mySigner, ')
+          ..write('hasOldKeys: $hasOldKeys, ')
+          ..write('needsRejoin: $needsRejoin, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $UsedInvitesTable extends UsedInvites
+    with TableInfo<$UsedInvitesTable, UsedInviteRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UsedInvitesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _oneTimePublicKeyMeta = const VerificationMeta(
+    'oneTimePublicKey',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> oneTimePublicKey =
+      GeneratedColumn<Uint8List>(
+        'one_time_public_key',
+        aliasedName,
+        false,
+        type: DriftSqlType.blob,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _chatIdMeta = const VerificationMeta('chatId');
+  @override
+  late final GeneratedColumn<String> chatId = GeneratedColumn<String>(
+    'chat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [oneTimePublicKey, chatId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'used_invites';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UsedInviteRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('one_time_public_key')) {
+      context.handle(
+        _oneTimePublicKeyMeta,
+        oneTimePublicKey.isAcceptableOrUnknown(
+          data['one_time_public_key']!,
+          _oneTimePublicKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_oneTimePublicKeyMeta);
+    }
+    if (data.containsKey('chat_id')) {
+      context.handle(
+        _chatIdMeta,
+        chatId.isAcceptableOrUnknown(data['chat_id']!, _chatIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_chatIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {oneTimePublicKey};
+  @override
+  UsedInviteRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UsedInviteRow(
+      oneTimePublicKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}one_time_public_key'],
+      )!,
+      chatId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}chat_id'],
+      )!,
+    );
+  }
+
+  @override
+  $UsedInvitesTable createAlias(String alias) {
+    return $UsedInvitesTable(attachedDatabase, alias);
+  }
+}
+
+class UsedInviteRow extends DataClass implements Insertable<UsedInviteRow> {
+  final Uint8List oneTimePublicKey;
+  final String chatId;
+  const UsedInviteRow({required this.oneTimePublicKey, required this.chatId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['one_time_public_key'] = Variable<Uint8List>(oneTimePublicKey);
+    map['chat_id'] = Variable<String>(chatId);
+    return map;
+  }
+
+  UsedInvitesCompanion toCompanion(bool nullToAbsent) {
+    return UsedInvitesCompanion(
+      oneTimePublicKey: Value(oneTimePublicKey),
+      chatId: Value(chatId),
+    );
+  }
+
+  factory UsedInviteRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UsedInviteRow(
+      oneTimePublicKey: serializer.fromJson<Uint8List>(
+        json['oneTimePublicKey'],
+      ),
+      chatId: serializer.fromJson<String>(json['chatId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'oneTimePublicKey': serializer.toJson<Uint8List>(oneTimePublicKey),
+      'chatId': serializer.toJson<String>(chatId),
+    };
+  }
+
+  UsedInviteRow copyWith({Uint8List? oneTimePublicKey, String? chatId}) =>
+      UsedInviteRow(
+        oneTimePublicKey: oneTimePublicKey ?? this.oneTimePublicKey,
+        chatId: chatId ?? this.chatId,
+      );
+  UsedInviteRow copyWithCompanion(UsedInvitesCompanion data) {
+    return UsedInviteRow(
+      oneTimePublicKey: data.oneTimePublicKey.present
+          ? data.oneTimePublicKey.value
+          : this.oneTimePublicKey,
+      chatId: data.chatId.present ? data.chatId.value : this.chatId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UsedInviteRow(')
+          ..write('oneTimePublicKey: $oneTimePublicKey, ')
+          ..write('chatId: $chatId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash($driftBlobEquality.hash(oneTimePublicKey), chatId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UsedInviteRow &&
+          $driftBlobEquality.equals(
+            other.oneTimePublicKey,
+            this.oneTimePublicKey,
+          ) &&
+          other.chatId == this.chatId);
+}
+
+class UsedInvitesCompanion extends UpdateCompanion<UsedInviteRow> {
+  final Value<Uint8List> oneTimePublicKey;
+  final Value<String> chatId;
+  final Value<int> rowid;
+  const UsedInvitesCompanion({
+    this.oneTimePublicKey = const Value.absent(),
+    this.chatId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  UsedInvitesCompanion.insert({
+    required Uint8List oneTimePublicKey,
+    required String chatId,
+    this.rowid = const Value.absent(),
+  }) : oneTimePublicKey = Value(oneTimePublicKey),
+       chatId = Value(chatId);
+  static Insertable<UsedInviteRow> custom({
+    Expression<Uint8List>? oneTimePublicKey,
+    Expression<String>? chatId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (oneTimePublicKey != null) 'one_time_public_key': oneTimePublicKey,
+      if (chatId != null) 'chat_id': chatId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  UsedInvitesCompanion copyWith({
+    Value<Uint8List>? oneTimePublicKey,
+    Value<String>? chatId,
+    Value<int>? rowid,
+  }) {
+    return UsedInvitesCompanion(
+      oneTimePublicKey: oneTimePublicKey ?? this.oneTimePublicKey,
+      chatId: chatId ?? this.chatId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (oneTimePublicKey.present) {
+      map['one_time_public_key'] = Variable<Uint8List>(oneTimePublicKey.value);
+    }
+    if (chatId.present) {
+      map['chat_id'] = Variable<String>(chatId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UsedInvitesCompanion(')
+          ..write('oneTimePublicKey: $oneTimePublicKey, ')
+          ..write('chatId: $chatId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PendingInviteKeysTable extends PendingInviteKeys
+    with TableInfo<$PendingInviteKeysTable, PendingInviteKeyRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PendingInviteKeysTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _inviteIdMeta = const VerificationMeta(
+    'inviteId',
+  );
+  @override
+  late final GeneratedColumn<String> inviteId = GeneratedColumn<String>(
+    'invite_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _chatIdMeta = const VerificationMeta('chatId');
+  @override
+  late final GeneratedColumn<String> chatId = GeneratedColumn<String>(
+    'chat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _signedInviteMeta = const VerificationMeta(
+    'signedInvite',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> signedInvite =
+      GeneratedColumn<Uint8List>(
+        'signed_invite',
+        aliasedName,
+        false,
+        type: DriftSqlType.blob,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _oneTimePrivateKeyMeta = const VerificationMeta(
+    'oneTimePrivateKey',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> oneTimePrivateKey =
+      GeneratedColumn<Uint8List>(
+        'one_time_private_key',
+        aliasedName,
+        false,
+        type: DriftSqlType.blob,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _expiresAtMeta = const VerificationMeta(
+    'expiresAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> expiresAt = GeneratedColumn<DateTime>(
+    'expires_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    inviteId,
+    chatId,
+    signedInvite,
+    oneTimePrivateKey,
+    expiresAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pending_invite_keys';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PendingInviteKeyRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('invite_id')) {
+      context.handle(
+        _inviteIdMeta,
+        inviteId.isAcceptableOrUnknown(data['invite_id']!, _inviteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_inviteIdMeta);
+    }
+    if (data.containsKey('chat_id')) {
+      context.handle(
+        _chatIdMeta,
+        chatId.isAcceptableOrUnknown(data['chat_id']!, _chatIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_chatIdMeta);
+    }
+    if (data.containsKey('signed_invite')) {
+      context.handle(
+        _signedInviteMeta,
+        signedInvite.isAcceptableOrUnknown(
+          data['signed_invite']!,
+          _signedInviteMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_signedInviteMeta);
+    }
+    if (data.containsKey('one_time_private_key')) {
+      context.handle(
+        _oneTimePrivateKeyMeta,
+        oneTimePrivateKey.isAcceptableOrUnknown(
+          data['one_time_private_key']!,
+          _oneTimePrivateKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_oneTimePrivateKeyMeta);
+    }
+    if (data.containsKey('expires_at')) {
+      context.handle(
+        _expiresAtMeta,
+        expiresAt.isAcceptableOrUnknown(data['expires_at']!, _expiresAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expiresAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {inviteId};
+  @override
+  PendingInviteKeyRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PendingInviteKeyRow(
+      inviteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invite_id'],
+      )!,
+      chatId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}chat_id'],
+      )!,
+      signedInvite: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}signed_invite'],
+      )!,
+      oneTimePrivateKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}one_time_private_key'],
+      )!,
+      expiresAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}expires_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PendingInviteKeysTable createAlias(String alias) {
+    return $PendingInviteKeysTable(attachedDatabase, alias);
+  }
+}
+
+class PendingInviteKeyRow extends DataClass
+    implements Insertable<PendingInviteKeyRow> {
+  final String inviteId;
+  final String chatId;
+  final Uint8List signedInvite;
+  final Uint8List oneTimePrivateKey;
+  final DateTime expiresAt;
+  const PendingInviteKeyRow({
+    required this.inviteId,
+    required this.chatId,
+    required this.signedInvite,
+    required this.oneTimePrivateKey,
+    required this.expiresAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['invite_id'] = Variable<String>(inviteId);
+    map['chat_id'] = Variable<String>(chatId);
+    map['signed_invite'] = Variable<Uint8List>(signedInvite);
+    map['one_time_private_key'] = Variable<Uint8List>(oneTimePrivateKey);
+    map['expires_at'] = Variable<DateTime>(expiresAt);
+    return map;
+  }
+
+  PendingInviteKeysCompanion toCompanion(bool nullToAbsent) {
+    return PendingInviteKeysCompanion(
+      inviteId: Value(inviteId),
+      chatId: Value(chatId),
+      signedInvite: Value(signedInvite),
+      oneTimePrivateKey: Value(oneTimePrivateKey),
+      expiresAt: Value(expiresAt),
+    );
+  }
+
+  factory PendingInviteKeyRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PendingInviteKeyRow(
+      inviteId: serializer.fromJson<String>(json['inviteId']),
+      chatId: serializer.fromJson<String>(json['chatId']),
+      signedInvite: serializer.fromJson<Uint8List>(json['signedInvite']),
+      oneTimePrivateKey: serializer.fromJson<Uint8List>(
+        json['oneTimePrivateKey'],
+      ),
+      expiresAt: serializer.fromJson<DateTime>(json['expiresAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'inviteId': serializer.toJson<String>(inviteId),
+      'chatId': serializer.toJson<String>(chatId),
+      'signedInvite': serializer.toJson<Uint8List>(signedInvite),
+      'oneTimePrivateKey': serializer.toJson<Uint8List>(oneTimePrivateKey),
+      'expiresAt': serializer.toJson<DateTime>(expiresAt),
+    };
+  }
+
+  PendingInviteKeyRow copyWith({
+    String? inviteId,
+    String? chatId,
+    Uint8List? signedInvite,
+    Uint8List? oneTimePrivateKey,
+    DateTime? expiresAt,
+  }) => PendingInviteKeyRow(
+    inviteId: inviteId ?? this.inviteId,
+    chatId: chatId ?? this.chatId,
+    signedInvite: signedInvite ?? this.signedInvite,
+    oneTimePrivateKey: oneTimePrivateKey ?? this.oneTimePrivateKey,
+    expiresAt: expiresAt ?? this.expiresAt,
+  );
+  PendingInviteKeyRow copyWithCompanion(PendingInviteKeysCompanion data) {
+    return PendingInviteKeyRow(
+      inviteId: data.inviteId.present ? data.inviteId.value : this.inviteId,
+      chatId: data.chatId.present ? data.chatId.value : this.chatId,
+      signedInvite: data.signedInvite.present
+          ? data.signedInvite.value
+          : this.signedInvite,
+      oneTimePrivateKey: data.oneTimePrivateKey.present
+          ? data.oneTimePrivateKey.value
+          : this.oneTimePrivateKey,
+      expiresAt: data.expiresAt.present ? data.expiresAt.value : this.expiresAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PendingInviteKeyRow(')
+          ..write('inviteId: $inviteId, ')
+          ..write('chatId: $chatId, ')
+          ..write('signedInvite: $signedInvite, ')
+          ..write('oneTimePrivateKey: $oneTimePrivateKey, ')
+          ..write('expiresAt: $expiresAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    inviteId,
+    chatId,
+    $driftBlobEquality.hash(signedInvite),
+    $driftBlobEquality.hash(oneTimePrivateKey),
+    expiresAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PendingInviteKeyRow &&
+          other.inviteId == this.inviteId &&
+          other.chatId == this.chatId &&
+          $driftBlobEquality.equals(other.signedInvite, this.signedInvite) &&
+          $driftBlobEquality.equals(
+            other.oneTimePrivateKey,
+            this.oneTimePrivateKey,
+          ) &&
+          other.expiresAt == this.expiresAt);
+}
+
+class PendingInviteKeysCompanion extends UpdateCompanion<PendingInviteKeyRow> {
+  final Value<String> inviteId;
+  final Value<String> chatId;
+  final Value<Uint8List> signedInvite;
+  final Value<Uint8List> oneTimePrivateKey;
+  final Value<DateTime> expiresAt;
+  final Value<int> rowid;
+  const PendingInviteKeysCompanion({
+    this.inviteId = const Value.absent(),
+    this.chatId = const Value.absent(),
+    this.signedInvite = const Value.absent(),
+    this.oneTimePrivateKey = const Value.absent(),
+    this.expiresAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PendingInviteKeysCompanion.insert({
+    required String inviteId,
+    required String chatId,
+    required Uint8List signedInvite,
+    required Uint8List oneTimePrivateKey,
+    required DateTime expiresAt,
+    this.rowid = const Value.absent(),
+  }) : inviteId = Value(inviteId),
+       chatId = Value(chatId),
+       signedInvite = Value(signedInvite),
+       oneTimePrivateKey = Value(oneTimePrivateKey),
+       expiresAt = Value(expiresAt);
+  static Insertable<PendingInviteKeyRow> custom({
+    Expression<String>? inviteId,
+    Expression<String>? chatId,
+    Expression<Uint8List>? signedInvite,
+    Expression<Uint8List>? oneTimePrivateKey,
+    Expression<DateTime>? expiresAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (inviteId != null) 'invite_id': inviteId,
+      if (chatId != null) 'chat_id': chatId,
+      if (signedInvite != null) 'signed_invite': signedInvite,
+      if (oneTimePrivateKey != null) 'one_time_private_key': oneTimePrivateKey,
+      if (expiresAt != null) 'expires_at': expiresAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PendingInviteKeysCompanion copyWith({
+    Value<String>? inviteId,
+    Value<String>? chatId,
+    Value<Uint8List>? signedInvite,
+    Value<Uint8List>? oneTimePrivateKey,
+    Value<DateTime>? expiresAt,
+    Value<int>? rowid,
+  }) {
+    return PendingInviteKeysCompanion(
+      inviteId: inviteId ?? this.inviteId,
+      chatId: chatId ?? this.chatId,
+      signedInvite: signedInvite ?? this.signedInvite,
+      oneTimePrivateKey: oneTimePrivateKey ?? this.oneTimePrivateKey,
+      expiresAt: expiresAt ?? this.expiresAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (inviteId.present) {
+      map['invite_id'] = Variable<String>(inviteId.value);
+    }
+    if (chatId.present) {
+      map['chat_id'] = Variable<String>(chatId.value);
+    }
+    if (signedInvite.present) {
+      map['signed_invite'] = Variable<Uint8List>(signedInvite.value);
+    }
+    if (oneTimePrivateKey.present) {
+      map['one_time_private_key'] = Variable<Uint8List>(
+        oneTimePrivateKey.value,
+      );
+    }
+    if (expiresAt.present) {
+      map['expires_at'] = Variable<DateTime>(expiresAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PendingInviteKeysCompanion(')
+          ..write('inviteId: $inviteId, ')
+          ..write('chatId: $chatId, ')
+          ..write('signedInvite: $signedInvite, ')
+          ..write('oneTimePrivateKey: $oneTimePrivateKey, ')
+          ..write('expiresAt: $expiresAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncStateTable extends SyncState
+    with TableInfo<$SyncStateTable, SyncStateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncStateTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _lastEventSeqMeta = const VerificationMeta(
+    'lastEventSeq',
+  );
+  @override
+  late final GeneratedColumn<int> lastEventSeq = GeneratedColumn<int>(
+    'last_event_seq',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lastFullSyncAtMeta = const VerificationMeta(
+    'lastFullSyncAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastFullSyncAt =
+      GeneratedColumn<DateTime>(
+        'last_full_sync_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _lastPushAtMeta = const VerificationMeta(
+    'lastPushAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastPushAt = GeneratedColumn<DateTime>(
+    'last_push_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _clockOffsetMsMeta = const VerificationMeta(
+    'clockOffsetMs',
+  );
+  @override
+  late final GeneratedColumn<int> clockOffsetMs = GeneratedColumn<int>(
+    'clock_offset_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    lastEventSeq,
+    lastFullSyncAt,
+    lastPushAt,
+    clockOffsetMs,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_state';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncStateRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('last_event_seq')) {
+      context.handle(
+        _lastEventSeqMeta,
+        lastEventSeq.isAcceptableOrUnknown(
+          data['last_event_seq']!,
+          _lastEventSeqMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_lastEventSeqMeta);
+    }
+    if (data.containsKey('last_full_sync_at')) {
+      context.handle(
+        _lastFullSyncAtMeta,
+        lastFullSyncAt.isAcceptableOrUnknown(
+          data['last_full_sync_at']!,
+          _lastFullSyncAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_push_at')) {
+      context.handle(
+        _lastPushAtMeta,
+        lastPushAt.isAcceptableOrUnknown(
+          data['last_push_at']!,
+          _lastPushAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('clock_offset_ms')) {
+      context.handle(
+        _clockOffsetMsMeta,
+        clockOffsetMs.isAcceptableOrUnknown(
+          data['clock_offset_ms']!,
+          _clockOffsetMsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_clockOffsetMsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => const {};
+  @override
+  SyncStateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncStateRow(
+      lastEventSeq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_event_seq'],
+      )!,
+      lastFullSyncAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_full_sync_at'],
+      ),
+      lastPushAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_push_at'],
+      ),
+      clockOffsetMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}clock_offset_ms'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncStateTable createAlias(String alias) {
+    return $SyncStateTable(attachedDatabase, alias);
+  }
+}
+
+class SyncStateRow extends DataClass implements Insertable<SyncStateRow> {
+  final int lastEventSeq;
+  final DateTime? lastFullSyncAt;
+  final DateTime? lastPushAt;
+  final int clockOffsetMs;
+  const SyncStateRow({
+    required this.lastEventSeq,
+    this.lastFullSyncAt,
+    this.lastPushAt,
+    required this.clockOffsetMs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['last_event_seq'] = Variable<int>(lastEventSeq);
+    if (!nullToAbsent || lastFullSyncAt != null) {
+      map['last_full_sync_at'] = Variable<DateTime>(lastFullSyncAt);
+    }
+    if (!nullToAbsent || lastPushAt != null) {
+      map['last_push_at'] = Variable<DateTime>(lastPushAt);
+    }
+    map['clock_offset_ms'] = Variable<int>(clockOffsetMs);
+    return map;
+  }
+
+  SyncStateCompanion toCompanion(bool nullToAbsent) {
+    return SyncStateCompanion(
+      lastEventSeq: Value(lastEventSeq),
+      lastFullSyncAt: lastFullSyncAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastFullSyncAt),
+      lastPushAt: lastPushAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastPushAt),
+      clockOffsetMs: Value(clockOffsetMs),
+    );
+  }
+
+  factory SyncStateRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncStateRow(
+      lastEventSeq: serializer.fromJson<int>(json['lastEventSeq']),
+      lastFullSyncAt: serializer.fromJson<DateTime?>(json['lastFullSyncAt']),
+      lastPushAt: serializer.fromJson<DateTime?>(json['lastPushAt']),
+      clockOffsetMs: serializer.fromJson<int>(json['clockOffsetMs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'lastEventSeq': serializer.toJson<int>(lastEventSeq),
+      'lastFullSyncAt': serializer.toJson<DateTime?>(lastFullSyncAt),
+      'lastPushAt': serializer.toJson<DateTime?>(lastPushAt),
+      'clockOffsetMs': serializer.toJson<int>(clockOffsetMs),
+    };
+  }
+
+  SyncStateRow copyWith({
+    int? lastEventSeq,
+    Value<DateTime?> lastFullSyncAt = const Value.absent(),
+    Value<DateTime?> lastPushAt = const Value.absent(),
+    int? clockOffsetMs,
+  }) => SyncStateRow(
+    lastEventSeq: lastEventSeq ?? this.lastEventSeq,
+    lastFullSyncAt: lastFullSyncAt.present
+        ? lastFullSyncAt.value
+        : this.lastFullSyncAt,
+    lastPushAt: lastPushAt.present ? lastPushAt.value : this.lastPushAt,
+    clockOffsetMs: clockOffsetMs ?? this.clockOffsetMs,
+  );
+  SyncStateRow copyWithCompanion(SyncStateCompanion data) {
+    return SyncStateRow(
+      lastEventSeq: data.lastEventSeq.present
+          ? data.lastEventSeq.value
+          : this.lastEventSeq,
+      lastFullSyncAt: data.lastFullSyncAt.present
+          ? data.lastFullSyncAt.value
+          : this.lastFullSyncAt,
+      lastPushAt: data.lastPushAt.present
+          ? data.lastPushAt.value
+          : this.lastPushAt,
+      clockOffsetMs: data.clockOffsetMs.present
+          ? data.clockOffsetMs.value
+          : this.clockOffsetMs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncStateRow(')
+          ..write('lastEventSeq: $lastEventSeq, ')
+          ..write('lastFullSyncAt: $lastFullSyncAt, ')
+          ..write('lastPushAt: $lastPushAt, ')
+          ..write('clockOffsetMs: $clockOffsetMs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(lastEventSeq, lastFullSyncAt, lastPushAt, clockOffsetMs);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncStateRow &&
+          other.lastEventSeq == this.lastEventSeq &&
+          other.lastFullSyncAt == this.lastFullSyncAt &&
+          other.lastPushAt == this.lastPushAt &&
+          other.clockOffsetMs == this.clockOffsetMs);
+}
+
+class SyncStateCompanion extends UpdateCompanion<SyncStateRow> {
+  final Value<int> lastEventSeq;
+  final Value<DateTime?> lastFullSyncAt;
+  final Value<DateTime?> lastPushAt;
+  final Value<int> clockOffsetMs;
+  final Value<int> rowid;
+  const SyncStateCompanion({
+    this.lastEventSeq = const Value.absent(),
+    this.lastFullSyncAt = const Value.absent(),
+    this.lastPushAt = const Value.absent(),
+    this.clockOffsetMs = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncStateCompanion.insert({
+    required int lastEventSeq,
+    this.lastFullSyncAt = const Value.absent(),
+    this.lastPushAt = const Value.absent(),
+    required int clockOffsetMs,
+    this.rowid = const Value.absent(),
+  }) : lastEventSeq = Value(lastEventSeq),
+       clockOffsetMs = Value(clockOffsetMs);
+  static Insertable<SyncStateRow> custom({
+    Expression<int>? lastEventSeq,
+    Expression<DateTime>? lastFullSyncAt,
+    Expression<DateTime>? lastPushAt,
+    Expression<int>? clockOffsetMs,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (lastEventSeq != null) 'last_event_seq': lastEventSeq,
+      if (lastFullSyncAt != null) 'last_full_sync_at': lastFullSyncAt,
+      if (lastPushAt != null) 'last_push_at': lastPushAt,
+      if (clockOffsetMs != null) 'clock_offset_ms': clockOffsetMs,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncStateCompanion copyWith({
+    Value<int>? lastEventSeq,
+    Value<DateTime?>? lastFullSyncAt,
+    Value<DateTime?>? lastPushAt,
+    Value<int>? clockOffsetMs,
+    Value<int>? rowid,
+  }) {
+    return SyncStateCompanion(
+      lastEventSeq: lastEventSeq ?? this.lastEventSeq,
+      lastFullSyncAt: lastFullSyncAt ?? this.lastFullSyncAt,
+      lastPushAt: lastPushAt ?? this.lastPushAt,
+      clockOffsetMs: clockOffsetMs ?? this.clockOffsetMs,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (lastEventSeq.present) {
+      map['last_event_seq'] = Variable<int>(lastEventSeq.value);
+    }
+    if (lastFullSyncAt.present) {
+      map['last_full_sync_at'] = Variable<DateTime>(lastFullSyncAt.value);
+    }
+    if (lastPushAt.present) {
+      map['last_push_at'] = Variable<DateTime>(lastPushAt.value);
+    }
+    if (clockOffsetMs.present) {
+      map['clock_offset_ms'] = Variable<int>(clockOffsetMs.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncStateCompanion(')
+          ..write('lastEventSeq: $lastEventSeq, ')
+          ..write('lastFullSyncAt: $lastFullSyncAt, ')
+          ..write('lastPushAt: $lastPushAt, ')
+          ..write('clockOffsetMs: $clockOffsetMs, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PendingConfirmsTable extends PendingConfirms
+    with TableInfo<$PendingConfirmsTable, PendingConfirmRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PendingConfirmsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _serverSeqMeta = const VerificationMeta(
+    'serverSeq',
+  );
+  @override
+  late final GeneratedColumn<int> serverSeq = GeneratedColumn<int>(
+    'server_seq',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resultMeta = const VerificationMeta('result');
+  @override
+  late final GeneratedColumn<String> result = GeneratedColumn<String>(
+    'result',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [serverSeq, result, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pending_confirms';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PendingConfirmRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('server_seq')) {
+      context.handle(
+        _serverSeqMeta,
+        serverSeq.isAcceptableOrUnknown(data['server_seq']!, _serverSeqMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_serverSeqMeta);
+    }
+    if (data.containsKey('result')) {
+      context.handle(
+        _resultMeta,
+        result.isAcceptableOrUnknown(data['result']!, _resultMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_resultMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {serverSeq};
+  @override
+  PendingConfirmRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PendingConfirmRow(
+      serverSeq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}server_seq'],
+      )!,
+      result: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}result'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PendingConfirmsTable createAlias(String alias) {
+    return $PendingConfirmsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get withoutRowId => true;
+}
+
+class PendingConfirmRow extends DataClass
+    implements Insertable<PendingConfirmRow> {
+  final int serverSeq;
+  final String result;
+  final DateTime createdAt;
+  const PendingConfirmRow({
+    required this.serverSeq,
+    required this.result,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['server_seq'] = Variable<int>(serverSeq);
+    map['result'] = Variable<String>(result);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PendingConfirmsCompanion toCompanion(bool nullToAbsent) {
+    return PendingConfirmsCompanion(
+      serverSeq: Value(serverSeq),
+      result: Value(result),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PendingConfirmRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PendingConfirmRow(
+      serverSeq: serializer.fromJson<int>(json['serverSeq']),
+      result: serializer.fromJson<String>(json['result']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'serverSeq': serializer.toJson<int>(serverSeq),
+      'result': serializer.toJson<String>(result),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PendingConfirmRow copyWith({
+    int? serverSeq,
+    String? result,
+    DateTime? createdAt,
+  }) => PendingConfirmRow(
+    serverSeq: serverSeq ?? this.serverSeq,
+    result: result ?? this.result,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  PendingConfirmRow copyWithCompanion(PendingConfirmsCompanion data) {
+    return PendingConfirmRow(
+      serverSeq: data.serverSeq.present ? data.serverSeq.value : this.serverSeq,
+      result: data.result.present ? data.result.value : this.result,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PendingConfirmRow(')
+          ..write('serverSeq: $serverSeq, ')
+          ..write('result: $result, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(serverSeq, result, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PendingConfirmRow &&
+          other.serverSeq == this.serverSeq &&
+          other.result == this.result &&
+          other.createdAt == this.createdAt);
+}
+
+class PendingConfirmsCompanion extends UpdateCompanion<PendingConfirmRow> {
+  final Value<int> serverSeq;
+  final Value<String> result;
+  final Value<DateTime> createdAt;
+  const PendingConfirmsCompanion({
+    this.serverSeq = const Value.absent(),
+    this.result = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  PendingConfirmsCompanion.insert({
+    required int serverSeq,
+    required String result,
+    required DateTime createdAt,
+  }) : serverSeq = Value(serverSeq),
+       result = Value(result),
+       createdAt = Value(createdAt);
+  static Insertable<PendingConfirmRow> custom({
+    Expression<int>? serverSeq,
+    Expression<String>? result,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (serverSeq != null) 'server_seq': serverSeq,
+      if (result != null) 'result': result,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  PendingConfirmsCompanion copyWith({
+    Value<int>? serverSeq,
+    Value<String>? result,
+    Value<DateTime>? createdAt,
+  }) {
+    return PendingConfirmsCompanion(
+      serverSeq: serverSeq ?? this.serverSeq,
+      result: result ?? this.result,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (serverSeq.present) {
+      map['server_seq'] = Variable<int>(serverSeq.value);
+    }
+    if (result.present) {
+      map['result'] = Variable<String>(result.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PendingConfirmsCompanion(')
+          ..write('serverSeq: $serverSeq, ')
+          ..write('result: $result, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5210,6 +10387,19 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PeerKeysTable peerKeys = $PeerKeysTable(this);
   late final $RequestsTable requests = $RequestsTable(this);
   late final $BlocksTable blocks = $BlocksTable(this);
+  late final $ChatsTable chats = $ChatsTable(this);
+  late final $ChatMembersTable chatMembers = $ChatMembersTable(this);
+  late final $MediaFilesTable mediaFiles = $MediaFilesTable(this);
+  late final $MessagesTable messages = $MessagesTable(this);
+  late final $OutboxTable outbox = $OutboxTable(this);
+  late final $ChatKeysTable chatKeys = $ChatKeysTable(this);
+  late final $UsedInvitesTable usedInvites = $UsedInvitesTable(this);
+  late final $PendingInviteKeysTable pendingInviteKeys =
+      $PendingInviteKeysTable(this);
+  late final $SyncStateTable syncState = $SyncStateTable(this);
+  late final $PendingConfirmsTable pendingConfirms = $PendingConfirmsTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5224,6 +10414,16 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     peerKeys,
     requests,
     blocks,
+    chats,
+    chatMembers,
+    mediaFiles,
+    messages,
+    outbox,
+    chatKeys,
+    usedInvites,
+    pendingInviteKeys,
+    syncState,
+    pendingConfirms,
   ];
 }
 
@@ -5775,6 +10975,25 @@ final class $$CirclesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$ChatsTable, List<ChatRow>> _chatsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.chats,
+    aliasName: 'circles__id__chats__circle_id',
+  );
+
+  $$ChatsTableProcessedTableManager get chatsRefs {
+    final manager = $$ChatsTableTableManager(
+      $_db,
+      $_db.chats,
+    ).filter((f) => f.circleId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_chatsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$CirclesTableFilterComposer
@@ -5972,6 +11191,31 @@ class $$CirclesTableFilterComposer
           }) => $$ContactsTableFilterComposer(
             $db: $db,
             $table: $db.contacts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> chatsRefs(
+    Expression<bool> Function($$ChatsTableFilterComposer f) f,
+  ) {
+    final $$ChatsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.chats,
+      getReferencedColumn: (t) => t.circleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatsTableFilterComposer(
+            $db: $db,
+            $table: $db.chats,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6293,6 +11537,31 @@ class $$CirclesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> chatsRefs<T extends Object>(
+    Expression<T> Function($$ChatsTableAnnotationComposer a) f,
+  ) {
+    final $$ChatsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.chats,
+      getReferencedColumn: (t) => t.circleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.chats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CirclesTableTableManager
@@ -6312,6 +11581,7 @@ class $$CirclesTableTableManager
             bool modeSchedulesRefs,
             bool catchUpTimesRefs,
             bool contactsRefs,
+            bool chatsRefs,
           })
         > {
   $$CirclesTableTableManager(_$AppDatabase db, $CirclesTable table)
@@ -6446,6 +11716,7 @@ class $$CirclesTableTableManager
                 modeSchedulesRefs = false,
                 catchUpTimesRefs = false,
                 contactsRefs = false,
+                chatsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -6453,6 +11724,7 @@ class $$CirclesTableTableManager
                     if (modeSchedulesRefs) db.modeSchedules,
                     if (catchUpTimesRefs) db.catchUpTimes,
                     if (contactsRefs) db.contacts,
+                    if (chatsRefs) db.chats,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -6517,6 +11789,22 @@ class $$CirclesTableTableManager
                           referencedColumn: 'circle_id',
                           typedResults: items,
                         ),
+                      if (chatsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          CircleRow,
+                          $CirclesTable,
+                          ChatRow,
+                          $ChatsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CirclesTableReferences
+                              ._chatsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CirclesTableReferences(db, table, p0).chatsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'circle_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -6541,6 +11829,7 @@ typedef $$CirclesTableProcessedTableManager =
         bool modeSchedulesRefs,
         bool catchUpTimesRefs,
         bool contactsRefs,
+        bool chatsRefs,
       })
     >;
 typedef $$ModeSchedulesTableCreateCompanionBuilder =
@@ -8417,6 +13706,3763 @@ typedef $$BlocksTableProcessedTableManager =
       BlockRow,
       PrefetchHooks Function()
     >;
+typedef $$ChatsTableCreateCompanionBuilder = ChatsCompanion Function({
+  required String id,
+  required String kind,
+  Value<String?> peerProfileKey,
+  Value<String?> circleId,
+  required String place,
+  Value<String?> title,
+  Value<String?> photoPath,
+  required bool allowVoice,
+  required bool allowImage,
+  required bool allowFile,
+  Value<String?> myTag,
+  Value<String?> myRole,
+  required bool hideMyUsername,
+  required bool isVisible,
+  required String state,
+  Value<String?> sendBlocked,
+  Value<String?> lastMessageId,
+  Value<DateTime?> lastActivityAt,
+  required int unreadCount,
+  Value<String?> draft,
+  Value<int> rowid,
+});
+typedef $$ChatsTableUpdateCompanionBuilder = ChatsCompanion Function({
+  Value<String> id,
+  Value<String> kind,
+  Value<String?> peerProfileKey,
+  Value<String?> circleId,
+  Value<String> place,
+  Value<String?> title,
+  Value<String?> photoPath,
+  Value<bool> allowVoice,
+  Value<bool> allowImage,
+  Value<bool> allowFile,
+  Value<String?> myTag,
+  Value<String?> myRole,
+  Value<bool> hideMyUsername,
+  Value<bool> isVisible,
+  Value<String> state,
+  Value<String?> sendBlocked,
+  Value<String?> lastMessageId,
+  Value<DateTime?> lastActivityAt,
+  Value<int> unreadCount,
+  Value<String?> draft,
+  Value<int> rowid,
+});
+
+final class $$ChatsTableReferences
+    extends BaseReferences<_$AppDatabase, $ChatsTable, ChatRow> {
+  $$ChatsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CirclesTable _circleIdTable(_$AppDatabase db) =>
+      db.circles.createAlias('chats__circle_id__circles__id');
+
+  $$CirclesTableProcessedTableManager? get circleId {
+    final $_column = $_itemColumn<String>('circle_id');
+    if ($_column == null) return null;
+    final manager = $$CirclesTableTableManager(
+      $_db,
+      $_db.circles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_circleIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$ChatMembersTable, List<ChatMemberRow>>
+  _chatMembersRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.chatMembers,
+    aliasName: 'chats__id__chat_members__chat_id',
+  );
+
+  $$ChatMembersTableProcessedTableManager get chatMembersRefs {
+    final manager = $$ChatMembersTableTableManager(
+      $_db,
+      $_db.chatMembers,
+    ).filter((f) => f.chatId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_chatMembersRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$MessagesTable, List<MessageRow>>
+  _messagesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.messages,
+    aliasName: 'chats__id__messages__chat_id',
+  );
+
+  $$MessagesTableProcessedTableManager get messagesRefs {
+    final manager = $$MessagesTableTableManager(
+      $_db,
+      $_db.messages,
+    ).filter((f) => f.chatId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_messagesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ChatKeysTable, List<ChatKeyRow>>
+  _chatKeysRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.chatKeys,
+    aliasName: 'chats__id__chat_keys__chat_id',
+  );
+
+  $$ChatKeysTableProcessedTableManager get chatKeysRefs {
+    final manager = $$ChatKeysTableTableManager(
+      $_db,
+      $_db.chatKeys,
+    ).filter((f) => f.chatId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_chatKeysRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ChatsTableFilterComposer extends Composer<_$AppDatabase, $ChatsTable> {
+  $$ChatsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get peerProfileKey => $composableBuilder(
+    column: $table.peerProfileKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get place => $composableBuilder(
+    column: $table.place,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get photoPath => $composableBuilder(
+    column: $table.photoPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get allowVoice => $composableBuilder(
+    column: $table.allowVoice,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get allowImage => $composableBuilder(
+    column: $table.allowImage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get allowFile => $composableBuilder(
+    column: $table.allowFile,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get myTag => $composableBuilder(
+    column: $table.myTag,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get myRole => $composableBuilder(
+    column: $table.myRole,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get hideMyUsername => $composableBuilder(
+    column: $table.hideMyUsername,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isVisible => $composableBuilder(
+    column: $table.isVisible,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sendBlocked => $composableBuilder(
+    column: $table.sendBlocked,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastMessageId => $composableBuilder(
+    column: $table.lastMessageId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastActivityAt => $composableBuilder(
+    column: $table.lastActivityAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unreadCount => $composableBuilder(
+    column: $table.unreadCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get draft => $composableBuilder(
+    column: $table.draft,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CirclesTableFilterComposer get circleId {
+    final $$CirclesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.circleId,
+      referencedTable: $db.circles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CirclesTableFilterComposer(
+            $db: $db,
+            $table: $db.circles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> chatMembersRefs(
+    Expression<bool> Function($$ChatMembersTableFilterComposer f) f,
+  ) {
+    final $$ChatMembersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.chatMembers,
+      getReferencedColumn: (t) => t.chatId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatMembersTableFilterComposer(
+            $db: $db,
+            $table: $db.chatMembers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> messagesRefs(
+    Expression<bool> Function($$MessagesTableFilterComposer f) f,
+  ) {
+    final $$MessagesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.messages,
+      getReferencedColumn: (t) => t.chatId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MessagesTableFilterComposer(
+            $db: $db,
+            $table: $db.messages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> chatKeysRefs(
+    Expression<bool> Function($$ChatKeysTableFilterComposer f) f,
+  ) {
+    final $$ChatKeysTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.chatKeys,
+      getReferencedColumn: (t) => t.chatId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatKeysTableFilterComposer(
+            $db: $db,
+            $table: $db.chatKeys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ChatsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ChatsTable> {
+  $$ChatsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get peerProfileKey => $composableBuilder(
+    column: $table.peerProfileKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get place => $composableBuilder(
+    column: $table.place,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get photoPath => $composableBuilder(
+    column: $table.photoPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get allowVoice => $composableBuilder(
+    column: $table.allowVoice,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get allowImage => $composableBuilder(
+    column: $table.allowImage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get allowFile => $composableBuilder(
+    column: $table.allowFile,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get myTag => $composableBuilder(
+    column: $table.myTag,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get myRole => $composableBuilder(
+    column: $table.myRole,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get hideMyUsername => $composableBuilder(
+    column: $table.hideMyUsername,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isVisible => $composableBuilder(
+    column: $table.isVisible,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sendBlocked => $composableBuilder(
+    column: $table.sendBlocked,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastMessageId => $composableBuilder(
+    column: $table.lastMessageId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastActivityAt => $composableBuilder(
+    column: $table.lastActivityAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unreadCount => $composableBuilder(
+    column: $table.unreadCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get draft => $composableBuilder(
+    column: $table.draft,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CirclesTableOrderingComposer get circleId {
+    final $$CirclesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.circleId,
+      referencedTable: $db.circles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CirclesTableOrderingComposer(
+            $db: $db,
+            $table: $db.circles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ChatsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ChatsTable> {
+  $$ChatsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get peerProfileKey => $composableBuilder(
+    column: $table.peerProfileKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get place =>
+      $composableBuilder(column: $table.place, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get photoPath =>
+      $composableBuilder(column: $table.photoPath, builder: (column) => column);
+
+  GeneratedColumn<bool> get allowVoice => $composableBuilder(
+    column: $table.allowVoice,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get allowImage => $composableBuilder(
+    column: $table.allowImage,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get allowFile =>
+      $composableBuilder(column: $table.allowFile, builder: (column) => column);
+
+  GeneratedColumn<String> get myTag =>
+      $composableBuilder(column: $table.myTag, builder: (column) => column);
+
+  GeneratedColumn<String> get myRole =>
+      $composableBuilder(column: $table.myRole, builder: (column) => column);
+
+  GeneratedColumn<bool> get hideMyUsername => $composableBuilder(
+    column: $table.hideMyUsername,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isVisible =>
+      $composableBuilder(column: $table.isVisible, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get sendBlocked => $composableBuilder(
+    column: $table.sendBlocked,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastMessageId => $composableBuilder(
+    column: $table.lastMessageId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastActivityAt => $composableBuilder(
+    column: $table.lastActivityAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get unreadCount => $composableBuilder(
+    column: $table.unreadCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get draft =>
+      $composableBuilder(column: $table.draft, builder: (column) => column);
+
+  $$CirclesTableAnnotationComposer get circleId {
+    final $$CirclesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.circleId,
+      referencedTable: $db.circles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CirclesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.circles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> chatMembersRefs<T extends Object>(
+    Expression<T> Function($$ChatMembersTableAnnotationComposer a) f,
+  ) {
+    final $$ChatMembersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.chatMembers,
+      getReferencedColumn: (t) => t.chatId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatMembersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.chatMembers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> messagesRefs<T extends Object>(
+    Expression<T> Function($$MessagesTableAnnotationComposer a) f,
+  ) {
+    final $$MessagesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.messages,
+      getReferencedColumn: (t) => t.chatId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MessagesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.messages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> chatKeysRefs<T extends Object>(
+    Expression<T> Function($$ChatKeysTableAnnotationComposer a) f,
+  ) {
+    final $$ChatKeysTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.chatKeys,
+      getReferencedColumn: (t) => t.chatId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatKeysTableAnnotationComposer(
+            $db: $db,
+            $table: $db.chatKeys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ChatsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ChatsTable,
+          ChatRow,
+          $$ChatsTableFilterComposer,
+          $$ChatsTableOrderingComposer,
+          $$ChatsTableAnnotationComposer,
+          $$ChatsTableCreateCompanionBuilder,
+          $$ChatsTableUpdateCompanionBuilder,
+          (ChatRow, $$ChatsTableReferences),
+          ChatRow,
+          PrefetchHooks Function({
+            bool circleId,
+            bool chatMembersRefs,
+            bool messagesRefs,
+            bool chatKeysRefs,
+          })
+        > {
+  $$ChatsTableTableManager(_$AppDatabase db, $ChatsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ChatsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ChatsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ChatsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String?> peerProfileKey = const Value.absent(),
+                Value<String?> circleId = const Value.absent(),
+                Value<String> place = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<String?> photoPath = const Value.absent(),
+                Value<bool> allowVoice = const Value.absent(),
+                Value<bool> allowImage = const Value.absent(),
+                Value<bool> allowFile = const Value.absent(),
+                Value<String?> myTag = const Value.absent(),
+                Value<String?> myRole = const Value.absent(),
+                Value<bool> hideMyUsername = const Value.absent(),
+                Value<bool> isVisible = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String?> sendBlocked = const Value.absent(),
+                Value<String?> lastMessageId = const Value.absent(),
+                Value<DateTime?> lastActivityAt = const Value.absent(),
+                Value<int> unreadCount = const Value.absent(),
+                Value<String?> draft = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ChatsCompanion(
+                id: id,
+                kind: kind,
+                peerProfileKey: peerProfileKey,
+                circleId: circleId,
+                place: place,
+                title: title,
+                photoPath: photoPath,
+                allowVoice: allowVoice,
+                allowImage: allowImage,
+                allowFile: allowFile,
+                myTag: myTag,
+                myRole: myRole,
+                hideMyUsername: hideMyUsername,
+                isVisible: isVisible,
+                state: state,
+                sendBlocked: sendBlocked,
+                lastMessageId: lastMessageId,
+                lastActivityAt: lastActivityAt,
+                unreadCount: unreadCount,
+                draft: draft,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String kind,
+                Value<String?> peerProfileKey = const Value.absent(),
+                Value<String?> circleId = const Value.absent(),
+                required String place,
+                Value<String?> title = const Value.absent(),
+                Value<String?> photoPath = const Value.absent(),
+                required bool allowVoice,
+                required bool allowImage,
+                required bool allowFile,
+                Value<String?> myTag = const Value.absent(),
+                Value<String?> myRole = const Value.absent(),
+                required bool hideMyUsername,
+                required bool isVisible,
+                required String state,
+                Value<String?> sendBlocked = const Value.absent(),
+                Value<String?> lastMessageId = const Value.absent(),
+                Value<DateTime?> lastActivityAt = const Value.absent(),
+                required int unreadCount,
+                Value<String?> draft = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ChatsCompanion.insert(
+                id: id,
+                kind: kind,
+                peerProfileKey: peerProfileKey,
+                circleId: circleId,
+                place: place,
+                title: title,
+                photoPath: photoPath,
+                allowVoice: allowVoice,
+                allowImage: allowImage,
+                allowFile: allowFile,
+                myTag: myTag,
+                myRole: myRole,
+                hideMyUsername: hideMyUsername,
+                isVisible: isVisible,
+                state: state,
+                sendBlocked: sendBlocked,
+                lastMessageId: lastMessageId,
+                lastActivityAt: lastActivityAt,
+                unreadCount: unreadCount,
+                draft: draft,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ChatsTable, ChatRow>(table),
+                  $$ChatsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                circleId = false,
+                chatMembersRefs = false,
+                messagesRefs = false,
+                chatKeysRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (chatMembersRefs) db.chatMembers,
+                    if (messagesRefs) db.messages,
+                    if (chatKeysRefs) db.chatKeys,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (circleId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.circleId,
+                            referencedTable: $$ChatsTableReferences
+                                ._circleIdTable(db),
+                            referencedColumn: $$ChatsTableReferences
+                                ._circleIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (chatMembersRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ChatRow,
+                          $ChatsTable,
+                          ChatMemberRow,
+                          $ChatMembersTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ChatsTableReferences
+                              ._chatMembersRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ChatsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).chatMembersRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'chat_id',
+                          typedResults: items,
+                        ),
+                      if (messagesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ChatRow,
+                          $ChatsTable,
+                          MessageRow,
+                          $MessagesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ChatsTableReferences
+                              ._messagesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ChatsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).messagesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'chat_id',
+                          typedResults: items,
+                        ),
+                      if (chatKeysRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ChatRow,
+                          $ChatsTable,
+                          ChatKeyRow,
+                          $ChatKeysTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ChatsTableReferences
+                              ._chatKeysRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ChatsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).chatKeysRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'chat_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$ChatsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ChatsTable,
+      ChatRow,
+      $$ChatsTableFilterComposer,
+      $$ChatsTableOrderingComposer,
+      $$ChatsTableAnnotationComposer,
+      $$ChatsTableCreateCompanionBuilder,
+      $$ChatsTableUpdateCompanionBuilder,
+      (ChatRow, $$ChatsTableReferences),
+      ChatRow,
+      PrefetchHooks Function({
+        bool circleId,
+        bool chatMembersRefs,
+        bool messagesRefs,
+        bool chatKeysRefs,
+      })
+    >;
+typedef $$ChatMembersTableCreateCompanionBuilder =
+    ChatMembersCompanion Function({
+      required String chatId,
+      required String memberTag,
+      required String profileKey,
+      required String role,
+      required DateTime joinedAt,
+      Value<DateTime?> leftAt,
+      Value<int> rowid,
+    });
+typedef $$ChatMembersTableUpdateCompanionBuilder =
+    ChatMembersCompanion Function({
+      Value<String> chatId,
+      Value<String> memberTag,
+      Value<String> profileKey,
+      Value<String> role,
+      Value<DateTime> joinedAt,
+      Value<DateTime?> leftAt,
+      Value<int> rowid,
+    });
+
+final class $$ChatMembersTableReferences
+    extends BaseReferences<_$AppDatabase, $ChatMembersTable, ChatMemberRow> {
+  $$ChatMembersTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ChatsTable _chatIdTable(_$AppDatabase db) =>
+      db.chats.createAlias('chat_members__chat_id__chats__id');
+
+  $$ChatsTableProcessedTableManager get chatId {
+    final $_column = $_itemColumn<String>('chat_id')!;
+
+    final manager = $$ChatsTableTableManager(
+      $_db,
+      $_db.chats,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_chatIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ChatMembersTableFilterComposer
+    extends Composer<_$AppDatabase, $ChatMembersTable> {
+  $$ChatMembersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get memberTag => $composableBuilder(
+    column: $table.memberTag,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get profileKey => $composableBuilder(
+    column: $table.profileKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get joinedAt => $composableBuilder(
+    column: $table.joinedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get leftAt => $composableBuilder(
+    column: $table.leftAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ChatsTableFilterComposer get chatId {
+    final $$ChatsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chatId,
+      referencedTable: $db.chats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatsTableFilterComposer(
+            $db: $db,
+            $table: $db.chats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ChatMembersTableOrderingComposer
+    extends Composer<_$AppDatabase, $ChatMembersTable> {
+  $$ChatMembersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get memberTag => $composableBuilder(
+    column: $table.memberTag,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get profileKey => $composableBuilder(
+    column: $table.profileKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get joinedAt => $composableBuilder(
+    column: $table.joinedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get leftAt => $composableBuilder(
+    column: $table.leftAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ChatsTableOrderingComposer get chatId {
+    final $$ChatsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chatId,
+      referencedTable: $db.chats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatsTableOrderingComposer(
+            $db: $db,
+            $table: $db.chats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ChatMembersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ChatMembersTable> {
+  $$ChatMembersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get memberTag =>
+      $composableBuilder(column: $table.memberTag, builder: (column) => column);
+
+  GeneratedColumn<String> get profileKey => $composableBuilder(
+    column: $table.profileKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get joinedAt =>
+      $composableBuilder(column: $table.joinedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get leftAt =>
+      $composableBuilder(column: $table.leftAt, builder: (column) => column);
+
+  $$ChatsTableAnnotationComposer get chatId {
+    final $$ChatsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chatId,
+      referencedTable: $db.chats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.chats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ChatMembersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ChatMembersTable,
+          ChatMemberRow,
+          $$ChatMembersTableFilterComposer,
+          $$ChatMembersTableOrderingComposer,
+          $$ChatMembersTableAnnotationComposer,
+          $$ChatMembersTableCreateCompanionBuilder,
+          $$ChatMembersTableUpdateCompanionBuilder,
+          (ChatMemberRow, $$ChatMembersTableReferences),
+          ChatMemberRow,
+          PrefetchHooks Function({bool chatId})
+        > {
+  $$ChatMembersTableTableManager(_$AppDatabase db, $ChatMembersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ChatMembersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ChatMembersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ChatMembersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> chatId = const Value.absent(),
+                Value<String> memberTag = const Value.absent(),
+                Value<String> profileKey = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<DateTime> joinedAt = const Value.absent(),
+                Value<DateTime?> leftAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ChatMembersCompanion(
+                chatId: chatId,
+                memberTag: memberTag,
+                profileKey: profileKey,
+                role: role,
+                joinedAt: joinedAt,
+                leftAt: leftAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String chatId,
+                required String memberTag,
+                required String profileKey,
+                required String role,
+                required DateTime joinedAt,
+                Value<DateTime?> leftAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ChatMembersCompanion.insert(
+                chatId: chatId,
+                memberTag: memberTag,
+                profileKey: profileKey,
+                role: role,
+                joinedAt: joinedAt,
+                leftAt: leftAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ChatMembersTable, ChatMemberRow>(table),
+                  $$ChatMembersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({chatId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (chatId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.chatId,
+                        referencedTable: $$ChatMembersTableReferences
+                            ._chatIdTable(db),
+                        referencedColumn: $$ChatMembersTableReferences
+                            ._chatIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ChatMembersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ChatMembersTable,
+      ChatMemberRow,
+      $$ChatMembersTableFilterComposer,
+      $$ChatMembersTableOrderingComposer,
+      $$ChatMembersTableAnnotationComposer,
+      $$ChatMembersTableCreateCompanionBuilder,
+      $$ChatMembersTableUpdateCompanionBuilder,
+      (ChatMemberRow, $$ChatMembersTableReferences),
+      ChatMemberRow,
+      PrefetchHooks Function({bool chatId})
+    >;
+typedef $$MediaFilesTableCreateCompanionBuilder = MediaFilesCompanion Function({
+  required String mediaId,
+  required Uint8List fileKey,
+  required Uint8List fileHash,
+  required String mimeType,
+  Value<String?> fileName,
+  required int sizeBytes,
+  Value<int?> durationMs,
+  Value<int?> width,
+  Value<int?> height,
+  Value<String?> localPath,
+  required String state,
+  required DateTime expiresAt,
+  Value<int> rowid,
+});
+typedef $$MediaFilesTableUpdateCompanionBuilder = MediaFilesCompanion Function({
+  Value<String> mediaId,
+  Value<Uint8List> fileKey,
+  Value<Uint8List> fileHash,
+  Value<String> mimeType,
+  Value<String?> fileName,
+  Value<int> sizeBytes,
+  Value<int?> durationMs,
+  Value<int?> width,
+  Value<int?> height,
+  Value<String?> localPath,
+  Value<String> state,
+  Value<DateTime> expiresAt,
+  Value<int> rowid,
+});
+
+final class $$MediaFilesTableReferences
+    extends BaseReferences<_$AppDatabase, $MediaFilesTable, MediaFileRow> {
+  $$MediaFilesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$MessagesTable, List<MessageRow>>
+  _messagesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.messages,
+    aliasName: 'media_files__media_id__messages__media_id',
+  );
+
+  $$MessagesTableProcessedTableManager get messagesRefs {
+    final manager = $$MessagesTableTableManager($_db, $_db.messages).filter(
+      (f) => f.mediaId.mediaId.sqlEquals($_itemColumn<String>('media_id')!),
+    );
+
+    final cache = $_typedResult.readTableOrNull(_messagesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$MediaFilesTableFilterComposer
+    extends Composer<_$AppDatabase, $MediaFilesTable> {
+  $$MediaFilesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get mediaId => $composableBuilder(
+    column: $table.mediaId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get fileKey => $composableBuilder(
+    column: $table.fileKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get fileHash => $composableBuilder(
+    column: $table.fileHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mimeType => $composableBuilder(
+    column: $table.mimeType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fileName => $composableBuilder(
+    column: $table.fileName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sizeBytes => $composableBuilder(
+    column: $table.sizeBytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get localPath => $composableBuilder(
+    column: $table.localPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get expiresAt => $composableBuilder(
+    column: $table.expiresAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> messagesRefs(
+    Expression<bool> Function($$MessagesTableFilterComposer f) f,
+  ) {
+    final $$MessagesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaId,
+      referencedTable: $db.messages,
+      getReferencedColumn: (t) => t.mediaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MessagesTableFilterComposer(
+            $db: $db,
+            $table: $db.messages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MediaFilesTableOrderingComposer
+    extends Composer<_$AppDatabase, $MediaFilesTable> {
+  $$MediaFilesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get mediaId => $composableBuilder(
+    column: $table.mediaId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get fileKey => $composableBuilder(
+    column: $table.fileKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get fileHash => $composableBuilder(
+    column: $table.fileHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mimeType => $composableBuilder(
+    column: $table.mimeType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fileName => $composableBuilder(
+    column: $table.fileName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sizeBytes => $composableBuilder(
+    column: $table.sizeBytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localPath => $composableBuilder(
+    column: $table.localPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get expiresAt => $composableBuilder(
+    column: $table.expiresAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MediaFilesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MediaFilesTable> {
+  $$MediaFilesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get mediaId =>
+      $composableBuilder(column: $table.mediaId, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get fileKey =>
+      $composableBuilder(column: $table.fileKey, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get fileHash =>
+      $composableBuilder(column: $table.fileHash, builder: (column) => column);
+
+  GeneratedColumn<String> get mimeType =>
+      $composableBuilder(column: $table.mimeType, builder: (column) => column);
+
+  GeneratedColumn<String> get fileName =>
+      $composableBuilder(column: $table.fileName, builder: (column) => column);
+
+  GeneratedColumn<int> get sizeBytes =>
+      $composableBuilder(column: $table.sizeBytes, builder: (column) => column);
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get width =>
+      $composableBuilder(column: $table.width, builder: (column) => column);
+
+  GeneratedColumn<int> get height =>
+      $composableBuilder(column: $table.height, builder: (column) => column);
+
+  GeneratedColumn<String> get localPath =>
+      $composableBuilder(column: $table.localPath, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get expiresAt =>
+      $composableBuilder(column: $table.expiresAt, builder: (column) => column);
+
+  Expression<T> messagesRefs<T extends Object>(
+    Expression<T> Function($$MessagesTableAnnotationComposer a) f,
+  ) {
+    final $$MessagesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaId,
+      referencedTable: $db.messages,
+      getReferencedColumn: (t) => t.mediaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MessagesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.messages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MediaFilesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MediaFilesTable,
+          MediaFileRow,
+          $$MediaFilesTableFilterComposer,
+          $$MediaFilesTableOrderingComposer,
+          $$MediaFilesTableAnnotationComposer,
+          $$MediaFilesTableCreateCompanionBuilder,
+          $$MediaFilesTableUpdateCompanionBuilder,
+          (MediaFileRow, $$MediaFilesTableReferences),
+          MediaFileRow,
+          PrefetchHooks Function({bool messagesRefs})
+        > {
+  $$MediaFilesTableTableManager(_$AppDatabase db, $MediaFilesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MediaFilesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MediaFilesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MediaFilesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> mediaId = const Value.absent(),
+                Value<Uint8List> fileKey = const Value.absent(),
+                Value<Uint8List> fileHash = const Value.absent(),
+                Value<String> mimeType = const Value.absent(),
+                Value<String?> fileName = const Value.absent(),
+                Value<int> sizeBytes = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                Value<int?> width = const Value.absent(),
+                Value<int?> height = const Value.absent(),
+                Value<String?> localPath = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<DateTime> expiresAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaFilesCompanion(
+                mediaId: mediaId,
+                fileKey: fileKey,
+                fileHash: fileHash,
+                mimeType: mimeType,
+                fileName: fileName,
+                sizeBytes: sizeBytes,
+                durationMs: durationMs,
+                width: width,
+                height: height,
+                localPath: localPath,
+                state: state,
+                expiresAt: expiresAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String mediaId,
+                required Uint8List fileKey,
+                required Uint8List fileHash,
+                required String mimeType,
+                Value<String?> fileName = const Value.absent(),
+                required int sizeBytes,
+                Value<int?> durationMs = const Value.absent(),
+                Value<int?> width = const Value.absent(),
+                Value<int?> height = const Value.absent(),
+                Value<String?> localPath = const Value.absent(),
+                required String state,
+                required DateTime expiresAt,
+                Value<int> rowid = const Value.absent(),
+              }) => MediaFilesCompanion.insert(
+                mediaId: mediaId,
+                fileKey: fileKey,
+                fileHash: fileHash,
+                mimeType: mimeType,
+                fileName: fileName,
+                sizeBytes: sizeBytes,
+                durationMs: durationMs,
+                width: width,
+                height: height,
+                localPath: localPath,
+                state: state,
+                expiresAt: expiresAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MediaFilesTable, MediaFileRow>(table),
+                  $$MediaFilesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({messagesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (messagesRefs) db.messages],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (messagesRefs)
+                    await $_getPrefetchedDataByColumns<
+                      MediaFileRow,
+                      $MediaFilesTable,
+                      MessageRow,
+                      $MessagesTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$MediaFilesTableReferences
+                          ._messagesRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$MediaFilesTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).messagesRefs,
+                      currentColumn: 'media_id',
+                      referencedColumn: 'media_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MediaFilesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MediaFilesTable,
+      MediaFileRow,
+      $$MediaFilesTableFilterComposer,
+      $$MediaFilesTableOrderingComposer,
+      $$MediaFilesTableAnnotationComposer,
+      $$MediaFilesTableCreateCompanionBuilder,
+      $$MediaFilesTableUpdateCompanionBuilder,
+      (MediaFileRow, $$MediaFilesTableReferences),
+      MediaFileRow,
+      PrefetchHooks Function({bool messagesRefs})
+    >;
+typedef $$MessagesTableCreateCompanionBuilder = MessagesCompanion Function({
+  required String id,
+  required String chatId,
+  required String senderTag,
+  required bool isMine,
+  Value<int?> serverSeq,
+  required String label,
+  Value<String?> body,
+  Value<String?> mediaId,
+  Value<DateTime?> sentAt,
+  Value<DateTime?> receivedAt,
+  required int sortKey,
+  required String state,
+  Value<String?> failReason,
+  Value<int> rowid,
+});
+typedef $$MessagesTableUpdateCompanionBuilder = MessagesCompanion Function({
+  Value<String> id,
+  Value<String> chatId,
+  Value<String> senderTag,
+  Value<bool> isMine,
+  Value<int?> serverSeq,
+  Value<String> label,
+  Value<String?> body,
+  Value<String?> mediaId,
+  Value<DateTime?> sentAt,
+  Value<DateTime?> receivedAt,
+  Value<int> sortKey,
+  Value<String> state,
+  Value<String?> failReason,
+  Value<int> rowid,
+});
+
+final class $$MessagesTableReferences
+    extends BaseReferences<_$AppDatabase, $MessagesTable, MessageRow> {
+  $$MessagesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ChatsTable _chatIdTable(_$AppDatabase db) =>
+      db.chats.createAlias('messages__chat_id__chats__id');
+
+  $$ChatsTableProcessedTableManager get chatId {
+    final $_column = $_itemColumn<String>('chat_id')!;
+
+    final manager = $$ChatsTableTableManager(
+      $_db,
+      $_db.chats,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_chatIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $MediaFilesTable _mediaIdTable(_$AppDatabase db) =>
+      db.mediaFiles.createAlias('messages__media_id__media_files__media_id');
+
+  $$MediaFilesTableProcessedTableManager? get mediaId {
+    final $_column = $_itemColumn<String>('media_id');
+    if ($_column == null) return null;
+    final manager = $$MediaFilesTableTableManager(
+      $_db,
+      $_db.mediaFiles,
+    ).filter((f) => f.mediaId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_mediaIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$OutboxTable, List<OutboxRow>> _outboxRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.outbox,
+    aliasName: 'messages__id__outbox__message_id',
+  );
+
+  $$OutboxTableProcessedTableManager get outboxRefs {
+    final manager = $$OutboxTableTableManager(
+      $_db,
+      $_db.outbox,
+    ).filter((f) => f.messageId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_outboxRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$MessagesTableFilterComposer
+    extends Composer<_$AppDatabase, $MessagesTable> {
+  $$MessagesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get senderTag => $composableBuilder(
+    column: $table.senderTag,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isMine => $composableBuilder(
+    column: $table.isMine,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get serverSeq => $composableBuilder(
+    column: $table.serverSeq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get sentAt => $composableBuilder(
+    column: $table.sentAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get receivedAt => $composableBuilder(
+    column: $table.receivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortKey => $composableBuilder(
+    column: $table.sortKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get failReason => $composableBuilder(
+    column: $table.failReason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ChatsTableFilterComposer get chatId {
+    final $$ChatsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chatId,
+      referencedTable: $db.chats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatsTableFilterComposer(
+            $db: $db,
+            $table: $db.chats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaFilesTableFilterComposer get mediaId {
+    final $$MediaFilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaId,
+      referencedTable: $db.mediaFiles,
+      getReferencedColumn: (t) => t.mediaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaFilesTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaFiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> outboxRefs(
+    Expression<bool> Function($$OutboxTableFilterComposer f) f,
+  ) {
+    final $$OutboxTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.outbox,
+      getReferencedColumn: (t) => t.messageId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutboxTableFilterComposer(
+            $db: $db,
+            $table: $db.outbox,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MessagesTableOrderingComposer
+    extends Composer<_$AppDatabase, $MessagesTable> {
+  $$MessagesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get senderTag => $composableBuilder(
+    column: $table.senderTag,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isMine => $composableBuilder(
+    column: $table.isMine,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get serverSeq => $composableBuilder(
+    column: $table.serverSeq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get sentAt => $composableBuilder(
+    column: $table.sentAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get receivedAt => $composableBuilder(
+    column: $table.receivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortKey => $composableBuilder(
+    column: $table.sortKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get failReason => $composableBuilder(
+    column: $table.failReason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ChatsTableOrderingComposer get chatId {
+    final $$ChatsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chatId,
+      referencedTable: $db.chats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatsTableOrderingComposer(
+            $db: $db,
+            $table: $db.chats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaFilesTableOrderingComposer get mediaId {
+    final $$MediaFilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaId,
+      referencedTable: $db.mediaFiles,
+      getReferencedColumn: (t) => t.mediaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaFilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.mediaFiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MessagesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MessagesTable> {
+  $$MessagesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get senderTag =>
+      $composableBuilder(column: $table.senderTag, builder: (column) => column);
+
+  GeneratedColumn<bool> get isMine =>
+      $composableBuilder(column: $table.isMine, builder: (column) => column);
+
+  GeneratedColumn<int> get serverSeq =>
+      $composableBuilder(column: $table.serverSeq, builder: (column) => column);
+
+  GeneratedColumn<String> get label =>
+      $composableBuilder(column: $table.label, builder: (column) => column);
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get sentAt =>
+      $composableBuilder(column: $table.sentAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get receivedAt => $composableBuilder(
+    column: $table.receivedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sortKey =>
+      $composableBuilder(column: $table.sortKey, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get failReason => $composableBuilder(
+    column: $table.failReason,
+    builder: (column) => column,
+  );
+
+  $$ChatsTableAnnotationComposer get chatId {
+    final $$ChatsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chatId,
+      referencedTable: $db.chats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.chats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaFilesTableAnnotationComposer get mediaId {
+    final $$MediaFilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaId,
+      referencedTable: $db.mediaFiles,
+      getReferencedColumn: (t) => t.mediaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaFilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaFiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> outboxRefs<T extends Object>(
+    Expression<T> Function($$OutboxTableAnnotationComposer a) f,
+  ) {
+    final $$OutboxTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.outbox,
+      getReferencedColumn: (t) => t.messageId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutboxTableAnnotationComposer(
+            $db: $db,
+            $table: $db.outbox,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MessagesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MessagesTable,
+          MessageRow,
+          $$MessagesTableFilterComposer,
+          $$MessagesTableOrderingComposer,
+          $$MessagesTableAnnotationComposer,
+          $$MessagesTableCreateCompanionBuilder,
+          $$MessagesTableUpdateCompanionBuilder,
+          (MessageRow, $$MessagesTableReferences),
+          MessageRow,
+          PrefetchHooks Function({bool chatId, bool mediaId, bool outboxRefs})
+        > {
+  $$MessagesTableTableManager(_$AppDatabase db, $MessagesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MessagesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MessagesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MessagesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> chatId = const Value.absent(),
+                Value<String> senderTag = const Value.absent(),
+                Value<bool> isMine = const Value.absent(),
+                Value<int?> serverSeq = const Value.absent(),
+                Value<String> label = const Value.absent(),
+                Value<String?> body = const Value.absent(),
+                Value<String?> mediaId = const Value.absent(),
+                Value<DateTime?> sentAt = const Value.absent(),
+                Value<DateTime?> receivedAt = const Value.absent(),
+                Value<int> sortKey = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String?> failReason = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MessagesCompanion(
+                id: id,
+                chatId: chatId,
+                senderTag: senderTag,
+                isMine: isMine,
+                serverSeq: serverSeq,
+                label: label,
+                body: body,
+                mediaId: mediaId,
+                sentAt: sentAt,
+                receivedAt: receivedAt,
+                sortKey: sortKey,
+                state: state,
+                failReason: failReason,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String chatId,
+                required String senderTag,
+                required bool isMine,
+                Value<int?> serverSeq = const Value.absent(),
+                required String label,
+                Value<String?> body = const Value.absent(),
+                Value<String?> mediaId = const Value.absent(),
+                Value<DateTime?> sentAt = const Value.absent(),
+                Value<DateTime?> receivedAt = const Value.absent(),
+                required int sortKey,
+                required String state,
+                Value<String?> failReason = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MessagesCompanion.insert(
+                id: id,
+                chatId: chatId,
+                senderTag: senderTag,
+                isMine: isMine,
+                serverSeq: serverSeq,
+                label: label,
+                body: body,
+                mediaId: mediaId,
+                sentAt: sentAt,
+                receivedAt: receivedAt,
+                sortKey: sortKey,
+                state: state,
+                failReason: failReason,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MessagesTable, MessageRow>(table),
+                  $$MessagesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({chatId = false, mediaId = false, outboxRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [if (outboxRefs) db.outbox],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (chatId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.chatId,
+                            referencedTable: $$MessagesTableReferences
+                                ._chatIdTable(db),
+                            referencedColumn: $$MessagesTableReferences
+                                ._chatIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (mediaId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.mediaId,
+                            referencedTable: $$MessagesTableReferences
+                                ._mediaIdTable(db),
+                            referencedColumn: $$MessagesTableReferences
+                                ._mediaIdTable(db)
+                                .mediaId,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (outboxRefs)
+                        await $_getPrefetchedDataByColumns<
+                          MessageRow,
+                          $MessagesTable,
+                          OutboxRow,
+                          $OutboxTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MessagesTableReferences
+                              ._outboxRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MessagesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).outboxRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'message_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$MessagesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MessagesTable,
+      MessageRow,
+      $$MessagesTableFilterComposer,
+      $$MessagesTableOrderingComposer,
+      $$MessagesTableAnnotationComposer,
+      $$MessagesTableCreateCompanionBuilder,
+      $$MessagesTableUpdateCompanionBuilder,
+      (MessageRow, $$MessagesTableReferences),
+      MessageRow,
+      PrefetchHooks Function({bool chatId, bool mediaId, bool outboxRefs})
+    >;
+typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
+  required String messageId,
+  required int attempts,
+  Value<DateTime?> nextAttemptAt,
+  required bool uploadDone,
+  Value<String?> lastError,
+  Value<int> rowid,
+});
+typedef $$OutboxTableUpdateCompanionBuilder = OutboxCompanion Function({
+  Value<String> messageId,
+  Value<int> attempts,
+  Value<DateTime?> nextAttemptAt,
+  Value<bool> uploadDone,
+  Value<String?> lastError,
+  Value<int> rowid,
+});
+
+final class $$OutboxTableReferences
+    extends BaseReferences<_$AppDatabase, $OutboxTable, OutboxRow> {
+  $$OutboxTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $MessagesTable _messageIdTable(_$AppDatabase db) =>
+      db.messages.createAlias('outbox__message_id__messages__id');
+
+  $$MessagesTableProcessedTableManager get messageId {
+    final $_column = $_itemColumn<String>('message_id')!;
+
+    final manager = $$MessagesTableTableManager(
+      $_db,
+      $_db.messages,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_messageIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$OutboxTableFilterComposer
+    extends Composer<_$AppDatabase, $OutboxTable> {
+  $$OutboxTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get attempts => $composableBuilder(
+    column: $table.attempts,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get uploadDone => $composableBuilder(
+    column: $table.uploadDone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastError => $composableBuilder(
+    column: $table.lastError,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$MessagesTableFilterComposer get messageId {
+    final $$MessagesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.messageId,
+      referencedTable: $db.messages,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MessagesTableFilterComposer(
+            $db: $db,
+            $table: $db.messages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$OutboxTableOrderingComposer
+    extends Composer<_$AppDatabase, $OutboxTable> {
+  $$OutboxTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get attempts => $composableBuilder(
+    column: $table.attempts,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get uploadDone => $composableBuilder(
+    column: $table.uploadDone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastError => $composableBuilder(
+    column: $table.lastError,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$MessagesTableOrderingComposer get messageId {
+    final $$MessagesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.messageId,
+      referencedTable: $db.messages,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MessagesTableOrderingComposer(
+            $db: $db,
+            $table: $db.messages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$OutboxTableAnnotationComposer
+    extends Composer<_$AppDatabase, $OutboxTable> {
+  $$OutboxTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get attempts =>
+      $composableBuilder(column: $table.attempts, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get uploadDone => $composableBuilder(
+    column: $table.uploadDone,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastError =>
+      $composableBuilder(column: $table.lastError, builder: (column) => column);
+
+  $$MessagesTableAnnotationComposer get messageId {
+    final $$MessagesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.messageId,
+      referencedTable: $db.messages,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MessagesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.messages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$OutboxTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $OutboxTable,
+          OutboxRow,
+          $$OutboxTableFilterComposer,
+          $$OutboxTableOrderingComposer,
+          $$OutboxTableAnnotationComposer,
+          $$OutboxTableCreateCompanionBuilder,
+          $$OutboxTableUpdateCompanionBuilder,
+          (OutboxRow, $$OutboxTableReferences),
+          OutboxRow,
+          PrefetchHooks Function({bool messageId})
+        > {
+  $$OutboxTableTableManager(_$AppDatabase db, $OutboxTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$OutboxTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$OutboxTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$OutboxTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> messageId = const Value.absent(),
+                Value<int> attempts = const Value.absent(),
+                Value<DateTime?> nextAttemptAt = const Value.absent(),
+                Value<bool> uploadDone = const Value.absent(),
+                Value<String?> lastError = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => OutboxCompanion(
+                messageId: messageId,
+                attempts: attempts,
+                nextAttemptAt: nextAttemptAt,
+                uploadDone: uploadDone,
+                lastError: lastError,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String messageId,
+                required int attempts,
+                Value<DateTime?> nextAttemptAt = const Value.absent(),
+                required bool uploadDone,
+                Value<String?> lastError = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => OutboxCompanion.insert(
+                messageId: messageId,
+                attempts: attempts,
+                nextAttemptAt: nextAttemptAt,
+                uploadDone: uploadDone,
+                lastError: lastError,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$OutboxTable, OutboxRow>(table),
+                  $$OutboxTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({messageId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (messageId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.messageId,
+                        referencedTable: $$OutboxTableReferences
+                            ._messageIdTable(db),
+                        referencedColumn: $$OutboxTableReferences
+                            ._messageIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$OutboxTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $OutboxTable,
+      OutboxRow,
+      $$OutboxTableFilterComposer,
+      $$OutboxTableOrderingComposer,
+      $$OutboxTableAnnotationComposer,
+      $$OutboxTableCreateCompanionBuilder,
+      $$OutboxTableUpdateCompanionBuilder,
+      (OutboxRow, $$OutboxTableReferences),
+      OutboxRow,
+      PrefetchHooks Function({bool messageId})
+    >;
+typedef $$ChatKeysTableCreateCompanionBuilder = ChatKeysCompanion Function({
+  required String chatId,
+  required int generation,
+  required Uint8List cryptoGroupId,
+  required int epoch,
+  required bool isCurrent,
+  required Uint8List mySigner,
+  required bool hasOldKeys,
+  required bool needsRejoin,
+  Value<int> rowid,
+});
+typedef $$ChatKeysTableUpdateCompanionBuilder = ChatKeysCompanion Function({
+  Value<String> chatId,
+  Value<int> generation,
+  Value<Uint8List> cryptoGroupId,
+  Value<int> epoch,
+  Value<bool> isCurrent,
+  Value<Uint8List> mySigner,
+  Value<bool> hasOldKeys,
+  Value<bool> needsRejoin,
+  Value<int> rowid,
+});
+
+final class $$ChatKeysTableReferences
+    extends BaseReferences<_$AppDatabase, $ChatKeysTable, ChatKeyRow> {
+  $$ChatKeysTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ChatsTable _chatIdTable(_$AppDatabase db) =>
+      db.chats.createAlias('chat_keys__chat_id__chats__id');
+
+  $$ChatsTableProcessedTableManager get chatId {
+    final $_column = $_itemColumn<String>('chat_id')!;
+
+    final manager = $$ChatsTableTableManager(
+      $_db,
+      $_db.chats,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_chatIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ChatKeysTableFilterComposer
+    extends Composer<_$AppDatabase, $ChatKeysTable> {
+  $$ChatKeysTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get cryptoGroupId => $composableBuilder(
+    column: $table.cryptoGroupId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get epoch => $composableBuilder(
+    column: $table.epoch,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isCurrent => $composableBuilder(
+    column: $table.isCurrent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get mySigner => $composableBuilder(
+    column: $table.mySigner,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get hasOldKeys => $composableBuilder(
+    column: $table.hasOldKeys,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get needsRejoin => $composableBuilder(
+    column: $table.needsRejoin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ChatsTableFilterComposer get chatId {
+    final $$ChatsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chatId,
+      referencedTable: $db.chats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatsTableFilterComposer(
+            $db: $db,
+            $table: $db.chats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ChatKeysTableOrderingComposer
+    extends Composer<_$AppDatabase, $ChatKeysTable> {
+  $$ChatKeysTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get cryptoGroupId => $composableBuilder(
+    column: $table.cryptoGroupId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get epoch => $composableBuilder(
+    column: $table.epoch,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isCurrent => $composableBuilder(
+    column: $table.isCurrent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get mySigner => $composableBuilder(
+    column: $table.mySigner,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get hasOldKeys => $composableBuilder(
+    column: $table.hasOldKeys,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get needsRejoin => $composableBuilder(
+    column: $table.needsRejoin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ChatsTableOrderingComposer get chatId {
+    final $$ChatsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chatId,
+      referencedTable: $db.chats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatsTableOrderingComposer(
+            $db: $db,
+            $table: $db.chats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ChatKeysTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ChatKeysTable> {
+  $$ChatKeysTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<Uint8List> get cryptoGroupId => $composableBuilder(
+    column: $table.cryptoGroupId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get epoch =>
+      $composableBuilder(column: $table.epoch, builder: (column) => column);
+
+  GeneratedColumn<bool> get isCurrent =>
+      $composableBuilder(column: $table.isCurrent, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get mySigner =>
+      $composableBuilder(column: $table.mySigner, builder: (column) => column);
+
+  GeneratedColumn<bool> get hasOldKeys => $composableBuilder(
+    column: $table.hasOldKeys,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get needsRejoin => $composableBuilder(
+    column: $table.needsRejoin,
+    builder: (column) => column,
+  );
+
+  $$ChatsTableAnnotationComposer get chatId {
+    final $$ChatsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chatId,
+      referencedTable: $db.chats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChatsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.chats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ChatKeysTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ChatKeysTable,
+          ChatKeyRow,
+          $$ChatKeysTableFilterComposer,
+          $$ChatKeysTableOrderingComposer,
+          $$ChatKeysTableAnnotationComposer,
+          $$ChatKeysTableCreateCompanionBuilder,
+          $$ChatKeysTableUpdateCompanionBuilder,
+          (ChatKeyRow, $$ChatKeysTableReferences),
+          ChatKeyRow,
+          PrefetchHooks Function({bool chatId})
+        > {
+  $$ChatKeysTableTableManager(_$AppDatabase db, $ChatKeysTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ChatKeysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ChatKeysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ChatKeysTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> chatId = const Value.absent(),
+                Value<int> generation = const Value.absent(),
+                Value<Uint8List> cryptoGroupId = const Value.absent(),
+                Value<int> epoch = const Value.absent(),
+                Value<bool> isCurrent = const Value.absent(),
+                Value<Uint8List> mySigner = const Value.absent(),
+                Value<bool> hasOldKeys = const Value.absent(),
+                Value<bool> needsRejoin = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ChatKeysCompanion(
+                chatId: chatId,
+                generation: generation,
+                cryptoGroupId: cryptoGroupId,
+                epoch: epoch,
+                isCurrent: isCurrent,
+                mySigner: mySigner,
+                hasOldKeys: hasOldKeys,
+                needsRejoin: needsRejoin,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String chatId,
+                required int generation,
+                required Uint8List cryptoGroupId,
+                required int epoch,
+                required bool isCurrent,
+                required Uint8List mySigner,
+                required bool hasOldKeys,
+                required bool needsRejoin,
+                Value<int> rowid = const Value.absent(),
+              }) => ChatKeysCompanion.insert(
+                chatId: chatId,
+                generation: generation,
+                cryptoGroupId: cryptoGroupId,
+                epoch: epoch,
+                isCurrent: isCurrent,
+                mySigner: mySigner,
+                hasOldKeys: hasOldKeys,
+                needsRejoin: needsRejoin,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ChatKeysTable, ChatKeyRow>(table),
+                  $$ChatKeysTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({chatId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (chatId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.chatId,
+                        referencedTable: $$ChatKeysTableReferences._chatIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$ChatKeysTableReferences
+                            ._chatIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ChatKeysTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ChatKeysTable,
+      ChatKeyRow,
+      $$ChatKeysTableFilterComposer,
+      $$ChatKeysTableOrderingComposer,
+      $$ChatKeysTableAnnotationComposer,
+      $$ChatKeysTableCreateCompanionBuilder,
+      $$ChatKeysTableUpdateCompanionBuilder,
+      (ChatKeyRow, $$ChatKeysTableReferences),
+      ChatKeyRow,
+      PrefetchHooks Function({bool chatId})
+    >;
+typedef $$UsedInvitesTableCreateCompanionBuilder =
+    UsedInvitesCompanion Function({
+      required Uint8List oneTimePublicKey,
+      required String chatId,
+      Value<int> rowid,
+    });
+typedef $$UsedInvitesTableUpdateCompanionBuilder =
+    UsedInvitesCompanion Function({
+      Value<Uint8List> oneTimePublicKey,
+      Value<String> chatId,
+      Value<int> rowid,
+    });
+
+class $$UsedInvitesTableFilterComposer
+    extends Composer<_$AppDatabase, $UsedInvitesTable> {
+  $$UsedInvitesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<Uint8List> get oneTimePublicKey => $composableBuilder(
+    column: $table.oneTimePublicKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get chatId => $composableBuilder(
+    column: $table.chatId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$UsedInvitesTableOrderingComposer
+    extends Composer<_$AppDatabase, $UsedInvitesTable> {
+  $$UsedInvitesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<Uint8List> get oneTimePublicKey => $composableBuilder(
+    column: $table.oneTimePublicKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get chatId => $composableBuilder(
+    column: $table.chatId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$UsedInvitesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $UsedInvitesTable> {
+  $$UsedInvitesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<Uint8List> get oneTimePublicKey => $composableBuilder(
+    column: $table.oneTimePublicKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get chatId =>
+      $composableBuilder(column: $table.chatId, builder: (column) => column);
+}
+
+class $$UsedInvitesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $UsedInvitesTable,
+          UsedInviteRow,
+          $$UsedInvitesTableFilterComposer,
+          $$UsedInvitesTableOrderingComposer,
+          $$UsedInvitesTableAnnotationComposer,
+          $$UsedInvitesTableCreateCompanionBuilder,
+          $$UsedInvitesTableUpdateCompanionBuilder,
+          (
+            UsedInviteRow,
+            BaseReferences<_$AppDatabase, $UsedInvitesTable, UsedInviteRow>,
+          ),
+          UsedInviteRow,
+          PrefetchHooks Function()
+        > {
+  $$UsedInvitesTableTableManager(_$AppDatabase db, $UsedInvitesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UsedInvitesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UsedInvitesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UsedInvitesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<Uint8List> oneTimePublicKey = const Value.absent(),
+                Value<String> chatId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UsedInvitesCompanion(
+                oneTimePublicKey: oneTimePublicKey,
+                chatId: chatId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required Uint8List oneTimePublicKey,
+                required String chatId,
+                Value<int> rowid = const Value.absent(),
+              }) => UsedInvitesCompanion.insert(
+                oneTimePublicKey: oneTimePublicKey,
+                chatId: chatId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$UsedInvitesTable, UsedInviteRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $UsedInvitesTable,
+                    UsedInviteRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$UsedInvitesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $UsedInvitesTable,
+      UsedInviteRow,
+      $$UsedInvitesTableFilterComposer,
+      $$UsedInvitesTableOrderingComposer,
+      $$UsedInvitesTableAnnotationComposer,
+      $$UsedInvitesTableCreateCompanionBuilder,
+      $$UsedInvitesTableUpdateCompanionBuilder,
+      (
+        UsedInviteRow,
+        BaseReferences<_$AppDatabase, $UsedInvitesTable, UsedInviteRow>,
+      ),
+      UsedInviteRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PendingInviteKeysTableCreateCompanionBuilder =
+    PendingInviteKeysCompanion Function({
+      required String inviteId,
+      required String chatId,
+      required Uint8List signedInvite,
+      required Uint8List oneTimePrivateKey,
+      required DateTime expiresAt,
+      Value<int> rowid,
+    });
+typedef $$PendingInviteKeysTableUpdateCompanionBuilder =
+    PendingInviteKeysCompanion Function({
+      Value<String> inviteId,
+      Value<String> chatId,
+      Value<Uint8List> signedInvite,
+      Value<Uint8List> oneTimePrivateKey,
+      Value<DateTime> expiresAt,
+      Value<int> rowid,
+    });
+
+class $$PendingInviteKeysTableFilterComposer
+    extends Composer<_$AppDatabase, $PendingInviteKeysTable> {
+  $$PendingInviteKeysTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get inviteId => $composableBuilder(
+    column: $table.inviteId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get chatId => $composableBuilder(
+    column: $table.chatId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get signedInvite => $composableBuilder(
+    column: $table.signedInvite,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get oneTimePrivateKey => $composableBuilder(
+    column: $table.oneTimePrivateKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get expiresAt => $composableBuilder(
+    column: $table.expiresAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PendingInviteKeysTableOrderingComposer
+    extends Composer<_$AppDatabase, $PendingInviteKeysTable> {
+  $$PendingInviteKeysTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get inviteId => $composableBuilder(
+    column: $table.inviteId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get chatId => $composableBuilder(
+    column: $table.chatId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get signedInvite => $composableBuilder(
+    column: $table.signedInvite,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get oneTimePrivateKey => $composableBuilder(
+    column: $table.oneTimePrivateKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get expiresAt => $composableBuilder(
+    column: $table.expiresAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PendingInviteKeysTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PendingInviteKeysTable> {
+  $$PendingInviteKeysTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get inviteId =>
+      $composableBuilder(column: $table.inviteId, builder: (column) => column);
+
+  GeneratedColumn<String> get chatId =>
+      $composableBuilder(column: $table.chatId, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get signedInvite => $composableBuilder(
+    column: $table.signedInvite,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<Uint8List> get oneTimePrivateKey => $composableBuilder(
+    column: $table.oneTimePrivateKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get expiresAt =>
+      $composableBuilder(column: $table.expiresAt, builder: (column) => column);
+}
+
+class $$PendingInviteKeysTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PendingInviteKeysTable,
+          PendingInviteKeyRow,
+          $$PendingInviteKeysTableFilterComposer,
+          $$PendingInviteKeysTableOrderingComposer,
+          $$PendingInviteKeysTableAnnotationComposer,
+          $$PendingInviteKeysTableCreateCompanionBuilder,
+          $$PendingInviteKeysTableUpdateCompanionBuilder,
+          (
+            PendingInviteKeyRow,
+            BaseReferences<
+              _$AppDatabase,
+              $PendingInviteKeysTable,
+              PendingInviteKeyRow
+            >,
+          ),
+          PendingInviteKeyRow,
+          PrefetchHooks Function()
+        > {
+  $$PendingInviteKeysTableTableManager(
+    _$AppDatabase db,
+    $PendingInviteKeysTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PendingInviteKeysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PendingInviteKeysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PendingInviteKeysTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> inviteId = const Value.absent(),
+                Value<String> chatId = const Value.absent(),
+                Value<Uint8List> signedInvite = const Value.absent(),
+                Value<Uint8List> oneTimePrivateKey = const Value.absent(),
+                Value<DateTime> expiresAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PendingInviteKeysCompanion(
+                inviteId: inviteId,
+                chatId: chatId,
+                signedInvite: signedInvite,
+                oneTimePrivateKey: oneTimePrivateKey,
+                expiresAt: expiresAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String inviteId,
+                required String chatId,
+                required Uint8List signedInvite,
+                required Uint8List oneTimePrivateKey,
+                required DateTime expiresAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PendingInviteKeysCompanion.insert(
+                inviteId: inviteId,
+                chatId: chatId,
+                signedInvite: signedInvite,
+                oneTimePrivateKey: oneTimePrivateKey,
+                expiresAt: expiresAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PendingInviteKeysTable, PendingInviteKeyRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PendingInviteKeysTable,
+                    PendingInviteKeyRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PendingInviteKeysTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PendingInviteKeysTable,
+      PendingInviteKeyRow,
+      $$PendingInviteKeysTableFilterComposer,
+      $$PendingInviteKeysTableOrderingComposer,
+      $$PendingInviteKeysTableAnnotationComposer,
+      $$PendingInviteKeysTableCreateCompanionBuilder,
+      $$PendingInviteKeysTableUpdateCompanionBuilder,
+      (
+        PendingInviteKeyRow,
+        BaseReferences<
+          _$AppDatabase,
+          $PendingInviteKeysTable,
+          PendingInviteKeyRow
+        >,
+      ),
+      PendingInviteKeyRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncStateTableCreateCompanionBuilder = SyncStateCompanion Function({
+  required int lastEventSeq,
+  Value<DateTime?> lastFullSyncAt,
+  Value<DateTime?> lastPushAt,
+  required int clockOffsetMs,
+  Value<int> rowid,
+});
+typedef $$SyncStateTableUpdateCompanionBuilder = SyncStateCompanion Function({
+  Value<int> lastEventSeq,
+  Value<DateTime?> lastFullSyncAt,
+  Value<DateTime?> lastPushAt,
+  Value<int> clockOffsetMs,
+  Value<int> rowid,
+});
+
+class $$SyncStateTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncStateTable> {
+  $$SyncStateTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get lastEventSeq => $composableBuilder(
+    column: $table.lastEventSeq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastFullSyncAt => $composableBuilder(
+    column: $table.lastFullSyncAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastPushAt => $composableBuilder(
+    column: $table.lastPushAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get clockOffsetMs => $composableBuilder(
+    column: $table.clockOffsetMs,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncStateTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncStateTable> {
+  $$SyncStateTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get lastEventSeq => $composableBuilder(
+    column: $table.lastEventSeq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastFullSyncAt => $composableBuilder(
+    column: $table.lastFullSyncAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastPushAt => $composableBuilder(
+    column: $table.lastPushAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get clockOffsetMs => $composableBuilder(
+    column: $table.clockOffsetMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncStateTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncStateTable> {
+  $$SyncStateTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get lastEventSeq => $composableBuilder(
+    column: $table.lastEventSeq,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastFullSyncAt => $composableBuilder(
+    column: $table.lastFullSyncAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastPushAt => $composableBuilder(
+    column: $table.lastPushAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get clockOffsetMs => $composableBuilder(
+    column: $table.clockOffsetMs,
+    builder: (column) => column,
+  );
+}
+
+class $$SyncStateTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncStateTable,
+          SyncStateRow,
+          $$SyncStateTableFilterComposer,
+          $$SyncStateTableOrderingComposer,
+          $$SyncStateTableAnnotationComposer,
+          $$SyncStateTableCreateCompanionBuilder,
+          $$SyncStateTableUpdateCompanionBuilder,
+          (
+            SyncStateRow,
+            BaseReferences<_$AppDatabase, $SyncStateTable, SyncStateRow>,
+          ),
+          SyncStateRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncStateTableTableManager(_$AppDatabase db, $SyncStateTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncStateTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncStateTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncStateTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> lastEventSeq = const Value.absent(),
+                Value<DateTime?> lastFullSyncAt = const Value.absent(),
+                Value<DateTime?> lastPushAt = const Value.absent(),
+                Value<int> clockOffsetMs = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncStateCompanion(
+                lastEventSeq: lastEventSeq,
+                lastFullSyncAt: lastFullSyncAt,
+                lastPushAt: lastPushAt,
+                clockOffsetMs: clockOffsetMs,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int lastEventSeq,
+                Value<DateTime?> lastFullSyncAt = const Value.absent(),
+                Value<DateTime?> lastPushAt = const Value.absent(),
+                required int clockOffsetMs,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncStateCompanion.insert(
+                lastEventSeq: lastEventSeq,
+                lastFullSyncAt: lastFullSyncAt,
+                lastPushAt: lastPushAt,
+                clockOffsetMs: clockOffsetMs,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncStateTable, SyncStateRow>(table),
+                  BaseReferences<_$AppDatabase, $SyncStateTable, SyncStateRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncStateTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncStateTable,
+      SyncStateRow,
+      $$SyncStateTableFilterComposer,
+      $$SyncStateTableOrderingComposer,
+      $$SyncStateTableAnnotationComposer,
+      $$SyncStateTableCreateCompanionBuilder,
+      $$SyncStateTableUpdateCompanionBuilder,
+      (
+        SyncStateRow,
+        BaseReferences<_$AppDatabase, $SyncStateTable, SyncStateRow>,
+      ),
+      SyncStateRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PendingConfirmsTableCreateCompanionBuilder =
+    PendingConfirmsCompanion Function({
+      required int serverSeq,
+      required String result,
+      required DateTime createdAt,
+    });
+typedef $$PendingConfirmsTableUpdateCompanionBuilder =
+    PendingConfirmsCompanion Function({
+      Value<int> serverSeq,
+      Value<String> result,
+      Value<DateTime> createdAt,
+    });
+
+class $$PendingConfirmsTableFilterComposer
+    extends Composer<_$AppDatabase, $PendingConfirmsTable> {
+  $$PendingConfirmsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get serverSeq => $composableBuilder(
+    column: $table.serverSeq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get result => $composableBuilder(
+    column: $table.result,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PendingConfirmsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PendingConfirmsTable> {
+  $$PendingConfirmsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get serverSeq => $composableBuilder(
+    column: $table.serverSeq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get result => $composableBuilder(
+    column: $table.result,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PendingConfirmsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PendingConfirmsTable> {
+  $$PendingConfirmsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get serverSeq =>
+      $composableBuilder(column: $table.serverSeq, builder: (column) => column);
+
+  GeneratedColumn<String> get result =>
+      $composableBuilder(column: $table.result, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$PendingConfirmsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PendingConfirmsTable,
+          PendingConfirmRow,
+          $$PendingConfirmsTableFilterComposer,
+          $$PendingConfirmsTableOrderingComposer,
+          $$PendingConfirmsTableAnnotationComposer,
+          $$PendingConfirmsTableCreateCompanionBuilder,
+          $$PendingConfirmsTableUpdateCompanionBuilder,
+          (
+            PendingConfirmRow,
+            BaseReferences<
+              _$AppDatabase,
+              $PendingConfirmsTable,
+              PendingConfirmRow
+            >,
+          ),
+          PendingConfirmRow,
+          PrefetchHooks Function()
+        > {
+  $$PendingConfirmsTableTableManager(
+    _$AppDatabase db,
+    $PendingConfirmsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PendingConfirmsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PendingConfirmsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PendingConfirmsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> serverSeq = const Value.absent(),
+                Value<String> result = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => PendingConfirmsCompanion(
+                serverSeq: serverSeq,
+                result: result,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                required int serverSeq,
+                required String result,
+                required DateTime createdAt,
+              }) => PendingConfirmsCompanion.insert(
+                serverSeq: serverSeq,
+                result: result,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PendingConfirmsTable, PendingConfirmRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PendingConfirmsTable,
+                    PendingConfirmRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PendingConfirmsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PendingConfirmsTable,
+      PendingConfirmRow,
+      $$PendingConfirmsTableFilterComposer,
+      $$PendingConfirmsTableOrderingComposer,
+      $$PendingConfirmsTableAnnotationComposer,
+      $$PendingConfirmsTableCreateCompanionBuilder,
+      $$PendingConfirmsTableUpdateCompanionBuilder,
+      (
+        PendingConfirmRow,
+        BaseReferences<_$AppDatabase, $PendingConfirmsTable, PendingConfirmRow>,
+      ),
+      PendingConfirmRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8439,4 +17485,24 @@ class $AppDatabaseManager {
       $$RequestsTableTableManager(_db, _db.requests);
   $$BlocksTableTableManager get blocks =>
       $$BlocksTableTableManager(_db, _db.blocks);
+  $$ChatsTableTableManager get chats =>
+      $$ChatsTableTableManager(_db, _db.chats);
+  $$ChatMembersTableTableManager get chatMembers =>
+      $$ChatMembersTableTableManager(_db, _db.chatMembers);
+  $$MediaFilesTableTableManager get mediaFiles =>
+      $$MediaFilesTableTableManager(_db, _db.mediaFiles);
+  $$MessagesTableTableManager get messages =>
+      $$MessagesTableTableManager(_db, _db.messages);
+  $$OutboxTableTableManager get outbox =>
+      $$OutboxTableTableManager(_db, _db.outbox);
+  $$ChatKeysTableTableManager get chatKeys =>
+      $$ChatKeysTableTableManager(_db, _db.chatKeys);
+  $$UsedInvitesTableTableManager get usedInvites =>
+      $$UsedInvitesTableTableManager(_db, _db.usedInvites);
+  $$PendingInviteKeysTableTableManager get pendingInviteKeys =>
+      $$PendingInviteKeysTableTableManager(_db, _db.pendingInviteKeys);
+  $$SyncStateTableTableManager get syncState =>
+      $$SyncStateTableTableManager(_db, _db.syncState);
+  $$PendingConfirmsTableTableManager get pendingConfirms =>
+      $$PendingConfirmsTableTableManager(_db, _db.pendingConfirms);
 }

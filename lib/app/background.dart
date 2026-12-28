@@ -68,6 +68,7 @@ Future<void> backgroundMain() async {
       sync: () async {},
     );
   } finally {
+    await closeWiredAppDatabase();
     container.dispose();
   }
 }

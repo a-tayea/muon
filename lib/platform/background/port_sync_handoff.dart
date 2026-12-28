@@ -17,7 +17,6 @@ class PortSyncHandoff implements SyncHandoff {
 
   bool skipDoneForTest = false;
   int requestAttempts = 0;
-  Duration Function()? acceptDelay;
 
   Future<void> Function()? _runSync;
   final _waiting = <SendPort>[];
@@ -97,14 +96,6 @@ class PortSyncHandoff implements SyncHandoff {
     final reply = message[1];
     if (reply is! SendPort) {
       return;
-    }
-    unawaited(_acceptLater(reply));
-  }
-
-  Future<void> _acceptLater(SendPort reply) async {
-    final delay = acceptDelay?.call() ?? Duration.zero;
-    if (delay > Duration.zero) {
-      await Future<void>.delayed(delay);
     }
     _safeSend(reply, handoffAcceptedMessage);
     _waiting.add(reply);

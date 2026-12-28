@@ -1,0 +1,172 @@
+-- Database test harness. Included inside a test transaction. Not a test file.
+--
+-- tests.create_signed_in_user inserts an auth user.
+-- tests.assert_signed_in_user_cannot_read_private sets that user's JWT, becomes
+-- the authenticated role, and reads every table in private.
+-- tests.assert_private_not_exposed asks the local Data API for the catalog and
+-- for private.app_limits.
+
+create schema if not exists tests;
+
+create extension if not exists http with schema extensions;
+
+create or replace function tests.create_signed_in_user(user_id uuid, email text)
+returns void
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  insert into auth.users (
+    instance_id,
+    id,
+    aud,
+    role,
+    email,
+    encrypted_password,
+    email_confirmed_at,
+    raw_app_meta_data,
+    raw_user_meta_data,
+    created_at,
+    updated_at,
+    confirmation_token,
+    email_change,
+    email_change_token_new,
+    recovery_token
+  ) values (
+    '00000000-0000-0000-0000-000000000000',
+    user_id,
+    'authenticated',
+    'authenticated',
+    email,
+    extensions.crypt('password', extensions.gen_salt('bf')),
+    now(),
+    '{"provider":"email","providers":["email"]}'::jsonb,
+    '{}'::jsonb,
+    now(),
+    now(),
+    '',
+    '',
+    '',
+    ''
+  );
+end;
+$$;
+
+create or replace function tests.assert_signed_in_user_cannot_read_private(user_id uuid)
+returns void
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+declare
+  rel text;
+  seen boolean := false;
+  uid uuid;
+begin
+  perform set_config('request.jwt.claim.sub', user_id::text, true);
+  perform set_config('request.jwt.claim.role', 'authenticated', true);
+  perform set_config(
+    'request.jwt.claims',
+    json_build_object(
+      'sub', user_id::text,
+      'role', 'authenticated',
+      'aud', 'authenticated'
+    )::text,
+    true
+  );
+
+  execute 'set local role authenticated';
+
+  uid := auth.uid();
+  if uid is distinct from user_id then
+    raise exception 'expected signed-in user %, got %', user_id, uid;
+  end if;
+
+  for rel in
+    select format('%I.%I', n.nspname, c.relname)
+    from pg_catalog.pg_class c
+    join pg_catalog.pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'private'
+      and c.relkind = 'r'
+    order by c.relname
+  loop
+    seen := true;
+    begin
+      execute format('select count(*) from %s', rel);
+      raise exception 'signed-in user read %', rel;
+    exception
+      when insufficient_privilege then
+        null;
+    end;
+  end loop;
+
+  if not seen then
+    raise exception 'private has no tables';
+  end if;
+
+  execute 'reset role';
+exception
+  when others then
+    begin
+      execute 'reset role';
+    exception
+      when others then
+        null;
+    end;
+    raise;
+end;
+$$;
+
+create or replace function tests.assert_private_not_exposed()
+returns void
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+declare
+  catalog extensions.http_response;
+  hidden extensions.http_response;
+  direct extensions.http_response;
+begin
+  catalog := extensions.http((
+    'GET',
+    'http://rest:3000/',
+    array[]::extensions.http_header[],
+    null,
+    null
+  )::extensions.http_request);
+
+  if catalog.status <> 200 then
+    raise exception 'Data API catalog request failed: % %', catalog.status, catalog.content;
+  end if;
+
+  if catalog.content like '%app_limits%' or catalog.content like '%"private"%' then
+    raise exception 'private is listed in the Data API catalog: %', left(catalog.content, 500);
+  end if;
+
+  hidden := extensions.http((
+    'GET',
+    'http://rest:3000/app_limits',
+    array[extensions.http_header('Accept-Profile', 'private')],
+    null,
+    null
+  )::extensions.http_request);
+
+  if hidden.content not like '%PGRST106%' then
+    raise exception 'private schema was exposed through the Data API: % %', hidden.status, hidden.content;
+  end if;
+
+  direct := extensions.http((
+    'GET',
+    'http://rest:3000/app_limits',
+    array[]::extensions.http_header[],
+    null,
+    null
+  )::extensions.http_request);
+
+  if direct.status = 200 or direct.content like '%text_message_characters%' then
+    raise exception 'Data API returned private.app_limits: % %', direct.status, direct.content;
+  end if;
+end;
+$$;

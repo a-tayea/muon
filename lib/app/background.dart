@@ -1,19 +1,16 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/widgets.dart';
-import 'package:muon/data/crypto/key_database_path.dart';
-import 'package:muon/data/crypto/key_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:muon/app/wiring.dart';
 import 'package:muon/design/strings.dart';
+import 'package:muon/di/providers.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/handoff.dart';
 import 'package:muon/domain/interfaces/key_service.dart';
 import 'package:muon/domain/interfaces/sync_handoff.dart';
-import 'package:muon/platform/background/handoff_clock.dart';
-import 'package:muon/platform/background/isolate_name_server.dart';
-import 'package:muon/platform/background/port_sync_handoff.dart';
 import 'package:muon/platform/notifications/chat_notifications.dart';
 import 'package:muon/platform/push/push_log.dart';
-import 'package:muon/platform/secure_storage/keystore_wrapped_database_key_store.dart';
 
 Future<void> runBackgroundSync({
   required SyncHandoff handoff,
@@ -63,20 +60,14 @@ Future<void> backgroundMain() async {
     messagesChannelName: Strings.messagesChannelName,
     quietMessagesChannelName: Strings.quietMessagesChannelName,
   );
-  final keys = await openHandlerKeys();
-  await runBackgroundSync(
-    handoff: PortSyncHandoff(
-      nameServer: IsolateHandoffNameServer(),
-      clock: ProductionHandoffClock(),
-    ),
-    keys: keys,
-    sync: () async {},
-  );
-}
-
-Future<KeyService> openHandlerKeys() async {
-  return MlsKeyService(
-    dbPath: await keyDatabasePath(),
-    keyStore: KeystoreWrappedDatabaseKeyStore(),
-  );
+  final container = ProviderContainer(overrides: await wiring());
+  try {
+    await runBackgroundSync(
+      handoff: container.read(syncHandoffProvider),
+      keys: container.read(keyServiceProvider),
+      sync: () async {},
+    );
+  } finally {
+    container.dispose();
+  }
 }

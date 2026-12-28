@@ -1,6 +1,10 @@
 /// User-facing text. Features import this file; they cannot import `app`.
 abstract final class Strings {
   static const appName = 'muon';
+  static const home = 'Home';
+  static const circles = 'Circles';
+  static const assistant = 'Assistant';
+  static const settings = 'Settings';
   static const newMessage = 'New message';
   static const messagesChannelName = 'Messages';
   static const quietMessagesChannelName = 'Quiet messages';

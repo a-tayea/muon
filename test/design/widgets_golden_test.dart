@@ -13,6 +13,7 @@ import 'package:muon/design/mode_label.dart';
 import 'package:muon/design/row.dart';
 import 'package:muon/design/switch.dart';
 import 'package:muon/design/theme.dart';
+import 'package:muon/domain/entities/mode.dart';
 
 void main() {
   setUpAll(_loadRoboto);
@@ -141,24 +142,24 @@ void main() {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ModeLabel(mode: MuonMode.available, colour: colours.ochre),
+            ModeLabel(mode: Mode.available, colour: colours.ochre),
             const SizedBox(height: 12),
-            ModeLabel(mode: MuonMode.quiet, colour: colours.blue),
+            ModeLabel(mode: Mode.quiet, colour: colours.blue),
             const SizedBox(height: 12),
             ModeLabel(
-              mode: MuonMode.catchUp,
+              mode: Mode.catchUp,
               colour: colours.grey,
               nextAt: '18:00',
             ),
             const SizedBox(height: 12),
             ModeLabel(
-              mode: MuonMode.dontDisturb,
+              mode: Mode.dontDisturb,
               colour: colours.violet,
               until: '17:00',
             ),
             const SizedBox(height: 12),
             ModeLabel(
-              mode: MuonMode.available,
+              mode: Mode.available,
               colour: colours.rose,
               axis: ModeLabelAxis.below,
             ),

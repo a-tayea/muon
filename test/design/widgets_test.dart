@@ -14,6 +14,7 @@ import 'package:muon/design/row.dart';
 import 'package:muon/design/strings.dart';
 import 'package:muon/design/switch.dart';
 import 'package:muon/design/theme.dart';
+import 'package:muon/domain/entities/mode.dart';
 
 void main() {
   testWidgets('ModeLabel always draws the words with the ring', (tester) async {
@@ -21,20 +22,20 @@ void main() {
       _app(
         child: Column(
           children: [
-            ModeLabel(mode: MuonMode.available, colour: MuonColours.light.ochre),
-            ModeLabel(mode: MuonMode.quiet, colour: MuonColours.light.blue),
+            ModeLabel(mode: Mode.available, colour: MuonColours.light.ochre),
+            ModeLabel(mode: Mode.quiet, colour: MuonColours.light.blue),
             ModeLabel(
-              mode: MuonMode.catchUp,
+              mode: Mode.catchUp,
               colour: MuonColours.light.grey,
               nextAt: '18:00',
             ),
             ModeLabel(
-              mode: MuonMode.dontDisturb,
+              mode: Mode.dontDisturb,
               colour: MuonColours.light.violet,
               until: '17:00',
             ),
             ModeLabel(
-              mode: MuonMode.dontDisturb,
+              mode: Mode.dontDisturb,
               colour: MuonColours.light.violet,
             ),
           ],

@@ -5,9 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:muon/design/colours.dart';
 import 'package:muon/design/strings.dart';
 import 'package:muon/design/text_styles.dart';
-
-/// A circle mode. Domain entities arrive in a later task.
-enum MuonMode { available, quiet, catchUp, dontDisturb }
+import 'package:muon/domain/entities/mode.dart';
 
 /// Where the mode's words sit relative to its ring.
 enum ModeLabelAxis { beside, below }
@@ -24,7 +22,7 @@ class ModeLabel extends StatelessWidget {
     super.key,
   });
 
-  final MuonMode mode;
+  final Mode mode;
   final Color colour;
 
   /// End time for Don't Disturb. Omitted when the mode has no end.
@@ -39,17 +37,17 @@ class ModeLabel extends StatelessWidget {
 
   String get words {
     switch (mode) {
-      case MuonMode.available:
+      case Mode.available:
         return Strings.available;
-      case MuonMode.quiet:
+      case Mode.quiet:
         return Strings.quiet;
-      case MuonMode.catchUp:
+      case Mode.catchUp:
         final time = nextAt?.trim() ?? '';
         if (time.isEmpty) {
           return Strings.catchUp;
         }
         return Strings.catchUpNextAt(time);
-      case MuonMode.dontDisturb:
+      case Mode.dontDisturb:
         final time = until?.trim() ?? '';
         if (time.isEmpty) {
           return Strings.dontDisturb;
@@ -102,7 +100,7 @@ class _ModeRing extends StatelessWidget {
     required this.size,
   });
 
-  final MuonMode mode;
+  final Mode mode;
   final Color colour;
   final double size;
 
@@ -120,7 +118,7 @@ class _ModeRing extends StatelessWidget {
 class _ModeRingPainter extends CustomPainter {
   const _ModeRingPainter({required this.mode, required this.colour});
 
-  final MuonMode mode;
+  final Mode mode;
   final Color colour;
 
   @override
@@ -135,7 +133,7 @@ class _ModeRingPainter extends CustomPainter {
       ..color = colour;
 
     switch (mode) {
-      case MuonMode.available:
+      case Mode.available:
         stroke.strokeWidth = 2.2 * scale;
         canvas.drawCircle(center, ringRadius, stroke);
         canvas.drawCircle(
@@ -143,7 +141,7 @@ class _ModeRingPainter extends CustomPainter {
           4 * scale,
           Paint()..color = colour,
         );
-      case MuonMode.quiet:
+      case Mode.quiet:
         stroke.strokeWidth = 2.4 * scale;
         _drawDashedCircle(
           canvas,
@@ -158,7 +156,7 @@ class _ModeRingPainter extends CustomPainter {
           4 * scale,
           Paint()..color = colour,
         );
-      case MuonMode.catchUp:
+      case Mode.catchUp:
         stroke.strokeWidth = 2.2 * scale;
         stroke.color = colour.withValues(alpha: 0.28);
         canvas.drawCircle(center, ringRadius, stroke);
@@ -178,7 +176,7 @@ class _ModeRingPainter extends CustomPainter {
           ..lineTo(center.dx, center.dy)
           ..lineTo(center.dx + 3 * scale, center.dy + 2 * scale);
         canvas.drawPath(hands, stroke);
-      case MuonMode.dontDisturb:
+      case Mode.dontDisturb:
         stroke.strokeWidth = 2.2 * scale;
         canvas.drawCircle(center, ringRadius, stroke);
         stroke.strokeWidth = 2.4 * scale;

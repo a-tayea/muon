@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:muon/design/screen_header.dart';
 import 'package:muon/design/strings.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -9,9 +10,15 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const KeyedSubtree(
       key: screenKey,
-      appBar: AppBar(title: const Text(Strings.settings)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MuonScreenHeader(title: Strings.settings),
+          Expanded(child: SizedBox.shrink()),
+        ],
+      ),
     );
   }
 }

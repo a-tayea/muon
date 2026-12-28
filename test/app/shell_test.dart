@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:muon/app/routes.dart';
+import 'package:muon/design/screen_header.dart';
 import 'package:muon/design/strings.dart';
 import 'package:muon/features/assistant/assistant_screen.dart';
 import 'package:muon/features/circles/circles_screen.dart';
@@ -11,7 +13,12 @@ import 'package:muon/features/settings/settings_screen.dart';
 import 'package:muon/main.dart';
 
 void main() {
-  Future<void> pumpApp(WidgetTester tester) async {
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    double textScale = 1,
+  }) async {
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpWidget(const ProviderScope(child: MuonApp()));
     await tester.pumpAndSettle();
   }
@@ -19,7 +26,7 @@ void main() {
   Future<void> openTab(WidgetTester tester, String label) async {
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byKey(tabBarKey),
         matching: find.text(label),
       ),
     );
@@ -30,7 +37,7 @@ void main() {
     await pumpApp(tester);
 
     expect(find.byKey(HomeScreen.screenKey), findsOneWidget);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byKey(tabBarKey), findsOneWidget);
 
     await openTab(tester, Strings.circles);
     expect(find.byKey(CirclesScreen.screenKey), findsOneWidget);
@@ -66,7 +73,7 @@ void main() {
     for (final tab in tabs) {
       await openTab(tester, tab.$1);
       expect(find.byKey(tab.$2), findsOneWidget);
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byKey(tabBarKey), findsOneWidget);
 
       final handled = await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -77,9 +84,142 @@ void main() {
         reason: 'back on the ${tab.$1} tab root should close the app',
       );
       expect(find.byKey(tab.$2), findsOneWidget);
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byKey(tabBarKey), findsOneWidget);
     }
 
     debugDefaultTargetPlatformOverride = null;
+  });
+
+  testWidgets('the selected tab is announced to screen readers', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpApp(tester);
+
+    expect(
+      tester.getSemantics(
+        find.descendant(
+          of: find.byKey(tabBarKey),
+          matching: find.bySemanticsLabel(Strings.home),
+        ),
+      ),
+      matchesSemantics(
+        label: Strings.home,
+        isButton: true,
+        isSelected: true,
+        hasSelectedState: true,
+        isFocusable: true,
+        hasTapAction: true,
+        hasFocusAction: true,
+      ),
+    );
+    expect(
+      tester.getSemantics(
+        find.descendant(
+          of: find.byKey(tabBarKey),
+          matching: find.bySemanticsLabel(Strings.circles),
+        ),
+      ),
+      matchesSemantics(
+        label: Strings.circles,
+        isButton: true,
+        isSelected: false,
+        hasSelectedState: true,
+        isFocusable: true,
+        hasTapAction: true,
+        hasFocusAction: true,
+      ),
+    );
+
+    await openTab(tester, Strings.circles);
+    expect(
+      tester.getSemantics(
+        find.descendant(
+          of: find.byKey(tabBarKey),
+          matching: find.bySemanticsLabel(Strings.circles),
+        ),
+      ),
+      matchesSemantics(
+        label: Strings.circles,
+        isButton: true,
+        isSelected: true,
+        hasSelectedState: true,
+        isFocusable: true,
+        hasTapAction: true,
+        hasFocusAction: true,
+      ),
+    );
+
+    semantics.dispose();
+  });
+
+  testWidgets('titles and tab labels stay fully visible at 200% text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpApp(tester);
+    final unscaledTitle = tester.getSize(find.byKey(screenTitleKey));
+    final unscaledLabels = <String, Size>{
+      for (final label in [
+        Strings.home,
+        Strings.circles,
+        Strings.assistant,
+        Strings.settings,
+      ])
+        label: tester.getSize(
+          find.descendant(
+            of: find.byKey(tabBarKey),
+            matching: find.text(label),
+          ),
+        ),
+    };
+
+    await pumpApp(tester, textScale: 2);
+
+    expect(tester.takeException(), isNull);
+
+    final screen = tester.getRect(find.byType(MaterialApp));
+    final tabBar = tester.getRect(find.byKey(tabBarKey));
+
+    for (final tab in [
+      Strings.home,
+      Strings.circles,
+      Strings.assistant,
+      Strings.settings,
+    ]) {
+      await openTab(tester, tab);
+      expect(tester.takeException(), isNull);
+
+      final titleFinder = find.byKey(screenTitleKey);
+      expect(titleFinder, findsOneWidget);
+      final titleRect = tester.getRect(titleFinder);
+      expect(screen.contains(titleRect.topLeft), isTrue);
+      expect(
+        screen.contains(titleRect.bottomRight - const Offset(0.1, 0.1)),
+        isTrue,
+      );
+      expect(
+        tester.getSize(titleFinder).height,
+        greaterThan(unscaledTitle.height * 1.8),
+      );
+
+      final labelFinder = find.descendant(
+        of: find.byKey(tabBarKey),
+        matching: find.text(tab),
+      );
+      expect(labelFinder, findsOneWidget);
+      final labelRect = tester.getRect(labelFinder);
+      expect(tabBar.contains(labelRect.topLeft), isTrue);
+      expect(
+        tabBar.contains(labelRect.bottomRight - const Offset(0.1, 0.1)),
+        isTrue,
+      );
+      expect(
+        tester.getSize(labelFinder).height,
+        greaterThan(unscaledLabels[tab]!.height * 1.8),
+      );
+    }
   });
 }

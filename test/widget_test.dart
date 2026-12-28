@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:muon/app/routes.dart';
 import 'package:muon/main.dart';
 
 void main() {
@@ -11,6 +12,6 @@ void main() {
 
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.byType(Scaffold), findsWidgets);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byKey(tabBarKey), findsOneWidget);
   });
 }

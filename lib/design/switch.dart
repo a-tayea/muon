@@ -43,6 +43,7 @@ class MuonSwitch extends StatelessWidget {
       enabled: enabled,
       toggled: value,
       label: label,
+      excludeSemantics: true,
       onTap: enabled ? () => onChanged!(!value) : null,
       child: Material(
         type: MaterialType.transparency,

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -12,46 +11,14 @@ Map<String, Object?> pushPayload(String token) {
   };
 }
 
-bool wantsArmed(List<String> args) => args.contains('--armed');
-
-int countFrom(List<String> args) {
-  for (var i = 0; i < args.length; i++) {
-    if (args[i] == '--count' && i + 1 < args.length) {
-      return int.tryParse(args[i + 1]) ?? 0;
-    }
-  }
-  return 1;
-}
-
-String blockingLog() => 'blocking';
-
-const benchDeviceId = '94639493';
-
-List<String> adbLogcatClearArgs() => ['-s', benchDeviceId, 'logcat', '-c'];
-
-List<String> adbLogcatWatchArgs() => [
-  '-s',
-  benchDeviceId,
-  'logcat',
-  '-s',
-  'flutter:I',
-];
-
 Future<void> main(List<String> args) async {
   final token = await _tokenFrom(args);
-  final count = countFrom(args);
-  if (token == null || token.isEmpty || count < 1) {
+  if (token == null || token.isEmpty) {
     stderr.writeln(
       'Usage: dart run tool/send_push.dart --token <token>',
     );
     stderr.writeln(
       '   or: dart run tool/send_push.dart --token-file <path>',
-    );
-    stderr.writeln(
-      'Add --armed to wait until the bench logs blocking, then send.',
-    );
-    stderr.writeln(
-      'Add --count 5 to send five pushes after one sign-in.',
     );
     exitCode = 64;
     return;
@@ -82,59 +49,27 @@ Future<void> main(List<String> args) async {
       clientEmail: clientEmail,
       privateKey: privateKey,
     );
-    if (wantsArmed(args)) {
-      stdout.writeln('armed');
-      await waitForBlockingLog();
-    }
     final client = HttpClient();
-    for (var i = 0; i < count; i++) {
-      final request = await client.postUrl(
-        Uri.parse(
-          'https://fcm.googleapis.com/v1/projects/$projectId/messages:send',
-        ),
-      );
-      request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $accessToken');
-      request.headers.contentType = ContentType.json;
-      request.write(jsonEncode(pushPayload(token)));
-      final response = await request.close();
-      await response.drain<void>();
-      if (response.statusCode < 200 || response.statusCode >= 300) {
-        client.close();
-        stderr.writeln('send failed: ${response.statusCode}');
-        exitCode = 1;
-        return;
-      }
-      stdout.writeln('sent');
-    }
+    final request = await client.postUrl(
+      Uri.parse(
+        'https://fcm.googleapis.com/v1/projects/$projectId/messages:send',
+      ),
+    );
+    request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $accessToken');
+    request.headers.contentType = ContentType.json;
+    request.write(jsonEncode(pushPayload(token)));
+    final response = await request.close();
+    await response.drain<void>();
     client.close();
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      stderr.writeln('send failed: ${response.statusCode}');
+      exitCode = 1;
+      return;
+    }
+    stdout.writeln('sent');
   } catch (_) {
     stderr.writeln('send failed');
     exitCode = 1;
-  }
-}
-
-Future<void> waitForBlockingLog({
-  Duration timeout = const Duration(seconds: 60),
-}) async {
-  final clear = await Process.run('adb', adbLogcatClearArgs());
-  if (clear.exitCode != 0) {
-    throw StateError('adb logcat failed');
-  }
-  final process = await Process.start('adb', adbLogcatWatchArgs());
-  final found = Completer<void>();
-  final sub = process.stdout
-      .transform(utf8.decoder)
-      .transform(const LineSplitter())
-      .listen((line) {
-        if (line.contains(blockingLog()) && !found.isCompleted) {
-          found.complete();
-        }
-      });
-  try {
-    await found.future.timeout(timeout);
-  } finally {
-    await sub.cancel();
-    process.kill();
   }
 }
 

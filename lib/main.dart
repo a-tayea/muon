@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:muon/app/start_up.dart';
-import 'package:muon/dev/bench_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +14,7 @@ class MuonApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: BenchScreen(),
+      home: Scaffold(),
     );
   }
 }

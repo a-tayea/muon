@@ -31,11 +31,11 @@ class MuonColours extends ThemeExtension<MuonColours> {
     accent: Color(0xFF2C6658),
     onAccent: Color(0xFFFFFFFF),
     soft: Color(0xFFDDEAE5),
-    ochre: Color(0xFF845C28),
-    blue: Color(0xFF3B688B),
-    violet: Color(0xFF615E93),
-    rose: Color(0xFF905064),
-    grey: Color(0xFF5D6663),
+    ochre: Color(0xFF9A6B2F),
+    blue: Color(0xFF3F6F94),
+    violet: Color(0xFF66639A),
+    rose: Color(0xFF965468),
+    grey: Color(0xFF6C7672),
   );
 
   static const dark = MuonColours(

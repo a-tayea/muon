@@ -21,13 +21,13 @@ class MuonAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colours = MuonColours.of(context);
+    final fill = MuonColours.of(context).avatarFill(colour);
     final letters = initials?.trim() ?? '';
     return SizedBox.square(
       dimension: size,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: colours.avatarFill(colour),
+          color: fill,
           shape: BoxShape.circle,
         ),
         child: letters.isEmpty
@@ -35,11 +35,7 @@ class MuonAvatar extends StatelessWidget {
             : Center(
                 child: Text(
                   letters,
-                  style: MuonTextStyles.message(colours).copyWith(
-                    fontWeight: MuonTextStyles.medium,
-                    color: colour,
-                    height: 1,
-                  ),
+                  style: MuonTextStyles.avatarInitial(colour),
                 ),
               ),
       ),

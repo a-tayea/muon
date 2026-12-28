@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:muon/app/routes.dart';
+import 'package:muon/design/colours.dart';
+import 'package:muon/design/icons.dart';
 import 'package:muon/design/screen_header.dart';
+import 'package:muon/design/shapes.dart';
 import 'package:muon/design/strings.dart';
 import 'package:muon/features/assistant/assistant_screen.dart';
 import 'package:muon/features/circles/circles_screen.dart';
@@ -38,6 +41,55 @@ void main() {
 
     expect(find.byKey(HomeScreen.screenKey), findsOneWidget);
     expect(find.byKey(tabBarKey), findsOneWidget);
+    expect(find.byType(MuonTabIcon), findsNWidgets(4));
+    expect(find.byIcon(Icons.home), findsNothing);
+    expect(find.byIcon(Icons.home_outlined), findsNothing);
+    expect(find.byIcon(Icons.settings), findsNothing);
+    expect(find.byIcon(Icons.settings_outlined), findsNothing);
+
+    final tabBar = tester.getRect(find.byKey(tabBarKey));
+    expect(tabBar.height, MuonShapes.tabBarHeight);
+
+    final selectedPill = find.descendant(
+      of: find.byKey(tabBarKey),
+      matching: find.byWidgetPredicate((widget) {
+        return widget is SizedBox &&
+            widget.width == MuonShapes.tabPillWidth &&
+            widget.height == MuonShapes.tabPillHeight;
+      }),
+    );
+    expect(selectedPill, findsNWidgets(4));
+    final homePill = tester.getRect(selectedPill.first);
+    expect(homePill.size, const Size(MuonShapes.tabPillWidth, MuonShapes.tabPillHeight));
+    expect(homePill.top - tabBar.top, 10);
+
+    final pillDecoration = tester
+        .widget<DecoratedBox>(
+          find.descendant(
+            of: selectedPill.first,
+            matching: find.byType(DecoratedBox),
+          ),
+        )
+        .decoration as BoxDecoration;
+    expect(pillDecoration.color, MuonColours.light.soft);
+    expect(
+      tester.getSize(find.byType(MuonTabIcon).first),
+      const Size(MuonShapes.tabIconSize, MuonShapes.tabIconSize),
+    );
+    expect(
+      tester.widget<MuonTabIcon>(find.byType(MuonTabIcon).first).colour,
+      MuonColours.light.accent,
+    );
+
+    final homeLabel = tester.widget<Text>(
+      find.descendant(
+        of: find.byKey(tabBarKey),
+        matching: find.text(Strings.home),
+      ),
+    );
+    expect(homeLabel.style?.fontSize, 12);
+    expect(homeLabel.style?.fontWeight, FontWeight.w500);
+    expect(homeLabel.style?.color, MuonColours.light.text);
 
     await openTab(tester, Strings.circles);
     expect(find.byKey(CirclesScreen.screenKey), findsOneWidget);

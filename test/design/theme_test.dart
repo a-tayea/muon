@@ -47,6 +47,21 @@ void main() {
     expect(MuonShapes.cardRadius, 20);
     expect(MuonShapes.buttonHeight, 50);
     expect(MuonShapes.minTouch, 48);
+    expect(MuonShapes.tabBarHeight, 72);
+    expect(MuonShapes.tabIconSize, 23);
+    expect(MuonShapes.tabPillWidth, 56);
+    expect(MuonShapes.tabPillHeight, 30);
+    expect(MuonColours.light.ochre, const Color(0xFF9A6B2F));
+    expect(MuonColours.light.blue, const Color(0xFF3F6F94));
+    expect(MuonColours.light.violet, const Color(0xFF66639A));
+    expect(MuonColours.light.rose, const Color(0xFF965468));
+    expect(MuonColours.light.grey, const Color(0xFF6C7672));
+    expect(
+      MuonTextStyles.screenTitle(MuonColours.light).letterSpacing,
+      MuonTextStyles.titleTracking,
+    );
+    expect(MuonTextStyles.tabLabelSize, 12);
+    expect(MuonTextStyles.avatarInitialSize, 15);
     expect(MuonMotion.max, const Duration(milliseconds: 200));
   });
 

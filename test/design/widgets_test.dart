@@ -9,10 +9,12 @@ import 'package:muon/design/buttons.dart';
 import 'package:muon/design/card.dart';
 import 'package:muon/design/colours.dart';
 import 'package:muon/design/dot.dart';
+import 'package:muon/design/icons.dart';
 import 'package:muon/design/mode_label.dart';
 import 'package:muon/design/row.dart';
 import 'package:muon/design/strings.dart';
 import 'package:muon/design/switch.dart';
+import 'package:muon/design/text_styles.dart';
 import 'package:muon/design/theme.dart';
 import 'package:muon/domain/entities/mode.dart';
 
@@ -127,6 +129,50 @@ void main() {
     await tester.tap(find.byType(MuonSwitch));
     await tester.pump();
     expect(value, isTrue);
+  });
+
+  testWidgets('avatar initials use the pictured 15 medium style', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        child: MuonAvatar(colour: MuonColours.light.ochre, initials: 'M'),
+      ),
+    );
+
+    final text = tester.widget<Text>(find.text('M'));
+    expect(text.style?.fontSize, MuonTextStyles.avatarInitialSize);
+    expect(text.style?.fontWeight, MuonTextStyles.medium);
+    expect(text.style?.color, MuonColours.light.ochre);
+  });
+
+  testWidgets('tab icons paint the four pictured glyphs', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        child: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            MuonTabIcon(kind: MuonTabIconKind.home, colour: Color(0xFF5F6A66)),
+            MuonTabIcon(kind: MuonTabIconKind.circles, colour: Color(0xFF5F6A66)),
+            MuonTabIcon(
+              kind: MuonTabIconKind.assistant,
+              colour: Color(0xFF5F6A66),
+            ),
+            MuonTabIcon(
+              kind: MuonTabIconKind.settings,
+              colour: Color(0xFF5F6A66),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    expect(find.byType(MuonTabIcon), findsNWidgets(4));
+    expect(
+      find.descendant(
+        of: find.byType(MuonTabIcon),
+        matching: find.byType(CustomPaint),
+      ),
+      findsNWidgets(4),
+    );
   });
 
   testWidgets('a blank avatar has no initials', (tester) async {

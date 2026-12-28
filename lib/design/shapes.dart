@@ -5,6 +5,11 @@ abstract final class MuonShapes {
   static const cardRadius = 20.0;
   static const buttonHeight = 50.0;
   static const minTouch = 48.0;
+  static const tabBarHeight = 72.0;
+  static const tabIconSize = 23.0;
+  static const tabPillWidth = 56.0;
+  static const tabPillHeight = 30.0;
+  static const tabPillRadius = 15.0;
 
   static const card = BorderRadius.all(Radius.circular(cardRadius));
 

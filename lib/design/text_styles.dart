@@ -12,6 +12,9 @@ abstract final class MuonTextStyles {
   static const messageSize = 15.5;
   static const secondarySize = 14.0;
   static const smallSize = 12.5;
+  static const tabLabelSize = 12.0;
+  static const avatarInitialSize = 15.0;
+  static const titleTracking = -0.2;
 
   static const regular = FontWeight.w400;
   static const medium = FontWeight.w500;
@@ -22,6 +25,7 @@ abstract final class MuonTextStyles {
       colours.text,
       screenTitleSize,
       medium,
+      letterSpacing: titleTracking,
     );
   }
 
@@ -30,6 +34,7 @@ abstract final class MuonTextStyles {
       colours.text,
       largeQuestionSize,
       medium,
+      letterSpacing: titleTracking,
     );
   }
 
@@ -74,6 +79,23 @@ abstract final class MuonTextStyles {
     );
   }
 
+  static TextStyle tabLabel(MuonColours colours) {
+    return _style(
+      colours.textDim,
+      tabLabelSize,
+      regular,
+    );
+  }
+
+  static TextStyle avatarInitial(Color colour) {
+    return _style(
+      colour,
+      avatarInitialSize,
+      medium,
+      height: 1,
+    );
+  }
+
   static TextTheme textTheme(MuonColours colours) {
     return TextTheme(
       headlineMedium: screenTitle(colours),
@@ -93,6 +115,7 @@ abstract final class MuonTextStyles {
     double size,
     FontWeight weight, {
     double height = 1.3,
+    double letterSpacing = 0,
   }) {
     return TextStyle(
       fontFamily: fontFamily,
@@ -100,6 +123,7 @@ abstract final class MuonTextStyles {
       fontWeight: weight,
       color: colour,
       height: height,
+      letterSpacing: letterSpacing,
     );
   }
 }

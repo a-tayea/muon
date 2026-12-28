@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:muon/app/start_up.dart';
 import 'package:muon/design/strings.dart';
+import 'package:muon/design/theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,9 +15,12 @@ class MuonApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: Strings.appName,
-      home: Scaffold(),
+      theme: MuonTheme.light(),
+      darkTheme: MuonTheme.dark(),
+      themeMode: ThemeMode.system,
+      home: const Scaffold(),
     );
   }
 }

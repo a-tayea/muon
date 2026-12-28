@@ -1,0 +1,99 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:muon/design/colours.dart';
+
+void main() {
+  test('light text and circle colours meet 4.5:1 on the backgrounds they use', () {
+    _expectThemeContrast('light', MuonColours.light);
+  });
+
+  test('dark text and circle colours meet 4.5:1 on the backgrounds they use', () {
+    _expectThemeContrast('dark', MuonColours.dark);
+  });
+}
+
+void _expectThemeContrast(String themeName, MuonColours colours) {
+  final pairs = <_ContrastPair>[
+    _ContrastPair('text', colours.text, 'background', colours.background),
+    _ContrastPair('text', colours.text, 'surface', colours.surface),
+    _ContrastPair('text', colours.text, 'soft', colours.soft),
+    _ContrastPair('textDim', colours.textDim, 'background', colours.background),
+    _ContrastPair('textDim', colours.textDim, 'surface', colours.surface),
+    _ContrastPair('textDim', colours.textDim, 'soft', colours.soft),
+    _ContrastPair('accent', colours.accent, 'background', colours.background),
+    _ContrastPair('accent', colours.accent, 'surface', colours.surface),
+    _ContrastPair('accent', colours.accent, 'soft', colours.soft),
+    _ContrastPair('onAccent', colours.onAccent, 'accent', colours.accent),
+    _ContrastPair(
+      'accent',
+      colours.accent,
+      'avatarFill',
+      colours.avatarFill(colours.accent),
+    ),
+  ];
+
+  final circles = <String, Color>{
+    'ochre': colours.ochre,
+    'blue': colours.blue,
+    'violet': colours.violet,
+    'rose': colours.rose,
+    'grey': colours.grey,
+  };
+
+  for (final entry in circles.entries) {
+    pairs.add(
+      _ContrastPair(entry.key, entry.value, 'background', colours.background),
+    );
+    pairs.add(
+      _ContrastPair(entry.key, entry.value, 'surface', colours.surface),
+    );
+    pairs.add(
+      _ContrastPair(entry.key, entry.value, 'soft', colours.soft),
+    );
+    pairs.add(
+      _ContrastPair(
+        entry.key,
+        entry.value,
+        'avatarFill',
+        colours.avatarFill(entry.value),
+      ),
+    );
+  }
+
+  for (final pair in pairs) {
+    final ratio = contrastRatio(pair.foreground, pair.background);
+    expect(
+      ratio,
+      greaterThanOrEqualTo(4.5),
+      reason:
+          '$themeName ${pair.foregroundName} on ${pair.backgroundName} is '
+          '${ratio.toStringAsFixed(2)}:1',
+    );
+  }
+}
+
+/// WCAG contrast from the relative luminance of each colour.
+double contrastRatio(Color a, Color b) {
+  final first = a.computeLuminance();
+  final second = b.computeLuminance();
+  final lighter = math.max(first, second);
+  final darker = math.min(first, second);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+class _ContrastPair {
+  const _ContrastPair(
+    this.foregroundName,
+    this.foreground,
+    this.backgroundName,
+    this.background,
+  );
+
+  final String foregroundName;
+  final Color foreground;
+  final String backgroundName;
+  final Color background;
+}

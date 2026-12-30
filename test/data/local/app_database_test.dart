@@ -149,6 +149,8 @@ void main() {
     final secondReady = '${dir.path}${Platform.pathSeparator}ready.2';
     final firstMissing = '${dir.path}${Platform.pathSeparator}missing.1';
     final secondMissing = '${dir.path}${Platform.pathSeparator}missing.2';
+    final firstLocking = '${dir.path}${Platform.pathSeparator}locking.1';
+    final secondLocking = '${dir.path}${Platform.pathSeparator}locking.2';
     final keys = await Future.wait([
       Isolate.run(
         () => _firstOpenKeyInIsolate(
@@ -156,6 +158,8 @@ void main() {
           keyPath,
           firstReady,
           secondReady,
+          firstLocking,
+          secondLocking,
           firstMissing,
           secondMissing,
         ),
@@ -166,6 +170,8 @@ void main() {
           keyPath,
           secondReady,
           firstReady,
+          secondLocking,
+          firstLocking,
           secondMissing,
           firstMissing,
         ),
@@ -210,23 +216,25 @@ Future<List<int>> _firstOpenKeyInIsolate(
   String keyPath,
   String readyPath,
   String peerReadyPath,
+  String lockingPath,
+  String peerLockingPath,
   String missingPath,
   String peerMissingPath,
 ) async {
   await File(readyPath).writeAsString('1', flush: true);
-  final deadline = DateTime.now().add(const Duration(seconds: 10));
-  while (!File(peerReadyPath).existsSync()) {
-    if (DateTime.now().isAfter(deadline)) {
-      throw StateError('peer isolate did not start');
-    }
-    await Future<void>.delayed(const Duration(milliseconds: 10));
-  }
+  await _waitForFile(
+    peerReadyPath,
+    timeout: const Duration(seconds: 10),
+    message: 'peer isolate did not start',
+  );
 
   final keyStore = FileWrappedDatabaseKeyStore(
     File(keyPath),
+    peerLockingPath: peerLockingPath,
     missingPath: missingPath,
     peerMissingPath: peerMissingPath,
   );
+  await File(lockingPath).writeAsString('1', flush: true);
   final database = await openEncryptedAppDatabase(
     path: dbPath,
     keyStore: keyStore,
@@ -239,11 +247,13 @@ Future<List<int>> _firstOpenKeyInIsolate(
 class FileWrappedDatabaseKeyStore implements WrappedDatabaseKeyStore {
   FileWrappedDatabaseKeyStore(
     this.file, {
+    this.peerLockingPath,
     this.missingPath,
     this.peerMissingPath,
   });
 
   final File file;
+  final String? peerLockingPath;
   final String? missingPath;
   final String? peerMissingPath;
 
@@ -253,20 +263,24 @@ class FileWrappedDatabaseKeyStore implements WrappedDatabaseKeyStore {
     if (existing != null) {
       return existing;
     }
+    final peerLocking = peerLockingPath;
     final ownMissing = missingPath;
     final peerMissing = peerMissingPath;
-    if (ownMissing == null || peerMissing == null) {
+    if (peerLocking == null || ownMissing == null || peerMissing == null) {
       return null;
     }
 
     await File(ownMissing).writeAsString('1', flush: true);
-    final deadline = DateTime.now().add(const Duration(seconds: 1));
-    while (!File(peerMissing).existsSync()) {
-      if (DateTime.now().isAfter(deadline)) {
-        break;
-      }
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-    }
+    await _waitForFile(
+      peerLocking,
+      timeout: const Duration(seconds: 10),
+      message: 'peer isolate did not reach the open lock',
+    );
+    await _waitForFile(
+      peerMissing,
+      timeout: const Duration(seconds: 2),
+      message: null,
+    );
     return _readStoredKey();
   }
 
@@ -289,6 +303,23 @@ class FileWrappedDatabaseKeyStore implements WrappedDatabaseKeyStore {
       mode: FileMode.append,
       flush: true,
     );
+  }
+}
+
+Future<void> _waitForFile(
+  String path, {
+  required Duration timeout,
+  required String? message,
+}) async {
+  final deadline = DateTime.now().add(timeout);
+  while (!File(path).existsSync()) {
+    if (DateTime.now().isAfter(deadline)) {
+      if (message != null) {
+        throw StateError(message);
+      }
+      return;
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 10));
   }
 }
 

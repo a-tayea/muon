@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -19,14 +17,8 @@ Future<void> startPush({
     onForegroundPush?.call();
   });
 
-  final registered = Completer<String>();
-  FirebaseMessaging.instance.onRegistered.listen((id) {
-    if (!registered.isCompleted) {
-      registered.complete(id);
-    }
-  });
+  // Fails while offline. The caller carries on, and the next start tries again.
   await FirebaseMessaging.instance.register();
-  await registered.future.timeout(const Duration(seconds: 20));
 }
 
 void notePushReceived() {

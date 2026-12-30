@@ -23,10 +23,11 @@ void main() {
 
     await runBackgroundSync(
       handoff: env.handler,
-      keys: env.keys,
+      prepare: env.prepare,
       sync: env.handlerSync,
     );
 
+    expect(env.prepareCount, 0, reason: 'the app database must stay closed');
     expect(env.keys.openCount, 0);
     expect(env.appSyncCount, 1);
     expect(env.handlerSyncCount, 0);
@@ -40,7 +41,7 @@ void main() {
 
     await runBackgroundSync(
       handoff: env.handler,
-      keys: env.keys,
+      prepare: env.prepare,
       sync: env.handlerSync,
     );
 
@@ -50,6 +51,41 @@ void main() {
     expect(env.appSyncCount, 0);
   });
 
+  test('a database that cannot open tries the port once more', () async {
+    final env = _Env.withoutApp();
+    env.onPrepare = () async {
+      await env.app.attachApp(runSync: env.appSync);
+      throw StateError('locked');
+    };
+
+    await runBackgroundSync(
+      handoff: env.handler,
+      prepare: env.prepare,
+      sync: env.handlerSync,
+    );
+
+    expect(env.handler.requestAttempts, 2);
+    expect(env.appSyncCount, 1);
+    expect(env.keys.openCount, 0);
+    expect(env.handlerSyncCount, 0);
+  });
+
+  test('a database that cannot open is reported when no app answers', () async {
+    final env = _Env.withoutApp();
+    env.onPrepare = () async => throw StateError('locked');
+
+    await expectLater(
+      runBackgroundSync(
+        handoff: env.handler,
+        prepare: env.prepare,
+        sync: env.handlerSync,
+      ),
+      throwsStateError,
+    );
+    expect(env.handler.requestAttempts, 2);
+    expect(env.handlerSyncCount, 0);
+  });
+
   test('a leftover port is treated as no accepted within 2 seconds', () async {
     final env = _Env.withDeadPort();
     env.clock.hangAccepted = true;
@@ -57,7 +93,7 @@ void main() {
 
     await runBackgroundSync(
       handoff: env.handler,
-      keys: env.keys,
+      prepare: env.prepare,
       sync: env.handlerSync,
     );
 
@@ -74,7 +110,7 @@ void main() {
 
     await runBackgroundSync(
       handoff: env.handler,
-      keys: env.keys,
+      prepare: env.prepare,
       sync: env.handlerSync,
     );
 
@@ -93,7 +129,7 @@ void main() {
     await env.app.attachApp(runSync: env.appSync);
     await runBackgroundSync(
       handoff: env.handler,
-      keys: env.keys,
+      prepare: env.prepare,
       sync: env.handlerSync,
     );
 
@@ -218,6 +254,8 @@ class _Env {
   final PortSyncHandoff handlerB;
   final FakeKeyService keys;
 
+  int prepareCount = 0;
+  Future<void> Function()? onPrepare;
   int appSyncCount = 0;
   int handlerSyncCount = 0;
   final _appSyncDone = Completer<void>();
@@ -229,6 +267,12 @@ class _Env {
     if (!_appSyncDone.isCompleted) {
       _appSyncDone.complete();
     }
+  }
+
+  Future<KeyService> prepare() async {
+    prepareCount++;
+    await onPrepare?.call();
+    return keys;
   }
 
   Future<void> handlerSync() async {

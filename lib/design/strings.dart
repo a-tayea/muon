@@ -15,6 +15,11 @@ abstract final class Strings {
   static const dontDisturb = "Don't Disturb";
   static const newMessages = 'new messages';
 
+  static const startUpFailedTitle = "muon can't open your chats";
+  static const startUpFailedBody =
+      'Nothing was deleted. Try again, or restart your phone.';
+  static const tryAgain = 'Try again';
+
   static String catchUpNextAt(String time) => 'Catch-up, next at $time';
 
   static String dontDisturbUntil(String time) => "Don't Disturb until $time";

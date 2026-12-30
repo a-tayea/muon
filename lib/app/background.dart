@@ -12,9 +12,14 @@ import 'package:muon/domain/interfaces/sync_handoff.dart';
 import 'package:muon/platform/notifications/chat_notifications.dart';
 import 'package:muon/platform/push/push_log.dart';
 
+/// Asks the running app to sync, and does the work here only if nobody answers.
+///
+/// [prepare] opens the app database and returns the key service. It runs only
+/// after the app did not answer. If it fails, the app may have started at the
+/// same moment, so the port is tried once more.
 Future<void> runBackgroundSync({
   required SyncHandoff handoff,
-  required KeyService keys,
+  required Future<KeyService> Function() prepare,
   required Future<void> Function() sync,
 }) async {
   Future<bool> tryPort() async {
@@ -28,6 +33,16 @@ Future<void> runBackgroundSync({
 
   if (await tryPort()) {
     return;
+  }
+
+  final KeyService keys;
+  try {
+    keys = await prepare();
+  } catch (_) {
+    if (await tryPort()) {
+      return;
+    }
+    rethrow;
   }
 
   try {
@@ -55,20 +70,24 @@ Future<void> firebaseMessagingBackground(RemoteMessage message) async {
 @pragma('vm:entry-point')
 Future<void> backgroundMain() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await startNotifications(
-    newMessageText: Strings.newMessage,
-    messagesChannelName: Strings.messagesChannelName,
-    quietMessagesChannelName: Strings.quietMessagesChannelName,
-  );
-  final container = ProviderContainer(overrides: await wiring());
+  ProviderContainer? container;
   try {
     await runBackgroundSync(
-      handoff: container.read(syncHandoffProvider),
-      keys: container.read(keyServiceProvider),
+      handoff: createSyncHandoff(),
+      prepare: () async {
+        await startNotifications(
+          newMessageText: Strings.newMessage,
+          messagesChannelName: Strings.messagesChannelName,
+          quietMessagesChannelName: Strings.quietMessagesChannelName,
+        );
+        final wired = ProviderContainer(overrides: await wiring());
+        container = wired;
+        return wired.read(keyServiceProvider);
+      },
       sync: () async {},
     );
   } finally {
     await closeWiredAppDatabase();
-    container.dispose();
+    container?.dispose();
   }
 }

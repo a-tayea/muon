@@ -53,10 +53,12 @@ void main() {
     expect(showBody.contains('requestNotificationsPermission'), isFalse);
   });
 
-  test('only the visible app requests notification permission', () {
+  test('start-up does not request notification permission (R-NOTE-4)', () {
+    final main = File('lib/main.dart').readAsStringSync();
     final startUp = File('lib/app/start_up.dart').readAsStringSync();
     final background = File('lib/app/background.dart').readAsStringSync();
-    expect(startUp.contains('requestNotificationPermission'), isTrue);
+    expect(main.contains('requestNotificationPermission'), isFalse);
+    expect(startUp.contains('requestNotificationPermission()'), isFalse);
     expect(background.contains('requestNotificationPermission'), isFalse);
     expect(background.contains('requestNotificationsPermission'), isFalse);
   });

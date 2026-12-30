@@ -6,6 +6,7 @@ import 'package:muon/data/local/app_database.dart';
 import 'package:muon/data/local/app_database_path.dart';
 import 'package:muon/data/local/open_app_database.dart';
 import 'package:muon/di/providers.dart';
+import 'package:muon/domain/interfaces/sync_handoff.dart';
 import 'package:muon/platform/background/handoff_clock.dart';
 import 'package:muon/platform/background/isolate_name_server.dart';
 import 'package:muon/platform/background/port_sync_handoff.dart';
@@ -21,6 +22,15 @@ Future<void> closeWiredAppDatabase() async {
   if (database != null) {
     await database.close();
   }
+}
+
+/// The push hand-over on its own. It opens no database, so the push handler can
+/// ask the running app first.
+SyncHandoff createSyncHandoff() {
+  return PortSyncHandoff(
+    nameServer: IsolateHandoffNameServer(),
+    clock: ProductionHandoffClock(),
+  );
 }
 
 /// Supplies the real implementations. Used by the app and the background handler.

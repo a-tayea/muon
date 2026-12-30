@@ -306,7 +306,7 @@ select lives_ok(
       'Rel Owner',
       '00000000-0000-4000-8000-0000000000c9'
     )$$,
-  'from_chat_id can be stored without a chats table'
+  'from_chat_id can be stored without a chats foreign key'
 );
 
 select ok(
@@ -324,15 +324,17 @@ select ok(
 );
 
 select ok(
-  not exists (
+  exists (
     select 1
     from pg_constraint
-    where conname in (
-      'add_requests_intro_chat_id_fkey',
-      'blocks_from_chat_id_fkey'
-    )
+    where conname = 'add_requests_intro_chat_id_fkey'
+  )
+  and not exists (
+    select 1
+    from pg_constraint
+    where conname = 'blocks_from_chat_id_fkey'
   ),
-  'chat foreign keys are not created before the chats table'
+  'intro_chat_id references chats and from_chat_id stays a plain uuid'
 );
 
 select lives_ok(

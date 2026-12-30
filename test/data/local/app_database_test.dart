@@ -145,12 +145,26 @@ void main() {
 
   test('two isolate first opens share one key', () async {
     final keyPath = '${dir.path}${Platform.pathSeparator}app.key';
+    final firstReady = '${dir.path}${Platform.pathSeparator}ready.1';
+    final secondReady = '${dir.path}${Platform.pathSeparator}ready.2';
     final keys = await Future.wait([
-      Isolate.run(() => _firstOpenKeyInIsolate(dbPath, keyPath)),
-      Isolate.run(() => _firstOpenKeyInIsolate(dbPath, keyPath)),
+      Isolate.run(
+        () => _firstOpenKeyInIsolate(dbPath, keyPath, firstReady, secondReady),
+      ),
+      Isolate.run(
+        () => _firstOpenKeyInIsolate(dbPath, keyPath, secondReady, firstReady),
+      ),
     ]);
     expect(keys[0], keys[1]);
     expect(keys[0], hasLength(32));
+    expect(File('$keyPath.writes').readAsLinesSync(), hasLength(1));
+
+    final reopened = await openEncryptedAppDatabase(
+      path: dbPath,
+      keyStore: FileWrappedDatabaseKeyStore(File(keyPath)),
+    );
+    addTearDown(reopened.close);
+    await reopened.customSelect('SELECT 1').get();
   });
 
   test('wiring opens the encrypted app database', () {
@@ -174,7 +188,21 @@ void main() {
   });
 }
 
-Future<List<int>> _firstOpenKeyInIsolate(String dbPath, String keyPath) async {
+Future<List<int>> _firstOpenKeyInIsolate(
+  String dbPath,
+  String keyPath,
+  String readyPath,
+  String peerReadyPath,
+) async {
+  await File(readyPath).writeAsString('1', flush: true);
+  final deadline = DateTime.now().add(const Duration(seconds: 10));
+  while (!File(peerReadyPath).existsSync()) {
+    if (DateTime.now().isAfter(deadline)) {
+      throw StateError('peer isolate did not start');
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
+
   final keyStore = FileWrappedDatabaseKeyStore(File(keyPath));
   final database = await openEncryptedAppDatabase(
     path: dbPath,
@@ -203,8 +231,13 @@ class FileWrappedDatabaseKeyStore implements WrappedDatabaseKeyStore {
   }
 
   @override
-  Future<void> writeKey(Uint8List key) {
-    return file.writeAsString(base64Encode(key), flush: true);
+  Future<void> writeKey(Uint8List key) async {
+    await file.writeAsString(base64Encode(key), flush: true);
+    await File('${file.path}.writes').writeAsString(
+      'write\n',
+      mode: FileMode.append,
+      flush: true,
+    );
   }
 }
 

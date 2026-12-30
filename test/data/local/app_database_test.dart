@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -142,6 +143,16 @@ void main() {
     expect((await keyStore.readKey())!.length, 32);
   });
 
+  test('two isolate first opens share one key', () async {
+    final keyPath = '${dir.path}${Platform.pathSeparator}app.key';
+    final keys = await Future.wait([
+      Isolate.run(() => _firstOpenKeyInIsolate(dbPath, keyPath)),
+      Isolate.run(() => _firstOpenKeyInIsolate(dbPath, keyPath)),
+    ]);
+    expect(keys[0], keys[1]);
+    expect(keys[0], hasLength(32));
+  });
+
   test('wiring opens the encrypted app database', () {
     final source = File('lib/app/wiring.dart').readAsStringSync();
     expect(source, contains('openEncryptedAppDatabase'));
@@ -161,6 +172,40 @@ void main() {
       isFalse,
     );
   });
+}
+
+Future<List<int>> _firstOpenKeyInIsolate(String dbPath, String keyPath) async {
+  final keyStore = FileWrappedDatabaseKeyStore(File(keyPath));
+  final database = await openEncryptedAppDatabase(
+    path: dbPath,
+    keyStore: keyStore,
+  );
+  await database.customSelect('SELECT 1').get();
+  await database.close();
+  return (await keyStore.readKey())!.toList();
+}
+
+class FileWrappedDatabaseKeyStore implements WrappedDatabaseKeyStore {
+  FileWrappedDatabaseKeyStore(this.file);
+
+  final File file;
+
+  @override
+  Future<Uint8List?> readKey() async {
+    if (!file.existsSync()) {
+      return null;
+    }
+    final stored = await file.readAsString();
+    if (stored.isEmpty) {
+      return null;
+    }
+    return Uint8List.fromList(base64Decode(stored));
+  }
+
+  @override
+  Future<void> writeKey(Uint8List key) {
+    return file.writeAsString(base64Encode(key), flush: true);
+  }
 }
 
 class MemoryWrappedDatabaseKeyStore implements WrappedDatabaseKeyStore {

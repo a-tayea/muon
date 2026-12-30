@@ -26,8 +26,8 @@ Future<T> _withIsolateOpenLock<T>(
   final previous = _isolateOpenChains[dbPath]?.future ?? Future<void>.value();
   final done = Completer<void>();
   _isolateOpenChains[dbPath] = done;
-  await previous;
   try {
+    await previous;
     return await action();
   } finally {
     done.complete();

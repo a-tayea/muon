@@ -20,6 +20,25 @@ void main() {
     expect(cases, isNotEmpty);
   });
 
+  test('every time zone the server accepts can be calculated', () {
+    final zones = File('test/fixtures/server_time_zones.txt').readAsLinesSync();
+    expect(zones, containsAll(['Africa/Cairo', 'Asia/Kuwait', 'GMT', 'UTC']));
+    final unknown = <String>[];
+    for (final zone in zones) {
+      try {
+        calculateMode(
+          now: DateTime.utc(2026, 6, 15, 12),
+          timeZone: zone,
+          schedules: const [],
+          catchUpTimes: const [],
+        );
+      } on ArgumentError {
+        unknown.add(zone);
+      }
+    }
+    expect(unknown, isEmpty);
+  });
+
   final decoded = jsonDecode(fixtureFile.readAsStringSync()) as Map<String, Object?>;
   final cases = (decoded['cases']! as List<Object?>).cast<Map<String, Object?>>();
 

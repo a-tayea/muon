@@ -3,7 +3,7 @@ import 'package:muon/domain/entities/catch_up_time.dart';
 import 'package:muon/domain/entities/local_time.dart';
 import 'package:muon/domain/entities/mode.dart';
 import 'package:muon/domain/entities/mode_schedule.dart';
-import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 /// Effective mode at one instant, plus when the job must look again.
@@ -316,6 +316,8 @@ tz.Location _location(String timeZone) {
 
 var _timeZonesReady = false;
 
+// The default data set leaves out names that phones really report, such as
+// Asia/Kuwait and Europe/Stockholm. The full set has every IANA name.
 void _ensureTimeZones() {
   if (_timeZonesReady) {
     return;

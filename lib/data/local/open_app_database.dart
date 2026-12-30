@@ -12,6 +12,9 @@ import 'package:sqlite3/sqlite3.dart';
 
 const _sqlitePlainHeader = 'SQLite format 3';
 
+/// How long one connection waits for another to finish writing.
+const appDatabaseBusyTimeout = Duration(seconds: 5);
+
 typedef CipherAvailabilityCheck = bool Function(CommonDatabase db);
 
 /// Opens the app database encrypted. Throws if encryption is missing or the
@@ -81,12 +84,23 @@ void _requireCipherLibrary(CipherAvailabilityCheck cipherAvailable) {
 }
 
 void _deleteFailedNewFile(File file, {required bool existedBefore}) {
-  if (!existedBefore && file.existsSync()) {
-    file.deleteSync();
+  if (existedBefore) {
+    return;
+  }
+  for (final path in [file.path, '${file.path}-wal', '${file.path}-shm']) {
+    final part = File(path);
+    if (part.existsSync()) {
+      part.deleteSync();
+    }
   }
 }
 
 /// Start-up check used by the Drift setup callback and by tests.
+///
+/// The app and the push handler run in separate Flutter engines, so each has
+/// its own connection to this file. Write-ahead logging lets one read while the
+/// other writes, and the busy timeout makes a second writer wait its turn.
+/// Without both, SQLite fails at once with "database is locked".
 void applyAppDatabaseEncryption(
   CommonDatabase db, {
   required String rawKeyPragma,
@@ -96,7 +110,11 @@ void applyAppDatabaseEncryption(
     throw const AppDatabaseEncryptionMissing();
   }
   db.execute(rawKeyPragma);
+  db.execute(
+    'PRAGMA busy_timeout = ${appDatabaseBusyTimeout.inMilliseconds};',
+  );
   db.select('SELECT count(*) FROM sqlite_master;');
+  db.execute('PRAGMA journal_mode = WAL;');
 }
 
 bool cipherLibraryAvailable(CommonDatabase db) {

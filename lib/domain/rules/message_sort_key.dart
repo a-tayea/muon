@@ -8,6 +8,9 @@
 ///
 /// The key keeps microseconds so two messages saved in the same second still
 /// sort by arrival. Drift stores [DateTime] columns as unix seconds.
+///
+/// This is only the time part. The app database moves the key past the chat's
+/// last message when the phone's clock is behind it.
 int messageSortKey({
   required bool isMine,
   DateTime? sentAt,

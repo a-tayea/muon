@@ -33,9 +33,10 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   /// Version 1 is the empty M1-09 database. Version 2 adds account, circles
-  /// and people. Version 3 adds chats, messages, keys and sync.
+  /// and people. Version 3 adds chats, messages, keys and sync. Version 4 lets
+  /// a sort key follow the last message when the phone's clock is behind it.
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -71,6 +72,9 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(pendingConfirms);
             await _createChatMessageIndexes();
             await _createMessageSearch();
+          } else if (from < 4) {
+            await customStatement('DROP TRIGGER IF EXISTS messages_sort_bi');
+            await _createSortKeyInsertCheck();
           }
         },
         beforeOpen: (OpeningDetails details) async {
@@ -78,31 +82,33 @@ class AppDatabase extends _$AppDatabase {
         },
       );
 
-  /// Saves [message] with [messageSortKey] applied.
+  /// Saves [message] at the end of its chat.
   ///
-  /// If that key is already used in the chat, the next free key is taken so
-  /// equal timestamps still keep arrival order.
-  Future<void> insertMessage(MessagesCompanion message) async {
-    var sortKey = messageSortKey(
-      isMine: message.isMine.value,
-      sentAt: message.sentAt.present ? message.sentAt.value : null,
-      receivedAt: message.receivedAt.present ? message.receivedAt.value : null,
-    );
-    final chatId = message.chatId.value;
-    while (await _chatHasSortKey(chatId, sortKey)) {
-      sortKey += 1;
-    }
-    await into(messages).insert(message.copyWith(sortKey: Value(sortKey)));
+  /// The key is [messageSortKey]. If the chat already has that key or a later
+  /// one, the message takes the next key after it. This keeps arrival order for
+  /// equal timestamps, and when the phone's clock was moved back.
+  Future<void> insertMessage(MessagesCompanion message) {
+    return transaction(() async {
+      final timeKey = messageSortKey(
+        isMine: message.isMine.value,
+        sentAt: message.sentAt.present ? message.sentAt.value : null,
+        receivedAt:
+            message.receivedAt.present ? message.receivedAt.value : null,
+      );
+      final lastKey = await _lastSortKey(message.chatId.value);
+      final sortKey =
+          lastKey != null && lastKey >= timeKey ? lastKey + 1 : timeKey;
+      await into(messages).insert(message.copyWith(sortKey: Value(sortKey)));
+    });
   }
 
-  Future<bool> _chatHasSortKey(String chatId, int sortKey) async {
-    final rows = await (select(messages)
-          ..where(
-            (row) => row.chatId.equals(chatId) & row.sortKey.equals(sortKey),
-          )
-          ..limit(1))
-        .get();
-    return rows.isNotEmpty;
+  Future<int?> _lastSortKey(String chatId) async {
+    final last = messages.sortKey.max();
+    final row = await (selectOnly(messages)
+          ..addColumns([last])
+          ..where(messages.chatId.equals(chatId)))
+        .getSingle();
+    return row.read(last);
   }
 
   /// Messages in [chatId], ordered by the arrival / send-time rule.
@@ -122,22 +128,14 @@ class AppDatabase extends _$AppDatabase {
     if (match == null) {
       return const [];
     }
-    final rows = await customSelect(
-      'SELECT m.id AS id FROM messages AS m '
+    return customSelect(
+      'SELECT m.* FROM messages AS m '
       'INNER JOIN message_search ON message_search.rowid = m.rowid '
       'WHERE message_search MATCH ? '
       'ORDER BY m.sort_key ASC, m.id ASC',
       variables: [Variable.withString(match)],
       readsFrom: {messages},
-    ).get();
-    if (rows.isEmpty) {
-      return const [];
-    }
-    final ids = rows.map((row) => row.read<String>('id')).toList();
-    final found = await (select(messages)..where((row) => row.id.isIn(ids)))
-        .get();
-    final byId = {for (final row in found) row.id: row};
-    return [for (final id in ids) byId[id]!];
+    ).asyncMap(messages.mapFromRow).get();
   }
 
   Future<void> _createAccountCircleIndexes() async {
@@ -224,23 +222,31 @@ class AppDatabase extends _$AppDatabase {
     await customStatement(
       "INSERT INTO message_search(message_search) VALUES ('rebuild')",
     );
-    await customStatement(
-      'CREATE TRIGGER IF NOT EXISTS messages_sort_bi BEFORE INSERT ON messages '
-      'WHEN new.sort_key < (CASE '
-      'WHEN new.is_mine = 1 THEN new.sent_at ELSE new.received_at END) '
-      '* 1000000 '
-      'OR new.sort_key >= ((CASE '
-      'WHEN new.is_mine = 1 THEN new.sent_at ELSE new.received_at END) + 2) '
-      '* 1000000 '
-      'BEGIN '
-      "SELECT RAISE(ABORT, 'sort_key must follow the message order rule'); "
-      'END',
-    );
+    await _createSortKeyInsertCheck();
     await customStatement(
       'CREATE TRIGGER IF NOT EXISTS messages_sort_bu BEFORE UPDATE ON messages '
       'WHEN new.sort_key IS NOT old.sort_key '
       'BEGIN '
       "SELECT RAISE(ABORT, 'sort_key stays fixed after insert'); "
+      'END',
+    );
+  }
+
+  /// A key is never before the message's own time. It may be later only to come
+  /// straight after the last message already in the chat.
+  Future<void> _createSortKeyInsertCheck() async {
+    await customStatement(
+      'CREATE TRIGGER IF NOT EXISTS messages_sort_bi BEFORE INSERT ON messages '
+      'WHEN new.sort_key < (CASE '
+      'WHEN new.is_mine = 1 THEN new.sent_at ELSE new.received_at END) '
+      '* 1000000 '
+      'OR (new.sort_key >= ((CASE '
+      'WHEN new.is_mine = 1 THEN new.sent_at ELSE new.received_at END) + 2) '
+      '* 1000000 '
+      'AND new.sort_key IS NOT (SELECT max(m.sort_key) + 1 '
+      'FROM messages AS m WHERE m.chat_id = new.chat_id)) '
+      'BEGIN '
+      "SELECT RAISE(ABORT, 'sort_key must follow the message order rule'); "
       'END',
     );
   }

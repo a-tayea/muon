@@ -4,6 +4,7 @@ import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:muon/data/local/app_database.dart';
 import 'package:muon/data/local/app_database_errors.dart';
 import 'package:muon/data/local/open_app_database.dart';
 import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
@@ -195,6 +196,30 @@ void main() {
     await reopened.customSelect('SELECT 1').get();
   });
 
+  test('the app and the push handler can write at the same time', () async {
+    final keyPath = '${dir.path}${Platform.pathSeparator}app.key';
+    final first = await openEncryptedAppDatabase(
+      path: dbPath,
+      keyStore: FileWrappedDatabaseKeyStore(File(keyPath)),
+    );
+    await first.close();
+
+    await Future.wait([
+      Isolate.run(() => _writeBlocks(dbPath, keyPath, 'app')),
+      Isolate.run(() => _writeBlocks(dbPath, keyPath, 'handler')),
+    ]);
+
+    final reopened = await openEncryptedAppDatabase(
+      path: dbPath,
+      keyStore: FileWrappedDatabaseKeyStore(File(keyPath)),
+    );
+    addTearDown(reopened.close);
+    expect(await reopened.select(reopened.blocks).get(), hasLength(400));
+    final mode =
+        await reopened.customSelect('PRAGMA journal_mode').getSingle();
+    expect(mode.data.values.single, 'wal');
+  });
+
   test('wiring opens the encrypted app database', () {
     final source = File('lib/app/wiring.dart').readAsStringSync();
     expect(source, contains('openEncryptedAppDatabase'));
@@ -247,6 +272,26 @@ Future<List<int>> _firstOpenKeyInIsolate(
   await database.customSelect('SELECT 1').get();
   await database.close();
   return (await keyStore.readKey())!.toList();
+}
+
+Future<void> _writeBlocks(String dbPath, String keyPath, String writer) async {
+  final database = await openEncryptedAppDatabase(
+    path: dbPath,
+    keyStore: FileWrappedDatabaseKeyStore(File(keyPath)),
+  );
+  for (var i = 0; i < 200; i++) {
+    await database.transaction(() async {
+      await database.select(database.blocks).get();
+      await database.into(database.blocks).insert(
+            BlocksCompanion.insert(
+              id: '$writer-$i',
+              shownName: writer,
+              createdAt: DateTime.utc(2026, 12, 28),
+            ),
+          );
+    });
+  }
+  await database.close();
 }
 
 class FileWrappedDatabaseKeyStore implements WrappedDatabaseKeyStore {

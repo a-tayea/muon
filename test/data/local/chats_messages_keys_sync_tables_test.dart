@@ -36,12 +36,12 @@ void main() {
     return db;
   }
 
-  test('fresh install uses schema version 3', () async {
+  test('fresh install uses schema version 4', () async {
     final db = await openDb();
     addTearDown(db.close);
 
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.data.values.single, 3);
+    expect(version.data.values.single, 4);
 
     final tables = await db
         .customSelect(
@@ -564,6 +564,125 @@ void main() {
     expect(ordered.last.sortKey, receivedAt.microsecondsSinceEpoch + 1);
   });
 
+  test('arrival order survives the phone clock moving back', () async {
+    final db = await openWithCircleAndChat();
+    addTearDown(db.close);
+
+    Future<void> arrive(String id, DateTime receivedAt) {
+      return db.insertMessage(
+        MessagesCompanion.insert(
+          id: id,
+          chatId: 'chat-1',
+          senderTag: 'tag-peer',
+          isMine: false,
+          label: 'text',
+          body: Value(id),
+          sentAt: Value(DateTime.utc(2026, 12, 28, 9)),
+          receivedAt: Value(receivedAt),
+          sortKey: 0,
+          state: 'received',
+        ),
+      );
+    }
+
+    // The clock was an hour fast for the first message, then corrected.
+    await arrive('zzzz-first', DateTime.utc(2026, 12, 28, 13));
+    await arrive('mmmm-second', DateTime.utc(2026, 12, 28, 12, 5));
+    await db.insertMessage(
+      MessagesCompanion.insert(
+        id: 'aaaa-reply',
+        chatId: 'chat-1',
+        senderTag: 'tag-me',
+        isMine: true,
+        label: 'text',
+        body: const Value('Reply'),
+        sentAt: Value(DateTime.utc(2026, 12, 28, 12, 6)),
+        sortKey: 0,
+        state: 'queued',
+      ),
+    );
+
+    final ordered = await db.messagesForChat('chat-1');
+    expect(ordered.map((row) => row.id).toList(), [
+      'zzzz-first',
+      'mmmm-second',
+      'aaaa-reply',
+    ]);
+  });
+
+  test('a raw insert cannot jump far past the last message', () async {
+    final db = await openWithCircleAndChat();
+    addTearDown(db.close);
+
+    await expectLater(
+      db.into(db.messages).insert(
+            MessagesCompanion.insert(
+              id: 'msg-raw',
+              chatId: 'chat-1',
+              senderTag: 'tag-peer',
+              isMine: false,
+              label: 'text',
+              receivedAt: Value(DateTime.utc(2026, 12, 28, 12)),
+              sortKey: DateTime.utc(2026, 12, 29).microsecondsSinceEpoch,
+              state: 'received',
+            ),
+          ),
+      throwsA(anything),
+    );
+  });
+
+  test('a v3 database gets the new order check', () async {
+    final v3 = await openWithCircleAndChat();
+    await v3.customStatement('DROP TRIGGER messages_sort_bi');
+    await v3.customStatement(
+      'CREATE TRIGGER messages_sort_bi BEFORE INSERT ON messages '
+      'WHEN new.sort_key >= (new.received_at + 2) * 1000000 BEGIN '
+      "SELECT RAISE(ABORT, 'old rule'); END",
+    );
+    await v3.customStatement('PRAGMA user_version = 3');
+    await v3.close();
+
+    final db = await openDb();
+    addTearDown(db.close);
+    for (final (id, hour) in [('first', 13), ('second', 12)]) {
+      await db.insertMessage(
+        MessagesCompanion.insert(
+          id: id,
+          chatId: 'chat-1',
+          senderTag: 'tag-peer',
+          isMine: false,
+          label: 'text',
+          receivedAt: Value(DateTime.utc(2026, 12, 28, hour)),
+          sortKey: 0,
+          state: 'received',
+        ),
+      );
+    }
+    final ordered = await db.messagesForChat('chat-1');
+    expect(ordered.map((row) => row.id).toList(), ['first', 'second']);
+  });
+
+  test('search returns more matches than SQLite allows variables', () async {
+    const count = 33000;
+    final db = await openWithCircleAndChat();
+    addTearDown(db.close);
+
+    final base = DateTime.utc(2026, 12, 28).millisecondsSinceEpoch ~/ 1000;
+    await db.customStatement(
+      'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n '
+      'WHERE i < $count) '
+      'INSERT INTO messages (id, chat_id, sender_tag, is_mine, label, body, '
+      'received_at, sort_key, state) '
+      "SELECT 'm' || i, 'chat-1', 'tag-peer', 0, 'text', 'hello', "
+      "$base + i, ($base + i) * 1000000, 'received' FROM n",
+    );
+
+    final hits = await db.searchMessages('hello');
+    expect(hits, hasLength(count));
+    expect(hits.first.id, 'm1');
+    expect(hits.last.id, 'm$count');
+  });
+
   test('a queued own message sorts by the local send time', () async {
     final db = await openWithCircleAndChat();
     addTearDown(db.close);
@@ -688,7 +807,7 @@ void main() {
     addTearDown(db.close);
 
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.data.values.single, 3);
+    expect(version.data.values.single, 4);
 
     expect((await db.select(db.circles).getSingle()).name, 'Family');
     expect((await db.select(db.contacts).getSingle()).accountId, 'peer-1');

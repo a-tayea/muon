@@ -60,28 +60,22 @@ void _expectThemeContrast(String themeName, MuonColours colours) {
     );
   }
 
-  // Initials sit on the avatar fill. The pictures win over the 4.5:1 rule, so
-  // the light theme falls short here. These floors stop it getting worse. They
-  // go back to 4.5 if the initials are darkened.
-  const lightInitialFloors = <String, double>{
-    'ochre': 3.69,
-    'blue': 4.2,
-    'violet': 4.31,
-    'rose': 4.33,
-    'grey': 3.75,
-  };
+  // Initials are small text on the avatar fill, so all of them meet 4.5:1.
   for (final entry in circles.entries) {
-    final fill = colours.avatarFill(entry.value);
-    final ratio = contrastRatio(entry.value, fill);
-    final minimum =
-        themeName == 'light' ? lightInitialFloors[entry.key]! : 4.5;
+    final ratio = contrastRatio(
+      colours.avatarInitial(entry.value),
+      colours.avatarFill(entry.value),
+    );
     expect(
       ratio,
-      greaterThanOrEqualTo(minimum),
+      greaterThanOrEqualTo(4.5),
       reason:
           '$themeName ${entry.key} initials on their avatar are '
           '${ratio.toStringAsFixed(2)}:1',
     );
+    if (themeName == 'dark') {
+      expect(colours.avatarInitial(entry.value), entry.value);
+    }
   }
 
   // Circle rings sit on the screen background. The pictures use the original

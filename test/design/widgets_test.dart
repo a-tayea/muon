@@ -141,7 +141,10 @@ void main() {
     final text = tester.widget<Text>(find.text('M'));
     expect(text.style?.fontSize, MuonTextStyles.avatarInitialSize);
     expect(text.style?.fontWeight, MuonTextStyles.medium);
-    expect(text.style?.color, MuonColours.light.ochre);
+    expect(
+      text.style?.color,
+      MuonColours.light.avatarInitial(MuonColours.light.ochre),
+    );
   });
 
   testWidgets('tab icons paint the four pictured glyphs', (tester) async {

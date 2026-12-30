@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /// Named colours for one theme. Hex values live only in this file.
@@ -75,6 +77,33 @@ class MuonColours extends ThemeExtension<MuonColours> {
       circle.withValues(alpha: avatarFillMix),
       surface,
     );
+  }
+
+  /// Smallest contrast allowed for text on its background.
+  static const minTextContrast = 4.5;
+
+  /// The colour for initials on [avatarFill]. Rings keep the pictured circle
+  /// colour. Initials are small text, so a circle colour that falls short is
+  /// moved towards [text] in 5% steps until it reaches [minTextContrast].
+  Color avatarInitial(Color circle) {
+    final fill = avatarFill(circle);
+    for (var step = 0; step < 20; step++) {
+      final colour = Color.alphaBlend(
+        text.withValues(alpha: step * 0.05),
+        circle,
+      );
+      if (contrastRatio(colour, fill) >= minTextContrast) {
+        return colour;
+      }
+    }
+    return text;
+  }
+
+  /// WCAG contrast from the relative luminance of each colour.
+  static double contrastRatio(Color a, Color b) {
+    final first = a.computeLuminance();
+    final second = b.computeLuminance();
+    return (math.max(first, second) + 0.05) / (math.min(first, second) + 0.05);
   }
 
   static MuonColours of(BuildContext context) {

@@ -21,7 +21,8 @@ class MuonAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fill = MuonColours.of(context).avatarFill(colour);
+    final colours = MuonColours.of(context);
+    final fill = colours.avatarFill(colour);
     final letters = initials?.trim() ?? '';
     return SizedBox.square(
       dimension: size,
@@ -35,7 +36,9 @@ class MuonAvatar extends StatelessWidget {
             : Center(
                 child: Text(
                   letters,
-                  style: MuonTextStyles.avatarInitial(colour),
+                  style: MuonTextStyles.avatarInitial(
+                    colours.avatarInitial(colour),
+                  ),
                 ),
               ),
       ),

@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:drift/native.dart';
 import 'package:muon/data/local/app_database.dart';
 import 'package:muon/data/local/app_database_errors.dart';
+import 'package:muon/data/local/app_database_open_lock.dart';
 import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
 import 'package:sqlite3/common.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -22,7 +23,7 @@ Future<AppDatabase> openEncryptedAppDatabase({
 }) async {
   _requireCipherLibrary(cipherAvailable);
 
-  return _withKeyLock(path, () async {
+  return withAppDatabaseOpenLock(path, () async {
     final file = File(path);
     final existedBefore = file.existsSync();
     final key = await _loadOrCreateAppDatabaseKey(
@@ -115,38 +116,6 @@ bool hasPlainSqliteHeader(File file) {
     return String.fromCharCodes(bytes) == _sqlitePlainHeader;
   } finally {
     raf.closeSync();
-  }
-}
-
-Future<T> _withKeyLock<T>(String dbPath, Future<T> Function() action) async {
-  final lockFile = File('$dbPath.lock');
-  await lockFile.parent.create(recursive: true);
-  final raf = await lockFile.open(mode: FileMode.write);
-  try {
-    await _lockExclusive(raf);
-    return await action();
-  } finally {
-    try {
-      await raf.unlock();
-    } on FileSystemException {
-      // Unlock can fail if the process is already tearing the file down.
-    }
-    await raf.close();
-  }
-}
-
-Future<void> _lockExclusive(RandomAccessFile raf) async {
-  final deadline = DateTime.now().add(const Duration(seconds: 15));
-  while (true) {
-    try {
-      await raf.lock(FileLock.exclusive);
-      return;
-    } on FileSystemException {
-      if (DateTime.now().isAfter(deadline)) {
-        rethrow;
-      }
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-    }
   }
 }
 

@@ -15,6 +15,8 @@ import 'package:muon/design/switch.dart';
 import 'package:muon/design/theme.dart';
 import 'package:muon/domain/entities/mode.dart';
 
+import 'roboto_fonts.dart';
+
 void main() {
   setUpAll(_loadRoboto);
 
@@ -237,41 +239,24 @@ Future<void> _pumpGolden(
 Future<void> _expectGolden(WidgetTester tester, String name) {
   return expectLater(
     find.byKey(const ValueKey('golden')),
-    matchesGoldenFile('goldens/$name.png'),
+    matchesGoldenFile(_goldenPath(name)),
   );
 }
 
+String _goldenPath(String name) {
+  if (Platform.isLinux) {
+    return 'goldens/linux/$name.png';
+  }
+  return 'goldens/$name.png';
+}
+
 Future<void> _loadRoboto() async {
-  final dir = _materialFonts();
+  final dir = materialFontsDirectory();
   expect(dir, isNotNull, reason: 'Roboto ships with the Flutter SDK');
   final loader = FontLoader('Roboto');
-  for (final weight in const ['regular', 'medium', 'bold']) {
-    final bytes = await File('${dir!.path}/roboto-$weight.ttf').readAsBytes();
+  for (final name in robotoSdkFontFiles) {
+    final bytes = await robotoSdkFontFile(dir!, name).readAsBytes();
     loader.addFont(Future<ByteData>.value(ByteData.sublistView(bytes)));
   }
   await loader.load();
-}
-
-Directory? _materialFonts() {
-  final env = Platform.environment['FLUTTER_ROOT'];
-  if (env != null) {
-    final fromEnv = Directory('$env/bin/cache/artifacts/material_fonts');
-    if (fromEnv.existsSync()) {
-      return fromEnv;
-    }
-  }
-
-  var dir = File(Platform.resolvedExecutable).parent;
-  for (var i = 0; i < 8; i++) {
-    final fromBin = Directory('${dir.path}/bin/cache/artifacts/material_fonts');
-    if (fromBin.existsSync()) {
-      return fromBin;
-    }
-    final fromCache = Directory('${dir.path}/cache/artifacts/material_fonts');
-    if (fromCache.existsSync()) {
-      return fromCache;
-    }
-    dir = dir.parent;
-  }
-  return null;
 }

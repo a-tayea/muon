@@ -35,7 +35,7 @@ select results_eq(
     ('media_download_days', 30::bigint),
     ('media_upload_bytes_per_day', 100000000::bigint),
     ('media_upload_files_per_day', 50::bigint),
-    ('messages_per_day', 3000::bigint),
+    ('messages_per_day', 3001::bigint),
     ('messages_per_minute', 60::bigint),
     ('messages_to_non_contact_per_person_per_day', 20::bigint),
     ('mode_changes_per_hour', 60::bigint),

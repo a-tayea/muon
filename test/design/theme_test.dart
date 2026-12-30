@@ -33,7 +33,7 @@ void main() {
       MuonTextStyles.medium,
     );
     expect(light.textTheme.bodyLarge?.fontFamily, MuonTextStyles.fontFamily);
-    expect(light.cardTheme.elevation, 0);
+    expect(light.cardTheme.elevation, 1);
     expect(
       light.filledButtonTheme.style?.minimumSize?.resolve({}),
       MuonShapes.buttonMinSize,

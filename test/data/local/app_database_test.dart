@@ -147,16 +147,33 @@ void main() {
     final keyPath = '${dir.path}${Platform.pathSeparator}app.key';
     final firstReady = '${dir.path}${Platform.pathSeparator}ready.1';
     final secondReady = '${dir.path}${Platform.pathSeparator}ready.2';
+    final firstMissing = '${dir.path}${Platform.pathSeparator}missing.1';
+    final secondMissing = '${dir.path}${Platform.pathSeparator}missing.2';
     final keys = await Future.wait([
       Isolate.run(
-        () => _firstOpenKeyInIsolate(dbPath, keyPath, firstReady, secondReady),
+        () => _firstOpenKeyInIsolate(
+          dbPath,
+          keyPath,
+          firstReady,
+          secondReady,
+          firstMissing,
+          secondMissing,
+        ),
       ),
       Isolate.run(
-        () => _firstOpenKeyInIsolate(dbPath, keyPath, secondReady, firstReady),
+        () => _firstOpenKeyInIsolate(
+          dbPath,
+          keyPath,
+          secondReady,
+          firstReady,
+          secondMissing,
+          firstMissing,
+        ),
       ),
     ]);
     expect(keys[0], keys[1]);
     expect(keys[0], hasLength(32));
+    expect(File('$keyPath.writes').existsSync(), isTrue);
     expect(File('$keyPath.writes').readAsLinesSync(), hasLength(1));
 
     final reopened = await openEncryptedAppDatabase(
@@ -193,6 +210,8 @@ Future<List<int>> _firstOpenKeyInIsolate(
   String keyPath,
   String readyPath,
   String peerReadyPath,
+  String missingPath,
+  String peerMissingPath,
 ) async {
   await File(readyPath).writeAsString('1', flush: true);
   final deadline = DateTime.now().add(const Duration(seconds: 10));
@@ -203,7 +222,11 @@ Future<List<int>> _firstOpenKeyInIsolate(
     await Future<void>.delayed(const Duration(milliseconds: 10));
   }
 
-  final keyStore = FileWrappedDatabaseKeyStore(File(keyPath));
+  final keyStore = FileWrappedDatabaseKeyStore(
+    File(keyPath),
+    missingPath: missingPath,
+    peerMissingPath: peerMissingPath,
+  );
   final database = await openEncryptedAppDatabase(
     path: dbPath,
     keyStore: keyStore,
@@ -214,12 +237,40 @@ Future<List<int>> _firstOpenKeyInIsolate(
 }
 
 class FileWrappedDatabaseKeyStore implements WrappedDatabaseKeyStore {
-  FileWrappedDatabaseKeyStore(this.file);
+  FileWrappedDatabaseKeyStore(
+    this.file, {
+    this.missingPath,
+    this.peerMissingPath,
+  });
 
   final File file;
+  final String? missingPath;
+  final String? peerMissingPath;
 
   @override
   Future<Uint8List?> readKey() async {
+    final existing = await _readStoredKey();
+    if (existing != null) {
+      return existing;
+    }
+    final ownMissing = missingPath;
+    final peerMissing = peerMissingPath;
+    if (ownMissing == null || peerMissing == null) {
+      return null;
+    }
+
+    await File(ownMissing).writeAsString('1', flush: true);
+    final deadline = DateTime.now().add(const Duration(seconds: 1));
+    while (!File(peerMissing).existsSync()) {
+      if (DateTime.now().isAfter(deadline)) {
+        break;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    return _readStoredKey();
+  }
+
+  Future<Uint8List?> _readStoredKey() async {
     if (!file.existsSync()) {
       return null;
     }

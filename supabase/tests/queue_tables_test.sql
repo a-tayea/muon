@@ -70,6 +70,91 @@ insert into private.chats (
   0
 );
 
+insert into private.media_objects (
+  id, uploader_id, chat_id, label, storage_path, size_bytes, status
+) values
+  (
+    '00000000-0000-4000-8000-0000000000d1',
+    '00000000-0000-4000-8000-000000000061',
+    '00000000-0000-4000-8000-0000000000c1',
+    'voice',
+    'queue-voice',
+    1000,
+    'attached'
+  ),
+  (
+    '00000000-0000-4000-8000-0000000000d2',
+    '00000000-0000-4000-8000-000000000061',
+    '00000000-0000-4000-8000-0000000000c1',
+    'image',
+    'queue-image',
+    1000,
+    'attached'
+  ),
+  (
+    '00000000-0000-4000-8000-0000000000d3',
+    '00000000-0000-4000-8000-000000000061',
+    '00000000-0000-4000-8000-0000000000c1',
+    'file',
+    'queue-file',
+    1000,
+    'attached'
+  ),
+  (
+    '00000000-0000-4000-8000-0000000000d4',
+    '00000000-0000-4000-8000-000000000061',
+    '00000000-0000-4000-8000-0000000000c1',
+    'image',
+    'queue-text-file',
+    1000,
+    'attached'
+  ),
+  (
+    '00000000-0000-4000-8000-0000000000d5',
+    '00000000-0000-4000-8000-000000000061',
+    '00000000-0000-4000-8000-0000000000c1',
+    'file',
+    'queue-control-file',
+    1000,
+    'attached'
+  ),
+  (
+    '00000000-0000-4000-8000-0000000000d6',
+    '00000000-0000-4000-8000-000000000061',
+    '00000000-0000-4000-8000-0000000000c1',
+    'file',
+    'queue-welcome-file',
+    1000,
+    'attached'
+  ),
+  (
+    '00000000-0000-4000-8000-0000000000d7',
+    '00000000-0000-4000-8000-000000000061',
+    '00000000-0000-4000-8000-0000000000c1',
+    'file',
+    'queue-key-change-file',
+    1000,
+    'attached'
+  ),
+  (
+    '00000000-0000-4000-8000-0000000000d8',
+    '00000000-0000-4000-8000-000000000061',
+    '00000000-0000-4000-8000-0000000000c1',
+    'image',
+    'queue-oversize-image',
+    1000,
+    'attached'
+  ),
+  (
+    '00000000-0000-4000-8000-0000000000d9',
+    '00000000-0000-4000-8000-000000000061',
+    '00000000-0000-4000-8000-0000000000c1',
+    'file',
+    'queue-resend-file',
+    1000,
+    'attached'
+  );
+
 select lives_ok(
   $$insert into private.messages (
       id, chat_id, sender_tag, label, generation, epoch, ciphertext
@@ -712,29 +797,21 @@ select lives_ok(
     set media_id = '00000000-0000-4000-8000-0000000000d9'
     where original_id = '00000000-0000-4000-8000-0000000000aa'
       and recipient_id = '00000000-0000-4000-8000-000000000062'$$,
-  'a resend request can store a media ID before media_objects exists'
+  'a resend request can store a media ID that names a media object'
 );
 
 select ok(
-  not exists (
+  exists (
     select 1
     from pg_constraint
-    where conname in (
-      'messages_media_id_fkey',
-      'resend_requests_media_id_fkey'
-    )
+    where conname = 'messages_media_id_fkey'
   )
-  and not exists (
+  and exists (
     select 1
-    from pg_constraint c
-    join pg_class t on t.oid = c.conrelid
-    join pg_namespace n on n.oid = t.relnamespace
-    where n.nspname = 'private'
-      and t.relname in ('messages', 'resend_requests')
-      and c.contype = 'f'
-      and pg_get_constraintdef(c.oid) like '%media_id%'
+    from pg_constraint
+    where conname = 'resend_requests_media_id_fkey'
   ),
-  'media_id foreign keys wait until media_objects exists'
+  'media_id foreign keys point at media_objects'
 );
 
 select ok(

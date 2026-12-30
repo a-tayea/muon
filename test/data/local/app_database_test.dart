@@ -181,6 +181,11 @@ void main() {
     expect(keys[0], hasLength(32));
     expect(File('$keyPath.writes').existsSync(), isTrue);
     expect(File('$keyPath.writes').readAsLinesSync(), hasLength(1));
+    expect(
+      File(firstMissing).existsSync() && File(secondMissing).existsSync(),
+      isFalse,
+      reason: 'both isolates observed a missing key, so the OS lock did not serialize first open',
+    );
 
     final reopened = await openEncryptedAppDatabase(
       path: dbPath,
@@ -278,7 +283,7 @@ class FileWrappedDatabaseKeyStore implements WrappedDatabaseKeyStore {
     );
     await _waitForFile(
       peerMissing,
-      timeout: const Duration(seconds: 2),
+      timeout: const Duration(seconds: 10),
       message: null,
     );
     return _readStoredKey();

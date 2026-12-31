@@ -87,7 +87,7 @@ class PortSyncHandoff implements SyncHandoff {
   void dropReplyPort() => _closeReplyPort();
 
   void _onAppMessage(Object? message) {
-    if (message is! List || message.length < 2) {
+    if (message is! List<Object?> || message.length < 2) {
       return;
     }
     if (message[0] != handoffSyncMessage) {

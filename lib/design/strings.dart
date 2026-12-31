@@ -15,6 +15,14 @@ abstract final class Strings {
   static const dontDisturb = "Don't Disturb";
   static const newMessages = 'new messages';
 
+  static const welcomeTitle = 'Welcome';
+  static const welcomeBody = 'Sign in to continue.';
+  static const continueWithGoogle = 'Continue with Google';
+  static const signInFailed = 'Could not sign in. Try again.';
+  static const onboardingNextTitle = 'Choose a username';
+  static const onboardingNextBody = 'This step comes next.';
+  static const signOut = 'Sign out';
+
   static const startUpFailedTitle = "muon can't open your chats";
   static const startUpFailedBody =
       'Nothing was deleted. Try again, or restart your phone.';

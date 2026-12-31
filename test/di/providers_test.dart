@@ -14,6 +14,8 @@ void main() {
       () => container.read(wrappedDatabaseKeyStoreProvider),
       () => container.read(handoffClockProvider),
       () => container.read(handoffNameServerProvider),
+      () => container.read(googleIdentityProvider),
+      () => container.read(signInGatewayProvider),
     ]) {
       expect(
         read,

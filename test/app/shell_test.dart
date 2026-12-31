@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:muon/app/routes.dart';
 import 'package:muon/design/colours.dart';
@@ -9,11 +9,14 @@ import 'package:muon/design/icons.dart';
 import 'package:muon/design/screen_header.dart';
 import 'package:muon/design/shapes.dart';
 import 'package:muon/design/strings.dart';
+import 'package:muon/di/route_paths.dart';
 import 'package:muon/features/assistant/assistant_screen.dart';
 import 'package:muon/features/circles/circles_screen.dart';
 import 'package:muon/features/home/home_screen.dart';
 import 'package:muon/features/settings/settings_screen.dart';
-import 'package:muon/main.dart';
+
+import '../helpers/fake_sign_in_gateway.dart';
+import '../helpers/pump_muon_app.dart';
 
 void main() {
   Future<void> pumpApp(
@@ -22,7 +25,13 @@ void main() {
   }) async {
     tester.platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await tester.pumpWidget(const ProviderScope(child: MuonApp()));
+    await pumpMuonApp(
+      tester,
+      gateway: FakeSignInGateway(signedIn: true),
+      textScale: textScale,
+    );
+    final context = tester.element(find.byType(Navigator).first);
+    GoRouter.of(context).go(RoutePaths.home);
     await tester.pumpAndSettle();
   }
 

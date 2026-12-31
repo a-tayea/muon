@@ -7,7 +7,8 @@ import 'package:muon/design/shapes.dart';
 import 'package:muon/design/spacing.dart';
 import 'package:muon/design/text_styles.dart';
 import 'package:muon/design/theme.dart';
-import 'package:muon/main.dart';
+
+import '../helpers/pump_muon_app.dart';
 
 void main() {
   test('light and dark themes carry the design tokens', () {
@@ -66,7 +67,7 @@ void main() {
   });
 
   testWidgets('the app follows the phone theme by default', (tester) async {
-    await tester.pumpWidget(const MuonApp());
+    await pumpMuonApp(tester);
 
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.themeMode, ThemeMode.system);

@@ -225,7 +225,7 @@ String? _checkPackageImport(_Layer fromLayer, String package) {
       return 'di may import only domain and Riverpod';
     case _Layer.features:
       if (_isForbiddenFeaturePackage(package)) {
-        return 'features must never import Supabase, Drift or openmls';
+        return 'features must never import Supabase, Drift, openmls or Google sign-in';
       }
       return null;
     case _Layer.data:
@@ -496,7 +496,9 @@ bool _isForbiddenFeaturePackage(String package) {
       package == 'drift_flutter' ||
       package == 'openmls' ||
       _supabasePackages.contains(package) ||
-      package.startsWith('supabase_');
+      package.startsWith('supabase_') ||
+      package == 'google_sign_in' ||
+      package.startsWith('google_sign_in_');
 }
 
 String _resolveRelative(String fromPath, String uri) {

@@ -8,5 +8,28 @@ Screen layout follows the pictures in the sibling plan repo, `docs/plan/design/`
 
 ```bash
 flutter pub get
-flutter run
+flutter run --dart-define-from-file=settings.json
 ```
+
+## Local settings
+
+Copy `settings.example.json` to `settings.json` and fill in the empty values. `settings.json` is gitignored. Never commit real Supabase keys, Google client secrets, `google-services.json`, or keystore files.
+
+The app reads those values with:
+
+```bash
+flutter run --dart-define-from-file=settings.json
+```
+
+| Key | What to put there |
+|---|---|
+| `supabaseUrl` | Hosted project URL |
+| `supabaseAnonKey` | Hosted project's public anon key |
+| `googleWebClientId` | Google Cloud web client ID. Android uses this as the server client ID |
+| `googleAndroidClientId` | Google Cloud Android client ID. Register package `com.ahmed.muon` and the signing SHA-1 in Google Cloud; Dart does not send this ID |
+| `googleServicesPath` | Local path to `google-services.json`, if you keep one |
+| `serviceAccountKeyPath` | Local path to the Firebase service account file |
+
+The Google client secret stays in the Supabase dashboard. It does not go in the app or in `settings.json`.
+
+On Android, a wrong SHA-1, package name, or web client ID can make the account picker look as if it was cancelled. The Google plugin cannot tell that case apart from a real dismiss. If sign-in returns quietly with no picker result, check those three values.

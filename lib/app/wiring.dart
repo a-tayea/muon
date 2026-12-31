@@ -1,15 +1,18 @@
 import 'package:flutter_riverpod/misc.dart';
-
+import 'package:muon/app/app_settings.dart';
+import 'package:muon/app/hosted_sign_in_gateway.dart';
 import 'package:muon/data/crypto/key_database_path.dart';
 import 'package:muon/data/crypto/key_service.dart';
 import 'package:muon/data/local/app_database.dart';
 import 'package:muon/data/local/app_database_path.dart';
 import 'package:muon/data/local/open_app_database.dart';
+import 'package:muon/data/remote/unconfigured_sign_in_gateway.dart';
 import 'package:muon/di/providers.dart';
 import 'package:muon/domain/interfaces/sync_handoff.dart';
 import 'package:muon/platform/background/handoff_clock.dart';
 import 'package:muon/platform/background/isolate_name_server.dart';
 import 'package:muon/platform/background/port_sync_handoff.dart';
+import 'package:muon/platform/google_sign_in/native_google_identity.dart';
 import 'package:muon/platform/secure_storage/keystore_wrapped_database_key_store.dart';
 
 /// Kept so the encrypted connection stays open for the life of the isolate.
@@ -57,11 +60,36 @@ Future<List<Override>> wiring() async {
   );
   final handoff = PortSyncHandoff(nameServer: nameServer, clock: clock);
 
+  final settings = AppSettings.fromEnvironment();
+  final googleIdentity = NativeGoogleIdentity(
+    serverClientId: settings.googleWebClientId,
+  );
+
+  if (settings.isConfigured) {
+    final gateway = HostedSignInGateway(
+      settings: settings,
+      googleIdentity: googleIdentity,
+    );
+    await gateway.start();
+    return [
+      wrappedDatabaseKeyStoreProvider.overrideWithValue(keyStore),
+      handoffClockProvider.overrideWithValue(clock),
+      handoffNameServerProvider.overrideWithValue(nameServer),
+      keyServiceProvider.overrideWithValue(keys),
+      syncHandoffProvider.overrideWithValue(handoff),
+      googleIdentityProvider.overrideWithValue(googleIdentity),
+      signInGatewayProvider.overrideWithValue(gateway),
+    ];
+  }
+
+  const unconfigured = UnconfiguredSignInGateway();
   return [
     wrappedDatabaseKeyStoreProvider.overrideWithValue(keyStore),
     handoffClockProvider.overrideWithValue(clock),
     handoffNameServerProvider.overrideWithValue(nameServer),
     keyServiceProvider.overrideWithValue(keys),
     syncHandoffProvider.overrideWithValue(handoff),
+    googleIdentityProvider.overrideWithValue(googleIdentity),
+    signInGatewayProvider.overrideWithValue(unconfigured),
   ];
 }

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:muon/app/routes.dart';
 import 'package:muon/app/start_up.dart';
@@ -57,19 +56,27 @@ Future<void> startApp({
   unawaited(startServices(container));
 }
 
-class MuonApp extends StatefulWidget {
+class MuonApp extends ConsumerStatefulWidget {
   const MuonApp({super.key});
 
   @override
-  State<MuonApp> createState() => _MuonAppState();
+  ConsumerState<MuonApp> createState() => _MuonAppState();
 }
 
-class _MuonAppState extends State<MuonApp> {
-  late final GoRouter _router = createMuonRouter();
+class _MuonAppState extends ConsumerState<MuonApp> {
+  late final MuonRouter _muonRouter;
+
+  @override
+  void initState() {
+    super.initState();
+    _muonRouter = MuonRouter(
+      signInGateway: ref.read(signInGatewayProvider),
+    );
+  }
 
   @override
   void dispose() {
-    _router.dispose();
+    _muonRouter.dispose();
     super.dispose();
   }
 
@@ -80,7 +87,7 @@ class _MuonAppState extends State<MuonApp> {
       theme: MuonTheme.light(),
       darkTheme: MuonTheme.dark(),
       themeMode: ThemeMode.system,
-      routerConfig: _router,
+      routerConfig: _muonRouter.router,
     );
   }
 }

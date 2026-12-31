@@ -1,4 +1,8 @@
 {
   "googleServicesPath": "",
-  "serviceAccountKeyPath": ""
+  "serviceAccountKeyPath": "",
+  "supabaseUrl": "",
+  "supabaseAnonKey": "",
+  "googleWebClientId": "",
+  "googleAndroidClientId": ""
 }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
@@ -218,6 +219,42 @@ void main() {
     final mode =
         await reopened.customSelect('PRAGMA journal_mode').getSingle();
     expect(mode.data.values.single, 'wal');
+  });
+
+  test('a write waits for another connection to release the lock', () async {
+    final database = await openEncryptedAppDatabase(
+      path: dbPath,
+      keyStore: keyStore,
+    );
+    addTearDown(database.close);
+
+    final key = (await keyStore.readKey())!;
+    final hex = key.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+    final holder = sqlite3.open(dbPath);
+    addTearDown(holder.close);
+    applyAppDatabaseEncryption(holder, rawKeyPragma: "PRAGMA key = \"x'$hex'\";");
+
+    holder.execute('BEGIN IMMEDIATE');
+    final release = Timer(
+      const Duration(seconds: 1),
+      () => holder.execute('COMMIT'),
+    );
+    addTearDown(release.cancel);
+
+    final waited = Stopwatch()..start();
+    await database.transaction(() async {
+      await database.into(database.blocks).insert(
+            BlocksCompanion.insert(
+              id: 'waited',
+              shownName: 'waited',
+              createdAt: DateTime.utc(2026, 12, 28),
+            ),
+          );
+    });
+
+    // Without this the test would pass even if the lock had never been held.
+    expect(waited.elapsed, greaterThan(const Duration(milliseconds: 500)));
+    expect(await database.select(database.blocks).get(), hasLength(1));
   });
 
   test('wiring opens the encrypted app database', () {

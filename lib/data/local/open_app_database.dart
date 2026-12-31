@@ -99,8 +99,14 @@ void _deleteFailedNewFile(File file, {required bool existedBefore}) {
 ///
 /// The app and the push handler run in separate Flutter engines, so each has
 /// its own connection to this file. Write-ahead logging lets one read while the
-/// other writes, and the busy timeout makes a second writer wait its turn.
-/// Without both, SQLite fails at once with "database is locked".
+/// other writes, and the busy handler makes a second writer wait its turn for
+/// up to [appDatabaseBusyTimeout]. Without both, SQLite fails at once with
+/// "database is locked".
+///
+/// The handler measures elapsed time instead of using `PRAGMA busy_timeout`.
+/// SQLite's own handler counts the sleeps it asks for, so signals that cut
+/// those sleeps short, such as the Dart profiler's, end the wait far too soon.
+/// Setting `PRAGMA busy_timeout` on this connection would replace the handler.
 void applyAppDatabaseEncryption(
   CommonDatabase db, {
   required String rawKeyPragma,
@@ -110,9 +116,19 @@ void applyAppDatabaseEncryption(
     throw const AppDatabaseEncryptionMissing();
   }
   db.execute(rawKeyPragma);
-  db.execute(
-    'PRAGMA busy_timeout = ${appDatabaseBusyTimeout.inMilliseconds};',
-  );
+  final waited = Stopwatch();
+  db.busyHandler = (count) {
+    if (count == 0) {
+      waited
+        ..reset()
+        ..start();
+    }
+    if (waited.elapsed >= appDatabaseBusyTimeout) {
+      return false;
+    }
+    sleep(const Duration(milliseconds: 5));
+    return true;
+  };
   db.select('SELECT count(*) FROM sqlite_master;');
   db.execute('PRAGMA journal_mode = WAL;');
 }

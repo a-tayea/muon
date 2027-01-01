@@ -20,6 +20,7 @@ void main() {
       () => container.read(accountRepositoryProvider),
       () => container.read(circleRepositoryProvider),
       () => container.read(myAccountRepositoryProvider),
+      () => container.read(myCirclesRepositoryProvider),
       () => container.read(deviceTimeZoneProvider),
     ]) {
       expect(

@@ -17,10 +17,11 @@ abstract final class Strings {
 
   static const welcomeTagline = 'Private chats, in circles you choose.';
 
-  /// The names in the Welcome picture. Not the user's circles.
+  /// The names in the Welcome picture, and of the starter circles.
   static const family = 'Family';
   static const friends = 'Friends';
   static const work = 'Work';
+  static const others = 'Others';
   static const continueWithGoogle = 'Continue with Google';
   static const signInFailed = 'Could not sign in. Try again.';
   static const continueWithEmail = 'Continue with email';
@@ -64,7 +65,19 @@ abstract final class Strings {
   static const otherAccountOnThisPhone =
       'This phone holds another account. Sign out, then sign in with that one.';
   static const starterCirclesTitle = 'Start with a few circles';
-  static const starterCirclesBody = 'This step comes next.';
+  static const starterCirclesBody =
+      'Each circle has its own rules and quiet hours. Nobody sees which circle '
+      'they are in.';
+  static const canSendEverything = 'Can send text, images, files and voice';
+  static const canSendImagesAndFiles = 'Can send text, images and files';
+  static const canSendTextOnly = 'Can send text only';
+  static const circlesCanChange = 'You can rename, add or delete circles later.';
+  static const mainCircleTitle = 'Which is your main circle?';
+  static const mainCircleBody =
+      "People you haven't added see your name and username. They see this "
+      "circle's photo only if you make it public.";
+  static const mainCircleCanChange = 'You can change this later.';
+  static const circlesNotMade = 'Could not make your circles. Try again.';
   static const signOut = 'Sign out';
 
   static const startUpFailedTitle = "muon can't open your chats";
@@ -74,6 +87,11 @@ abstract final class Strings {
 
   static String usernameTaken(String username) =>
       "@$username isn't available. Try another one.";
+
+  static String continueWithCircles(int count) =>
+      count == 1 ? 'Continue with 1 circle' : 'Continue with $count circles';
+
+  static String makeMainCircle(String name) => 'Make $name the main circle';
 
   static String codeSentTo(String email) => 'Six digits, sent to $email';
 

@@ -167,6 +167,52 @@ class _BackIconPainter extends CustomPainter {
   }
 }
 
+/// The tick in a chosen checkbox, from the mockups.
+class MuonTickIcon extends StatelessWidget {
+  const MuonTickIcon({required this.colour, super.key});
+
+  final Color colour;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: MuonShapes.tickSize,
+      child: CustomPaint(painter: _TickIconPainter(colour)),
+    );
+  }
+}
+
+class _TickIconPainter extends CustomPainter {
+  const _TickIconPainter(this.colour);
+
+  final Color colour;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.shortestSide / 24;
+    canvas.save();
+    canvas.scale(scale);
+    canvas.drawPath(
+      Path()
+        ..moveTo(5.5, 12.5)
+        ..lineTo(10, 17)
+        ..lineTo(18.5, 7),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..color = colour,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_TickIconPainter oldDelegate) {
+    return oldDelegate.colour != colour;
+  }
+}
+
 /// The note beside an error or a warning, from the mockups.
 class MuonNoteIcon extends StatelessWidget {
   const MuonNoteIcon({required this.colour, super.key});

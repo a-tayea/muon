@@ -12,6 +12,7 @@ import 'package:muon/features/circles/circles_screen.dart';
 import 'package:muon/features/home/home_screen.dart';
 import 'package:muon/features/onboarding/email_code_screen.dart';
 import 'package:muon/features/onboarding/email_screen.dart';
+import 'package:muon/features/onboarding/main_circle_screen.dart';
 import 'package:muon/features/onboarding/starter_circles_screen.dart';
 import 'package:muon/features/onboarding/username_screen.dart';
 import 'package:muon/features/onboarding/welcome_screen.dart';
@@ -34,7 +35,8 @@ class MuonRouter {
         final signingIn = location == RoutePaths.welcome ||
             location.startsWith('${RoutePaths.welcome}/');
         final onboarding = location == RoutePaths.username ||
-            location == RoutePaths.starterCircles;
+            location == RoutePaths.starterCircles ||
+            location == RoutePaths.mainCircle;
         if (!signedIn) {
           return signingIn ? null : RoutePaths.welcome;
         }
@@ -67,6 +69,12 @@ class MuonRouter {
         GoRoute(
           path: RoutePaths.starterCircles,
           builder: (context, state) => const StarterCirclesScreen(),
+          routes: [
+            GoRoute(
+              path: 'main',
+              builder: (context, state) => const MainCircleScreen(),
+            ),
+          ],
         ),
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) {
@@ -121,7 +129,7 @@ class MuonRouter {
 }
 
 /// The path of the step the signed-in user is at, or null when [location] is
-/// already it.
+/// already it or part of it. Home once setting up is done.
 Future<String?> _onboardingRedirect(
   String location,
   Future<OnboardingStep> Function() readStep,
@@ -137,8 +145,10 @@ Future<String?> _onboardingRedirect(
   final target = switch (step) {
     OnboardingStep.username => RoutePaths.username,
     OnboardingStep.circles => RoutePaths.starterCircles,
+    OnboardingStep.done => RoutePaths.home,
   };
-  return location == target ? null : target;
+  final there = location == target || location.startsWith('$target/');
+  return there ? null : target;
 }
 
 class _GatewayRefresh extends ChangeNotifier {

@@ -32,6 +32,8 @@ Future<FakeSignInGateway> pumpMuonApp(
         clockProvider.overrideWithValue(clock ?? FakeClock()),
         accountRepositoryProvider.overrideWithValue(device.server),
         myAccountRepositoryProvider.overrideWithValue(device.store),
+        circleRepositoryProvider.overrideWithValue(device.circleServer),
+        myCirclesRepositoryProvider.overrideWithValue(device.circles),
         keyServiceProvider.overrideWithValue(device.keys),
         deviceTimeZoneProvider.overrideWithValue(device.timeZone),
       ],

@@ -19,6 +19,9 @@ abstract final class MuonTextStyles {
   static const fieldTextSize = 16.0;
   static const avatarInitialSize = 15.0;
   static const titleTracking = -0.2;
+
+  /// Roboto's own line height.
+  static const normalHeight = 1.17;
   static const appNameSize = 40.0;
   static const appNameTracking = -1.2;
   static const taglineSize = 17.0;
@@ -135,6 +138,26 @@ abstract final class MuonTextStyles {
       ringNameSize,
       medium,
       height: 22 / ringNameSize,
+    );
+  }
+
+  /// A choice in a card, and the line under it. Their line height is the
+  /// font's own, as in the pictures.
+  static TextStyle choiceTitle(MuonColours colours) {
+    return _style(
+      colours.text,
+      itemTitleSize,
+      regular,
+      height: normalHeight,
+    );
+  }
+
+  static TextStyle choiceDetail(MuonColours colours) {
+    return _style(
+      colours.textDim,
+      secondarySize,
+      regular,
+      height: normalHeight,
     );
   }
 

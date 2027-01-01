@@ -33,6 +33,13 @@ abstract final class MuonShapes {
 
   static const backIconSize = 26.0;
 
+  /// The checkbox and the radio of a choice row.
+  static const choiceMarkSize = 22.0;
+  static const checkCorner = 7.0;
+  static const markBorder = 2.0;
+  static const radioChosenBorder = 7.0;
+  static const tickSize = 16.0;
+
   /// Fully round ends on a 50-high button.
   static const button = StadiumBorder();
 

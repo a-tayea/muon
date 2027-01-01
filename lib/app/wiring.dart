@@ -13,6 +13,7 @@ import 'package:muon/data/remote/unconfigured_account_repository.dart';
 import 'package:muon/data/remote/unconfigured_circle_repository.dart';
 import 'package:muon/data/remote/unconfigured_sign_in_gateway.dart';
 import 'package:muon/data/repositories/drift_my_account_repository.dart';
+import 'package:muon/data/repositories/drift_my_circles_repository.dart';
 import 'package:muon/di/providers.dart';
 import 'package:muon/domain/interfaces/sync_handoff.dart';
 import 'package:muon/platform/background/handoff_clock.dart';
@@ -72,6 +73,7 @@ Future<List<Override>> wiring() async {
   final handoff = PortSyncHandoff(nameServer: nameServer, clock: clock);
 
   final myAccount = DriftMyAccountRepository(database);
+  final myCircles = DriftMyCirclesRepository(database);
 
   final settings = AppSettings.fromEnvironment();
   final googleIdentity = NativeGoogleIdentity(
@@ -97,6 +99,7 @@ Future<List<Override>> wiring() async {
       myAccountRepositoryProvider.overrideWithValue(myAccount),
       accountRepositoryProvider.overrideWithValue(accounts),
       circleRepositoryProvider.overrideWithValue(circles),
+      myCirclesRepositoryProvider.overrideWithValue(myCircles),
       wrappedDatabaseKeyStoreProvider.overrideWithValue(keyStore),
       handoffClockProvider.overrideWithValue(clock),
       handoffNameServerProvider.overrideWithValue(nameServer),
@@ -118,6 +121,7 @@ Future<List<Override>> wiring() async {
     circleRepositoryProvider.overrideWithValue(
       const UnconfiguredCircleRepository(),
     ),
+    myCirclesRepositoryProvider.overrideWithValue(myCircles),
     wrappedDatabaseKeyStoreProvider.overrideWithValue(keyStore),
     handoffClockProvider.overrideWithValue(clock),
     handoffNameServerProvider.overrideWithValue(nameServer),

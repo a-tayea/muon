@@ -7,6 +7,9 @@ abstract final class RoutePaths {
   static const emailCode = '$email/code';
   static const username = '/username';
   static const starterCircles = '/starter-circles';
+
+  /// Under the starter circles, so back returns to them.
+  static const mainCircle = '$starterCircles/main';
   static const home = '/home';
   static const circles = '/circles';
   static const assistant = '/assistant';

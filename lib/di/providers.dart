@@ -9,10 +9,12 @@ import 'package:muon/domain/interfaces/handoff_clock.dart';
 import 'package:muon/domain/interfaces/handoff_ports.dart';
 import 'package:muon/domain/interfaces/key_service.dart';
 import 'package:muon/domain/interfaces/my_account_repository.dart';
+import 'package:muon/domain/interfaces/my_circles_repository.dart';
 import 'package:muon/domain/interfaces/sign_in_gateway.dart';
 import 'package:muon/domain/interfaces/sync_handoff.dart';
 import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
 import 'package:muon/domain/use_cases/create_account.dart';
+import 'package:muon/domain/use_cases/create_starter_circles.dart';
 import 'package:muon/domain/use_cases/read_onboarding_step.dart';
 import 'package:muon/domain/use_cases/top_up_key_packages.dart';
 
@@ -55,6 +57,10 @@ final circleRepositoryProvider = Provider<CircleRepository>(
   (ref) => _notWired(),
 );
 
+final myCirclesRepositoryProvider = Provider<MyCirclesRepository>(
+  (ref) => _notWired(),
+);
+
 final topUpKeyPackagesProvider = Provider<TopUpKeyPackages>(
   (ref) => TopUpKeyPackages(
     accounts: ref.watch(accountRepositoryProvider),
@@ -67,6 +73,15 @@ final readOnboardingStepProvider = Provider<ReadOnboardingStep>(
   (ref) => ReadOnboardingStep(
     accounts: ref.watch(accountRepositoryProvider),
     myAccount: ref.watch(myAccountRepositoryProvider),
+    myCircles: ref.watch(myCirclesRepositoryProvider),
+  ),
+);
+
+final createStarterCirclesProvider = Provider<CreateStarterCircles>(
+  (ref) => CreateStarterCircles(
+    myAccount: ref.watch(myAccountRepositoryProvider),
+    circles: ref.watch(circleRepositoryProvider),
+    myCircles: ref.watch(myCirclesRepositoryProvider),
   ),
 );
 

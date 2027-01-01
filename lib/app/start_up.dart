@@ -10,7 +10,10 @@ import 'package:muon/platform/push/firebase_push.dart';
 ///
 /// Notification permission is not requested here. R-NOTE-4 asks for it after
 /// the first chat opens.
-Future<void> startUp({required SyncHandoff handoff}) async {
+Future<void> startUp({
+  required SyncHandoff handoff,
+  required Future<void> Function() topUpKeyPackages,
+}) async {
   await handoff.attachApp(runSync: () async {});
   await runStartUpStep(
     'notifications',
@@ -20,10 +23,14 @@ Future<void> startUp({required SyncHandoff handoff}) async {
       quietMessagesChannelName: Strings.quietMessagesChannelName,
     ),
   );
-  await runStartUpStep(
-    'push',
-    () => startPush(backgroundHandler: firebaseMessagingBackground),
-  );
+  // Side by side: push registration can wait a long time, offline for one.
+  await Future.wait([
+    runStartUpStep(
+      'push',
+      () => startPush(backgroundHandler: firebaseMessagingBackground),
+    ),
+    runStartUpStep('key packages', topUpKeyPackages),
+  ]);
 }
 
 /// Runs one step and keeps going if it fails. Being offline is normal.

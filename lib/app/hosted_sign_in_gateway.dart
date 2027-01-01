@@ -33,13 +33,13 @@ class HostedSignInGateway implements SignInGateway {
     if (existing != null) {
       return existing;
     }
-    final auth = await startSupabase(
+    final supabase = await startSupabase(
       url: settings.supabaseUrl,
       publishableKey: settings.supabaseAnonKey,
     );
     final gateway = LayeredSignInGateway(
       googleIdentity: googleIdentity,
-      authRepository: SupabaseAuthRepository(auth),
+      authRepository: SupabaseAuthRepository(supabase.auth),
     );
     _inner = gateway;
     await _innerChanges?.cancel();

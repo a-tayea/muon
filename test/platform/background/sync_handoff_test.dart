@@ -3,6 +3,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:muon/app/background.dart';
+import 'package:muon/domain/entities/account_keys.dart';
+import 'package:muon/domain/entities/key_packages.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/handoff.dart';
 import 'package:muon/domain/interfaces/handoff_clock.dart';
@@ -335,7 +337,22 @@ class FakeKeyService implements KeyService {
   }
 
   @override
-  Future<Uint8List> createKeyPackage() {
+  Future<void> ensureOpen() {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<AccountKeys> createAccountKeys() {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<NewKeyPackages> createKeyPackages({
+    required String accountId,
+    required AccountKeys keys,
+    required int singleUse,
+    required bool lastResort,
+  }) {
     throw UnimplementedError();
   }
 

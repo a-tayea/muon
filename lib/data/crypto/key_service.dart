@@ -1,12 +1,18 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:muon/data/crypto/mls_group_config.dart';
+import 'package:muon/domain/entities/account_keys.dart';
+import 'package:muon/domain/entities/key_packages.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/key_service.dart';
 import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
 import 'package:openmls/openmls.dart';
+
+/// Each try already waits about five seconds on the database lock.
+const _openAttempts = 6;
 
 class MlsKeyService implements KeyService {
   MlsKeyService({
@@ -18,12 +24,28 @@ class MlsKeyService implements KeyService {
   final WrappedDatabaseKeyStore keyStore;
 
   MlsEngine? _engine;
-  Uint8List? _signer;
-  Uint8List? _publicKey;
   Future<void> _tail = Future<void>.value();
 
   @override
   Future<void> open() => _enqueue(_openUnlocked);
+
+  @override
+  Future<void> ensureOpen() {
+    return _enqueue(() async {
+      if (_engine != null) {
+        return;
+      }
+      for (var attempt = 1; ; attempt++) {
+        try {
+          return await _openUnlocked();
+        } on KeyDatabaseRefused {
+          if (attempt == _openAttempts) {
+            rethrow;
+          }
+        }
+      }
+    });
+  }
 
   @override
   Future<void> close() => _enqueue(_closeUnlocked);
@@ -51,16 +73,53 @@ class MlsKeyService implements KeyService {
   }
 
   @override
-  Future<Uint8List> createKeyPackage() {
+  Future<AccountKeys> createAccountKeys() {
     return enqueue(() async {
-      _ensureIdentity();
-      final created = await _engine!.createKeyPackage(
-        ciphersuite: mlsCiphersuite,
-        signerBytes: _signer!,
-        credentialIdentity: 'local'.codeUnits,
-        signerPublicKey: _publicKey!,
+      final pair = MlsSignatureKeyPair.generate(ciphersuite: mlsCiphersuite);
+      return AccountKeys(
+        identityPrivateKey: pair.privateKey(),
+        identityPublicKey: pair.publicKey(),
+        circleDataKey: _randomKey(),
       );
-      return created.keyPackageBytes;
+    });
+  }
+
+  @override
+  Future<NewKeyPackages> createKeyPackages({
+    required String accountId,
+    required AccountKeys keys,
+    required int singleUse,
+    required bool lastResort,
+  }) {
+    return enqueue(() async {
+      final signer = serializeSigner(
+        ciphersuite: mlsCiphersuite,
+        privateKey: keys.identityPrivateKey,
+        publicKey: keys.identityPublicKey,
+      );
+      Future<Uint8List> create({required bool isLastResort}) async {
+        final created = await _engine!.createKeyPackageWithOptions(
+          ciphersuite: mlsCiphersuite,
+          signerBytes: signer,
+          credentialIdentity: utf8.encode(accountId),
+          signerPublicKey: keys.identityPublicKey,
+          // A last resort keeps its private part after it is used.
+          options: KeyPackageOptions(lastResort: isLastResort),
+        );
+        return created.keyPackageBytes;
+      }
+
+      try {
+        return NewKeyPackages(
+          singleUse: [
+            for (var i = 0; i < singleUse; i++)
+              await create(isLastResort: false),
+          ],
+          lastResort: lastResort ? await create(isLastResort: true) : null,
+        );
+      } finally {
+        signer.fillRange(0, signer.length, 0);
+      }
     });
   }
 
@@ -72,19 +131,6 @@ class MlsKeyService implements KeyService {
         welcomeBytes: welcomeBytes,
       );
     });
-  }
-
-  void _ensureIdentity() {
-    if (_signer != null) {
-      return;
-    }
-    final pair = MlsSignatureKeyPair.generate(ciphersuite: mlsCiphersuite);
-    _publicKey = pair.publicKey();
-    _signer = serializeSigner(
-      ciphersuite: mlsCiphersuite,
-      privateKey: pair.privateKey(),
-      publicKey: _publicKey!,
-    );
   }
 
   Future<void> _openUnlocked() async {
@@ -106,8 +152,6 @@ class MlsKeyService implements KeyService {
   Future<void> _closeUnlocked() async {
     final engine = _engine;
     _engine = null;
-    _signer = null;
-    _publicKey = null;
     if (engine != null) {
       await engine.close();
     }

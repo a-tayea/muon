@@ -17,7 +17,10 @@ Future<void> main() async {
   await startApp(
     wire: wiring,
     startServices: (container) {
-      return startUp(handoff: container.read(syncHandoffProvider));
+      return startUp(
+        handoff: container.read(syncHandoffProvider),
+        topUpKeyPackages: container.read(topUpKeyPackagesProvider).call,
+      );
     },
   );
 }

@@ -6,7 +6,11 @@ import 'package:muon/data/crypto/key_service.dart';
 import 'package:muon/data/local/app_database.dart';
 import 'package:muon/data/local/app_database_path.dart';
 import 'package:muon/data/local/open_app_database.dart';
+import 'package:muon/data/remote/start_supabase.dart';
+import 'package:muon/data/remote/supabase_account_repository.dart';
+import 'package:muon/data/remote/unconfigured_account_repository.dart';
 import 'package:muon/data/remote/unconfigured_sign_in_gateway.dart';
+import 'package:muon/data/repositories/drift_my_account_repository.dart';
 import 'package:muon/di/providers.dart';
 import 'package:muon/domain/interfaces/sync_handoff.dart';
 import 'package:muon/platform/background/handoff_clock.dart';
@@ -44,11 +48,13 @@ Future<List<Override>> wiring() async {
   final appKeyStore = KeystoreWrappedDatabaseKeyStore(
     storageKey: KeystoreWrappedDatabaseKeyStore.appDatabaseStorageKey,
   );
+  final AppDatabase database;
   try {
-    wiredAppDatabase = await openEncryptedAppDatabase(
+    database = await openEncryptedAppDatabase(
       path: await appDatabasePath(),
       keyStore: appKeyStore,
     );
+    wiredAppDatabase = database;
   } catch (_) {
     await closeWiredAppDatabase();
     rethrow;
@@ -61,6 +67,8 @@ Future<List<Override>> wiring() async {
   );
   final handoff = PortSyncHandoff(nameServer: nameServer, clock: clock);
 
+  final myAccount = DriftMyAccountRepository(database);
+
   final settings = AppSettings.fromEnvironment();
   final googleIdentity = NativeGoogleIdentity(
     serverClientId: settings.googleWebClientId,
@@ -72,7 +80,15 @@ Future<List<Override>> wiring() async {
       googleIdentity: googleIdentity,
     );
     await gateway.start();
+    final accounts = SupabaseAccountRepository(
+      () => startSupabase(
+        url: settings.supabaseUrl,
+        publishableKey: settings.supabaseAnonKey,
+      ),
+    );
     return [
+      myAccountRepositoryProvider.overrideWithValue(myAccount),
+      accountRepositoryProvider.overrideWithValue(accounts),
       wrappedDatabaseKeyStoreProvider.overrideWithValue(keyStore),
       handoffClockProvider.overrideWithValue(clock),
       handoffNameServerProvider.overrideWithValue(nameServer),
@@ -86,6 +102,10 @@ Future<List<Override>> wiring() async {
 
   const unconfigured = UnconfiguredSignInGateway();
   return [
+    myAccountRepositoryProvider.overrideWithValue(myAccount),
+    accountRepositoryProvider.overrideWithValue(
+      const UnconfiguredAccountRepository(),
+    ),
     wrappedDatabaseKeyStoreProvider.overrideWithValue(keyStore),
     handoffClockProvider.overrideWithValue(clock),
     handoffNameServerProvider.overrideWithValue(nameServer),

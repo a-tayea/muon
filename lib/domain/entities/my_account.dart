@@ -4,7 +4,7 @@ enum AccountTheme { system, light, dark }
 
 enum PhoneState { waiting, active, signedOut }
 
-/// The signed-in account on this phone. Key material stays in the key store.
+/// The signed-in account on this phone. Its keys are read separately.
 @immutable
 class MyAccount {
   const MyAccount({
@@ -36,6 +36,10 @@ class MyAccount {
   final PhoneState phoneState;
   final DateTime? waitingUntil;
   final DateTime? lastBackupAt;
+
+  /// Saved with its keys, before the server said the account exists.
+  bool get isUnconfirmed =>
+      phoneState == PhoneState.waiting && waitingUntil == null;
 
   @override
   bool operator ==(Object other) {

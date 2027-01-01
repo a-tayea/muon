@@ -1,6 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Starts Supabase Auth. Lives only in `data/remote`. Debug logging stays off.
+/// Starts Supabase. Lives only in `data/remote`. Debug logging stays off.
 ///
 /// `initialize` returns the running instance when called again. Do not check
 /// `Supabase.instance` first: in debug builds it throws until initialized.
@@ -8,7 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// Sessions are never taken from links. muon signs in with an emailed code or
 /// a Google token, and any app on the phone can open it with a link that
 /// carries someone else's tokens.
-Future<GoTrueClient> startSupabase({
+Future<SupabaseClient> startSupabase({
   required String url,
   required String publishableKey,
 }) async {
@@ -18,5 +18,5 @@ Future<GoTrueClient> startSupabase({
     debug: false,
     authOptions: const FlutterAuthClientOptions(detectSessionInUri: false),
   );
-  return supabase.client.auth;
+  return supabase.client;
 }

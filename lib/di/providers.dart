@@ -1,13 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:muon/domain/interfaces/account_repository.dart';
 import 'package:muon/domain/interfaces/clock.dart';
 import 'package:muon/domain/interfaces/google_identity.dart';
 import 'package:muon/domain/interfaces/handoff_clock.dart';
 import 'package:muon/domain/interfaces/handoff_ports.dart';
 import 'package:muon/domain/interfaces/key_service.dart';
+import 'package:muon/domain/interfaces/my_account_repository.dart';
 import 'package:muon/domain/interfaces/sign_in_gateway.dart';
 import 'package:muon/domain/interfaces/sync_handoff.dart';
 import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
+import 'package:muon/domain/use_cases/create_account.dart';
+import 'package:muon/domain/use_cases/top_up_key_packages.dart';
 
 Never _notWired() => throw StateError('not wired');
 
@@ -31,3 +35,28 @@ final googleIdentityProvider = Provider<GoogleIdentity>((ref) => _notWired());
 final signInGatewayProvider = Provider<SignInGateway>((ref) => _notWired());
 
 final clockProvider = Provider<Clock>((ref) => _notWired());
+
+final accountRepositoryProvider = Provider<AccountRepository>(
+  (ref) => _notWired(),
+);
+
+final myAccountRepositoryProvider = Provider<MyAccountRepository>(
+  (ref) => _notWired(),
+);
+
+final topUpKeyPackagesProvider = Provider<TopUpKeyPackages>(
+  (ref) => TopUpKeyPackages(
+    accounts: ref.watch(accountRepositoryProvider),
+    myAccount: ref.watch(myAccountRepositoryProvider),
+    keys: ref.watch(keyServiceProvider),
+  ),
+);
+
+final createAccountProvider = Provider<CreateAccount>(
+  (ref) => CreateAccount(
+    accounts: ref.watch(accountRepositoryProvider),
+    myAccount: ref.watch(myAccountRepositoryProvider),
+    keys: ref.watch(keyServiceProvider),
+    topUpKeyPackages: ref.watch(topUpKeyPackagesProvider),
+  ),
+);

@@ -17,6 +17,8 @@ void main() {
       () => container.read(googleIdentityProvider),
       () => container.read(signInGatewayProvider),
       () => container.read(clockProvider),
+      () => container.read(accountRepositoryProvider),
+      () => container.read(myAccountRepositoryProvider),
     ]) {
       expect(
         read,

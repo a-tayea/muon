@@ -19,6 +19,10 @@ abstract final class MuonTextStyles {
   static const fieldTextSize = 16.0;
   static const avatarInitialSize = 15.0;
   static const titleTracking = -0.2;
+  static const appNameSize = 40.0;
+  static const appNameTracking = -1.2;
+  static const taglineSize = 17.0;
+  static const ringNameSize = 13.0;
 
   static const regular = FontWeight.w400;
   static const medium = FontWeight.w500;
@@ -100,6 +104,37 @@ abstract final class MuonTextStyles {
       colours.accent,
       secondarySize,
       medium,
+    );
+  }
+
+  /// "muon" on Welcome.
+  static TextStyle appName(MuonColours colours) {
+    return _style(
+      colours.text,
+      appNameSize,
+      medium,
+      height: 1.1,
+      letterSpacing: appNameTracking,
+    );
+  }
+
+  /// The line under "muon" on Welcome.
+  static TextStyle tagline(MuonColours colours) {
+    return _style(
+      colours.textDim,
+      taglineSize,
+      regular,
+      height: 1.45,
+    );
+  }
+
+  /// A circle's name in the Welcome picture. It is 22 high.
+  static TextStyle ringName(MuonColours colours) {
+    return _style(
+      colours.text,
+      ringNameSize,
+      medium,
+      height: 22 / ringNameSize,
     );
   }
 

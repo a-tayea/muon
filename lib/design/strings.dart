@@ -15,8 +15,12 @@ abstract final class Strings {
   static const dontDisturb = "Don't Disturb";
   static const newMessages = 'new messages';
 
-  static const welcomeTitle = 'Welcome';
-  static const welcomeBody = 'Sign in to continue.';
+  static const welcomeTagline = 'Private chats, in circles you choose.';
+
+  /// The names in the Welcome picture. Not the user's circles.
+  static const family = 'Family';
+  static const friends = 'Friends';
+  static const work = 'Work';
   static const continueWithGoogle = 'Continue with Google';
   static const signInFailed = 'Could not sign in. Try again.';
   static const continueWithEmail = 'Continue with email';
@@ -40,14 +44,36 @@ abstract final class Strings {
   static const incompleteCode = 'Enter all six digits.';
   static const wrongCode =
       'That code is wrong or has expired. Check it, or ask for a new one.';
-  static const onboardingNextTitle = 'Choose a username';
-  static const onboardingNextBody = 'This step comes next.';
+  static const usernameTitle = 'Choose your name and username';
+  static const usernameBody =
+      'People can only find you by your exact username.';
+  static const nameLabel = 'Your name';
+  static const nameHelp = 'Anyone who finds you sees this name.';
+  static const nameMissing = 'Enter your name.';
+  static const nameTooLong = 'Use 50 characters or fewer.';
+  static const usernameLabel = 'Username';
+  static const usernamePrefix = '@';
+  static const usernameHelp =
+      '3 to 24 characters: a to z, numbers and _. You can change it once '
+      'every 90 days.';
+  static const usernameInvalid =
+      'Use 3 to 24 characters: only a to z, numbers and _.';
+  static const accountNotCreated = 'Could not create your account. Try again.';
+  static const accountOnAnotherPhone =
+      'This account is on another phone. Moving it is not supported yet.';
+  static const otherAccountOnThisPhone =
+      'This phone holds another account. Sign out, then sign in with that one.';
+  static const starterCirclesTitle = 'Start with a few circles';
+  static const starterCirclesBody = 'This step comes next.';
   static const signOut = 'Sign out';
 
   static const startUpFailedTitle = "muon can't open your chats";
   static const startUpFailedBody =
       'Nothing was deleted. Try again, or restart your phone.';
   static const tryAgain = 'Try again';
+
+  static String usernameTaken(String username) =>
+      "@$username isn't available. Try another one.";
 
   static String codeSentTo(String email) => 'Six digits, sent to $email';
 

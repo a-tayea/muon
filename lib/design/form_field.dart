@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:muon/design/colours.dart';
 import 'package:muon/design/error_line.dart';
 import 'package:muon/design/shapes.dart';
 import 'package:muon/design/text_styles.dart';
 
-/// A text field with its label above and any error below. It grows with the
-/// text scale.
+/// A text field with its label above, and help or an error below. An error
+/// replaces the help. It grows with the text scale.
 class MuonFormField extends StatelessWidget {
   const MuonFormField({
     required this.label,
     required this.controller,
     this.error,
+    this.help,
+    this.prefix,
+    this.inputFormatters,
+    this.textCapitalization = TextCapitalization.none,
     this.autofocus = false,
     this.autocorrect = true,
     this.keyboardType,
@@ -26,6 +31,12 @@ class MuonFormField extends StatelessWidget {
   final String label;
   final TextEditingController controller;
   final String? error;
+  final String? help;
+
+  /// Dim text in front of what is typed, such as "@". Not part of it.
+  final String? prefix;
+  final List<TextInputFormatter>? inputFormatters;
+  final TextCapitalization textCapitalization;
   final bool autofocus;
 
   /// Off for addresses and names: no corrections and no suggestions.
@@ -40,6 +51,8 @@ class MuonFormField extends StatelessWidget {
   Widget build(BuildContext context) {
     final colours = MuonColours.of(context);
     final message = error;
+    final hint = help;
+    final front = prefix;
     // The error border stays while the field has focus.
     final idle = message == null
         ? _border(colours.line, 1)
@@ -67,6 +80,8 @@ class MuonFormField extends StatelessWidget {
             keyboardType: keyboardType,
             textInputAction: textInputAction,
             autofillHints: autofillHints,
+            inputFormatters: inputFormatters,
+            textCapitalization: textCapitalization,
             style: MuonTextStyles.fieldText(colours),
             decoration: InputDecoration(
               isDense: true,
@@ -78,6 +93,20 @@ class MuonFormField extends StatelessWidget {
                 horizontal: 17,
                 vertical: 18,
               ),
+              // Without this the prefix hides while the field is empty and
+              // not focused.
+              floatingLabelBehavior: FloatingLabelBehavior.always,
+              prefix: front == null
+                  ? null
+                  : Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 1),
+                      child: Text(
+                        front,
+                        style: MuonTextStyles.fieldText(colours).copyWith(
+                          color: colours.textDim,
+                        ),
+                      ),
+                    ),
               border: idle,
               enabledBorder: idle,
               focusedBorder: typing,
@@ -86,7 +115,13 @@ class MuonFormField extends StatelessWidget {
             onSubmitted: onSubmitted,
           ),
         ),
-        if (message != null) MuonErrorLine(message),
+        if (message != null)
+          MuonErrorLine(message)
+        else if (hint != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 0),
+            child: Text(hint, style: MuonTextStyles.supporting(colours)),
+          ),
       ],
     );
   }

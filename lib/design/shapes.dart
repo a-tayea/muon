@@ -22,6 +22,14 @@ abstract final class MuonShapes {
   static const fieldHeight = codeBoxHeight;
 
   static const noteIconSize = 18.0;
+  static const mailIconSize = 22.0;
+  static const googleIconSize = 20.0;
+
+  /// The logo tile on Welcome. Its corners are 30% of its width, and the mark
+  /// is 86% of it.
+  static const logoTileSize = 80.0;
+  static const logoTileCorner = 0.3;
+  static const logoMarkShare = 0.86;
 
   static const backIconSize = 26.0;
 

@@ -126,7 +126,7 @@ class _EmailCodeScreenState extends ConsumerState<EmailCodeScreen> {
         .read(emailSignInNotifierProvider.notifier)
         .verify(_code.text);
     if (signedIn && mounted) {
-      context.go(RoutePaths.onboardingNext);
+      context.go(RoutePaths.username);
     }
   }
 

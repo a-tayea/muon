@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:muon/design/buttons.dart';
 import 'package:muon/design/colours.dart';
-import 'package:muon/design/step_page.dart';
+import 'package:muon/design/error_line.dart';
+import 'package:muon/design/sign_in_choice.dart';
+import 'package:muon/design/spacing.dart';
 import 'package:muon/design/strings.dart';
 import 'package:muon/design/text_styles.dart';
+import 'package:muon/design/welcome_picture.dart';
 import 'package:muon/di/route_paths.dart';
 import 'package:muon/domain/interfaces/sign_in_gateway.dart';
 import 'package:muon/features/onboarding/state/email_sign_in_state.dart';
@@ -23,42 +25,93 @@ class WelcomeScreen extends ConsumerWidget {
     final colours = MuonColours.of(context);
     final state = ref.watch(welcomeNotifierProvider);
 
-    return MuonStepPage(
-      key: screenKey,
-      actions: [
-        if (state.failed) ...[
+    final words = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: MuonSpacing.stepEdge),
+      child: Column(
+        children: [
           Text(
-            Strings.signInFailed,
-            key: errorKey,
+            Strings.appName,
             textAlign: TextAlign.center,
-            style: MuonTextStyles.message(colours),
+            style: MuonTextStyles.appName(colours),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
+          Text(
+            Strings.welcomeTagline,
+            textAlign: TextAlign.center,
+            style: MuonTextStyles.tagline(colours),
+          ),
         ],
-        MuonMainButton(
-          label: Strings.continueWithGoogle,
-          onPressed:
-              state.busy ? null : () => _continueWithGoogle(context, ref),
-        ),
-        MuonPlainButton(
-          label: Strings.continueWithEmail,
-          onPressed: state.busy ? null : () => _continueWithEmail(context, ref),
-        ),
-      ],
-      children: [
-        Text(
-          Strings.welcomeTitle,
-          style: MuonTextStyles.largeQuestion(colours),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          Strings.welcomeBody,
-          style: MuonTextStyles.message(colours).copyWith(
-            color: colours.textDim,
-            fontSize: 15,
+      ),
+    );
+
+    final buttons = Padding(
+      padding: const EdgeInsets.fromLTRB(
+        MuonSpacing.stepEdge,
+        30,
+        MuonSpacing.stepEdge,
+        MuonSpacing.stepEdgeTop,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (state.failed) ...[
+            const MuonErrorLine(key: errorKey, Strings.signInFailed),
+            const SizedBox(height: 16),
+          ],
+          MuonSignInChoice(
+            kind: MuonSignInKind.google,
+            label: Strings.continueWithGoogle,
+            onPressed:
+                state.busy ? null : () => _continueWithGoogle(context, ref),
           ),
+          const SizedBox(height: 10),
+          MuonSignInChoice(
+            kind: MuonSignInKind.email,
+            label: Strings.continueWithEmail,
+            onPressed:
+                state.busy ? null : () => _continueWithEmail(context, ref),
+          ),
+        ],
+      ),
+    );
+
+    return Scaffold(
+      key: screenKey,
+      body: SafeArea(
+        // The rings shrink first, then the words scroll. The buttons stay.
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final limit = BoxConstraints(maxHeight: constraints.maxHeight);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, above) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const Expanded(child: MuonWelcomePicture()),
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxHeight: above.maxHeight,
+                            ),
+                            child: SingleChildScrollView(child: words),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+                ConstrainedBox(
+                  constraints: limit,
+                  child: SingleChildScrollView(child: buttons),
+                ),
+              ],
+            );
+          },
         ),
-      ],
+      ),
     );
   }
 
@@ -69,7 +122,7 @@ class WelcomeScreen extends ConsumerWidget {
       return;
     }
     if (result == SignInResult.success) {
-      context.go(RoutePaths.onboardingNext);
+      context.go(RoutePaths.username);
     }
   }
 

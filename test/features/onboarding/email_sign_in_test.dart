@@ -9,7 +9,7 @@ import 'package:muon/design/strings.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/features/onboarding/email_code_screen.dart';
 import 'package:muon/features/onboarding/email_screen.dart';
-import 'package:muon/features/onboarding/onboarding_next_screen.dart';
+import 'package:muon/features/onboarding/username_screen.dart';
 import 'package:muon/features/onboarding/welcome_screen.dart';
 
 import '../../helpers/fake_clock.dart';
@@ -118,7 +118,7 @@ void main() {
     await submitCode(tester, '123456');
 
     expect(gateway.codeTries, [(email: _email, code: '123456')]);
-    expect(find.byKey(OnboardingNextScreen.screenKey), findsOneWidget);
+    expect(find.byKey(UsernameScreen.screenKey), findsOneWidget);
     expect(find.byKey(EmailCodeScreen.screenKey), findsNothing);
   });
 

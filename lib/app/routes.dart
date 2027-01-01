@@ -6,20 +6,25 @@ import 'package:go_router/go_router.dart';
 import 'package:muon/design/tab_bar.dart';
 import 'package:muon/di/route_paths.dart';
 import 'package:muon/domain/interfaces/sign_in_gateway.dart';
+import 'package:muon/domain/use_cases/read_onboarding_step.dart';
 import 'package:muon/features/assistant/assistant_screen.dart';
 import 'package:muon/features/circles/circles_screen.dart';
 import 'package:muon/features/home/home_screen.dart';
 import 'package:muon/features/onboarding/email_code_screen.dart';
 import 'package:muon/features/onboarding/email_screen.dart';
-import 'package:muon/features/onboarding/onboarding_next_screen.dart';
+import 'package:muon/features/onboarding/starter_circles_screen.dart';
+import 'package:muon/features/onboarding/username_screen.dart';
 import 'package:muon/features/onboarding/welcome_screen.dart';
 import 'package:muon/features/settings/settings_screen.dart';
 
 export 'package:muon/design/tab_bar.dart' show tabBarKey;
 
 class MuonRouter {
-  MuonRouter({required SignInGateway signInGateway})
-      : _refresh = _GatewayRefresh(signInGateway) {
+  /// [readOnboardingStep] is only called while someone is signed in.
+  MuonRouter({
+    required SignInGateway signInGateway,
+    required Future<OnboardingStep> Function() readOnboardingStep,
+  }) : _refresh = _GatewayRefresh(signInGateway) {
     router = GoRouter(
       initialLocation: RoutePaths.welcome,
       refreshListenable: _refresh,
@@ -28,11 +33,13 @@ class MuonRouter {
         final location = state.matchedLocation;
         final signingIn = location == RoutePaths.welcome ||
             location.startsWith('${RoutePaths.welcome}/');
-        if (!signedIn && !signingIn) {
-          return RoutePaths.welcome;
+        final onboarding = location == RoutePaths.username ||
+            location == RoutePaths.starterCircles;
+        if (!signedIn) {
+          return signingIn ? null : RoutePaths.welcome;
         }
-        if (signedIn && signingIn) {
-          return RoutePaths.onboardingNext;
+        if (signingIn || onboarding) {
+          return _onboardingRedirect(location, readOnboardingStep);
         }
         return null;
       },
@@ -54,8 +61,12 @@ class MuonRouter {
           ],
         ),
         GoRoute(
-          path: RoutePaths.onboardingNext,
-          builder: (context, state) => const OnboardingNextScreen(),
+          path: RoutePaths.username,
+          builder: (context, state) => const UsernameScreen(),
+        ),
+        GoRoute(
+          path: RoutePaths.starterCircles,
+          builder: (context, state) => const StarterCirclesScreen(),
         ),
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) {
@@ -109,8 +120,25 @@ class MuonRouter {
   }
 }
 
-GoRouter createMuonRouter({required SignInGateway signInGateway}) {
-  return MuonRouter(signInGateway: signInGateway).router;
+/// The path of the step the signed-in user is at, or null when [location] is
+/// already it.
+Future<String?> _onboardingRedirect(
+  String location,
+  Future<OnboardingStep> Function() readStep,
+) async {
+  OnboardingStep step;
+  try {
+    step = await readStep();
+  } catch (_) {
+    // Never log the error. The username screen's Continue reports it, and
+    // finishes at once when the account turns out to be here.
+    step = OnboardingStep.username;
+  }
+  final target = switch (step) {
+    OnboardingStep.username => RoutePaths.username,
+    OnboardingStep.circles => RoutePaths.starterCircles,
+  };
+  return location == target ? null : target;
 }
 
 class _GatewayRefresh extends ChangeNotifier {

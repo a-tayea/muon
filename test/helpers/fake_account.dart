@@ -11,6 +11,26 @@ import 'package:muon/domain/interfaces/my_account_repository.dart';
 
 const accountId = '00000000-0000-4000-8000-000000000001';
 
+/// An account as the phone saves it.
+MyAccount testAccount({
+  String id = accountId,
+  PhoneState phoneState = PhoneState.active,
+  String username = 'ahmed',
+  String displayName = 'Ahmed',
+}) {
+  return MyAccount(
+    accountId: id,
+    deviceId: 'device-1',
+    username: username,
+    displayName: displayName,
+    openMessaging: false,
+    timeZone: 'Africa/Cairo',
+    theme: AccountTheme.system,
+    assistantEnabled: false,
+    phoneState: phoneState,
+  );
+}
+
 /// The server's side of account creation and key packages.
 class FakeAccountRepository implements AccountRepository {
   String? signedIn = accountId;
@@ -25,6 +45,14 @@ class FakeAccountRepository implements AccountRepository {
   final List<NewKeyPackages> published = [];
 
   int createCalls = 0;
+
+  /// What the last account was asked to be created with.
+  ({
+    String username,
+    String displayName,
+    String timeZone,
+    String appVersion,
+  })? asked;
 
   /// Returned instead of creating an account.
   CreateAccountResult? refusal;
@@ -57,6 +85,12 @@ class FakeAccountRepository implements AccountRepository {
     String? phone,
   }) async {
     createCalls++;
+    asked = (
+      username: username,
+      displayName: displayName,
+      timeZone: timeZone,
+      appVersion: appVersion,
+    );
     final existed = activeDeviceId != null;
     await duringCreate?.call();
     final failure = createFailure;

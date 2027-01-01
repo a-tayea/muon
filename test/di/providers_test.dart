@@ -19,6 +19,7 @@ void main() {
       () => container.read(clockProvider),
       () => container.read(accountRepositoryProvider),
       () => container.read(myAccountRepositoryProvider),
+      () => container.read(deviceTimeZoneProvider),
     ]) {
       expect(
         read,

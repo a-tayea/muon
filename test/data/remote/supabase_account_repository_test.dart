@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -19,8 +20,12 @@ void main() {
   late int status;
   late Object? reply;
 
+  /// While set, the server answers nothing.
+  Completer<void>? stall;
+
   setUp(() async {
     requests = [];
+    stall = null;
     status = 200;
     reply = null;
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
@@ -33,6 +38,7 @@ void main() {
           body: jsonDecode(body) as Map<String, dynamic>,
         ));
       }
+      await stall?.future;
       request.response
         ..statusCode = signingIn ? 200 : status
         ..headers.contentType = ContentType.json
@@ -151,6 +157,36 @@ void main() {
     await server.close(force: true);
 
     await expectLater(create(), throwsA(const Offline()));
+  });
+
+  test('a request that never returns ends as offline', () async {
+    final hold = stall = Completer<void>();
+    addTearDown(hold.complete);
+    final impatient = SupabaseAccountRepository(
+      () async => client,
+      timeLimit: const Duration(milliseconds: 200),
+    );
+
+    await expectLater(
+      impatient.keyPackageStatus('device'),
+      throwsA(const Offline()),
+    );
+  });
+
+  test('a connection that never starts ends too', () async {
+    final impatient = SupabaseAccountRepository(
+      () => Completer<SupabaseClient>().future,
+      timeLimit: const Duration(milliseconds: 50),
+    );
+
+    await expectLater(
+      impatient.keyPackageStatus('device'),
+      throwsA(const Offline()),
+    );
+    await expectLater(
+      impatient.signedInAccountId(),
+      throwsA(const Unknown()),
+    );
   });
 
   test('the key package status is read', () async {

@@ -74,6 +74,7 @@ class _MuonAppState extends ConsumerState<MuonApp> {
     super.initState();
     _muonRouter = MuonRouter(
       signInGateway: ref.read(signInGatewayProvider),
+      readOnboardingStep: () => ref.read(readOnboardingStepProvider).call(),
     );
   }
 

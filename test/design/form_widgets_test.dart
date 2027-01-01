@@ -148,4 +148,49 @@ void main() {
     await tester.tap(find.text('Show'));
     expect(taps, 1);
   });
+
+  testWidgets('a field shows its help until there is an error', (tester) async {
+    final controller = TextEditingController();
+    addTearDown(controller.dispose);
+
+    Future<void> build(String? error) {
+      return pump(
+        tester,
+        MuonFormField(
+          label: 'Username',
+          help: 'Help',
+          prefix: '@',
+          error: error,
+          controller: controller,
+        ),
+      );
+    }
+
+    await build(null);
+    final field = tester.getRect(find.byType(TextField));
+    expect(tester.getRect(find.text('Help')).top - field.bottom, 8);
+    expect(tester.getRect(find.text('Help')).left - field.left, 4);
+    // The dim "@" is in front of the text, even while it is empty.
+    final at = tester.widget<Text>(find.text('@'));
+    expect(at.style!.color, colours.textDim);
+    expect(tester.getRect(find.text('@')).left - field.left, 17);
+    // Shown without focus, 1 before what is typed.
+    expect(
+      tester.getRect(find.byType(EditableText)).left -
+          tester.getRect(find.text('@')).right,
+      moreOrLessEquals(1),
+    );
+    final opacity = tester.widget<AnimatedOpacity>(
+      find.ancestor(
+        of: find.text('@'),
+        matching: find.byType(AnimatedOpacity),
+      ),
+    );
+    expect(opacity.opacity, 1);
+    expect(controller.text, isEmpty);
+
+    await build('Not that one');
+    expect(find.text('Help'), findsNothing);
+    expect(find.text('Not that one'), findsOneWidget);
+  });
 }

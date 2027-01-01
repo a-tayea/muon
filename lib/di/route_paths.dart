@@ -5,7 +5,8 @@ abstract final class RoutePaths {
   /// Under Welcome, so back returns to it. An address never goes in a route.
   static const email = '$welcome/email';
   static const emailCode = '$email/code';
-  static const onboardingNext = '/onboarding-next';
+  static const username = '/username';
+  static const starterCircles = '/starter-circles';
   static const home = '/home';
   static const circles = '/circles';
   static const assistant = '/assistant';

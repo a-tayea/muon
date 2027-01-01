@@ -19,6 +19,7 @@ import 'package:muon/platform/background/port_sync_handoff.dart';
 import 'package:muon/platform/clock/system_clock.dart';
 import 'package:muon/platform/google_sign_in/native_google_identity.dart';
 import 'package:muon/platform/secure_storage/keystore_wrapped_database_key_store.dart';
+import 'package:muon/platform/time_zone/channel_device_time_zone.dart';
 
 /// Kept so the encrypted connection stays open for the life of the isolate.
 AppDatabase? wiredAppDatabase;
@@ -97,6 +98,7 @@ Future<List<Override>> wiring() async {
       googleIdentityProvider.overrideWithValue(googleIdentity),
       signInGatewayProvider.overrideWithValue(gateway),
       clockProvider.overrideWithValue(const SystemClock()),
+      deviceTimeZoneProvider.overrideWithValue(const ChannelDeviceTimeZone()),
     ];
   }
 
@@ -114,5 +116,6 @@ Future<List<Override>> wiring() async {
     googleIdentityProvider.overrideWithValue(googleIdentity),
     signInGatewayProvider.overrideWithValue(unconfigured),
     clockProvider.overrideWithValue(const SystemClock()),
+    deviceTimeZoneProvider.overrideWithValue(const ChannelDeviceTimeZone()),
   ];
 }

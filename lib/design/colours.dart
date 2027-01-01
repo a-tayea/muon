@@ -19,7 +19,14 @@ class MuonColours extends ThemeExtension<MuonColours> {
     required this.violet,
     required this.rose,
     required this.grey,
+    required this.edge,
   });
+
+  /// Google's own four colours, for its "G". Never used for anything else.
+  static const googleRed = Color(0xFFEA4335);
+  static const googleBlue = Color(0xFF4285F4);
+  static const googleYellow = Color(0xFFFBBC05);
+  static const googleGreen = Color(0xFF34A853);
 
   /// Mix used for avatar fills: 18% circle colour on [surface].
   static const avatarFillMix = 0.18;
@@ -38,6 +45,7 @@ class MuonColours extends ThemeExtension<MuonColours> {
     violet: Color(0xFF66639A),
     rose: Color(0xFF965468),
     grey: Color(0xFF6C7672),
+    edge: Color(0xFF747775),
   );
 
   static const dark = MuonColours(
@@ -54,6 +62,7 @@ class MuonColours extends ThemeExtension<MuonColours> {
     violet: Color(0xFFA9A6D8),
     rose: Color(0xFFD69AAE),
     grey: Color(0xFFA3ADA9),
+    edge: Color(0xFF8E918F),
   );
 
   final Color background;
@@ -69,6 +78,9 @@ class MuonColours extends ThemeExtension<MuonColours> {
   final Color violet;
   final Color rose;
   final Color grey;
+
+  /// The border of the Google button only.
+  final Color edge;
 
   List<Color> get circleColours => [ochre, blue, violet, rose, grey];
 
@@ -127,7 +139,8 @@ class MuonColours extends ThemeExtension<MuonColours> {
         other.blue == blue &&
         other.violet == violet &&
         other.rose == rose &&
-        other.grey == grey;
+        other.grey == grey &&
+        other.edge == edge;
   }
 
   @override
@@ -145,6 +158,7 @@ class MuonColours extends ThemeExtension<MuonColours> {
         violet,
         rose,
         grey,
+        edge,
       );
 
   @override
@@ -162,6 +176,7 @@ class MuonColours extends ThemeExtension<MuonColours> {
     Color? violet,
     Color? rose,
     Color? grey,
+    Color? edge,
   }) {
     return MuonColours(
       background: background ?? this.background,
@@ -177,6 +192,7 @@ class MuonColours extends ThemeExtension<MuonColours> {
       violet: violet ?? this.violet,
       rose: rose ?? this.rose,
       grey: grey ?? this.grey,
+      edge: edge ?? this.edge,
     );
   }
 
@@ -199,6 +215,7 @@ class MuonColours extends ThemeExtension<MuonColours> {
       violet: Color.lerp(violet, other.violet, t)!,
       rose: Color.lerp(rose, other.rose, t)!,
       grey: Color.lerp(grey, other.grey, t)!,
+      edge: Color.lerp(edge, other.edge, t)!,
     );
   }
 }

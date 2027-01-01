@@ -9,7 +9,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// The server's account functions. Never logs what it sends or receives.
 class SupabaseAccountRepository implements AccountRepository {
-  SupabaseAccountRepository(this._connect);
+  SupabaseAccountRepository(
+    this._connect, {
+    this.timeLimit = const Duration(seconds: 30),
+  });
+
+  /// How long one request may take. Without a limit, one that never returns
+  /// would hold up every later attempt to create the account.
+  final Duration timeLimit;
 
   /// Starts Supabase on first use, so the app also opens offline.
   final Future<SupabaseClient> Function() _connect;
@@ -17,7 +24,7 @@ class SupabaseAccountRepository implements AccountRepository {
   @override
   Future<String?> signedInAccountId() async {
     try {
-      final client = await _connect();
+      final client = await _connect().timeout(timeLimit);
       return client.auth.currentSession?.user.id;
     } catch (_) {
       throw const Unknown();
@@ -101,8 +108,7 @@ class SupabaseAccountRepository implements AccountRepository {
   /// else becomes a failure without the original text.
   Future<Object?> _call(String function, Map<String, Object?> params) async {
     try {
-      final client = await _connect();
-      return await client.rpc<Object?>(function, params: params);
+      return await _run(function, params).timeout(timeLimit);
     } on PostgrestException {
       rethrow;
     } on IOException {
@@ -114,6 +120,11 @@ class SupabaseAccountRepository implements AccountRepository {
     } catch (_) {
       throw const Unknown();
     }
+  }
+
+  Future<Object?> _run(String function, Map<String, Object?> params) async {
+    final client = await _connect();
+    return await client.rpc<Object?>(function, params: params);
   }
 
   String? _refusal(PostgrestException error) {

@@ -13,5 +13,16 @@ abstract class SignInGateway {
 
   Future<SignInResult> signInWithGoogle();
 
+  /// Emails a six-digit code. Throws the failures named on
+  /// `AuthRepository.sendEmailCode`.
+  Future<void> sendEmailCode(String email);
+
+  /// Signs in with an emailed code. Throws the failures named on
+  /// `AuthRepository.verifyEmailCode`.
+  Future<void> verifyEmailCode({
+    required String email,
+    required String code,
+  });
+
   Future<void> signOut();
 }

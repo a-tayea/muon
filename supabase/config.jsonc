@@ -263,7 +263,8 @@
       // they signed in with a one-time password, magic link, or recovery link.
       // "require_current_password": true,
       // Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
-      "max_frequency": "1s",
+      // The app waits as long before it offers a new code (`emailCodeWait`).
+      "max_frequency": "60s",
       // Number of characters used in the email OTP.
       "otp_length": 6,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
@@ -279,6 +280,20 @@
       //   "admin_email": "admin@email.com",
       //   "sender_name": "Admin"
       // },
+
+      // Both emails carry a six-digit code and no link. A new address gets the
+      // confirmation email and a known one the magic link email. The hosted
+      // project needs the same text for both: see README.md.
+      "template": {
+        "confirmation": {
+          "subject": "Your muon code",
+          "content_path": "./supabase/templates/sign_in_code.html"
+        },
+        "magic_link": {
+          "subject": "Your muon code",
+          "content_path": "./supabase/templates/sign_in_code.html"
+        }
+      },
 
       // Uncomment to customize email template
       // "template": {

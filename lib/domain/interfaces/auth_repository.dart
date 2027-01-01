@@ -12,5 +12,20 @@ abstract class AuthRepository {
     String? accessToken,
   });
 
+  /// Emails a six-digit code to [email]. A new address gets a new user.
+  ///
+  /// Throws [RateLimited] while the server's waiting time runs, [NotAllowed]
+  /// for an address it refuses, [Offline], or [Unknown].
+  Future<void> sendEmailCode(String email);
+
+  /// Signs in with the code sent to [email].
+  ///
+  /// Throws [NotAllowed] for a wrong, old or used code, [RateLimited],
+  /// [Offline], or [Unknown]. Never includes the address or the code.
+  Future<void> verifyEmailCode({
+    required String email,
+    required String code,
+  });
+
   Future<void> signOut();
 }

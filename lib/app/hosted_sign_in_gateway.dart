@@ -4,10 +4,12 @@ import 'package:muon/app/app_settings.dart';
 import 'package:muon/data/remote/layered_sign_in_gateway.dart';
 import 'package:muon/data/remote/start_supabase.dart';
 import 'package:muon/data/remote/supabase_auth_repository.dart';
+import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/google_identity.dart';
 import 'package:muon/domain/interfaces/sign_in_gateway.dart';
 
-/// Hosted Google + Supabase sign-in. Retries initialize on the next tap.
+/// Hosted email code and Google sign-in through Supabase. Retries initialize
+/// on the next tap. Email works even when Google cannot start.
 class HostedSignInGateway implements SignInGateway {
   HostedSignInGateway({
     required this.settings,
@@ -31,7 +33,6 @@ class HostedSignInGateway implements SignInGateway {
     if (existing != null) {
       return existing;
     }
-    await googleIdentity.prepare();
     final auth = await startSupabase(
       url: settings.supabaseUrl,
       publishableKey: settings.supabaseAnonKey,
@@ -63,6 +64,30 @@ class HostedSignInGateway implements SignInGateway {
       return await gateway.signInWithGoogle();
     } catch (_) {
       return SignInResult.failed;
+    }
+  }
+
+  @override
+  Future<void> sendEmailCode(String email) async {
+    final gateway = await _readyForEmail();
+    await gateway.sendEmailCode(email);
+  }
+
+  @override
+  Future<void> verifyEmailCode({
+    required String email,
+    required String code,
+  }) async {
+    final gateway = await _readyForEmail();
+    await gateway.verifyEmailCode(email: email, code: code);
+  }
+
+  Future<LayeredSignInGateway> _readyForEmail() async {
+    try {
+      return await _ready();
+    } catch (_) {
+      // Never pass the error on. It could contain a token or a key.
+      throw const Unknown();
     }
   }
 

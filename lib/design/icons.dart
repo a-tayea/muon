@@ -116,3 +116,94 @@ Path _settingsPath() {
     ..moveTo(12, 16)
     ..lineTo(20, 16);
 }
+
+/// The back chevron from the mockups. It points the other way right to left.
+class MuonBackIcon extends StatelessWidget {
+  const MuonBackIcon({required this.colour, super.key});
+
+  final Color colour;
+
+  @override
+  Widget build(BuildContext context) {
+    return Transform.flip(
+      flipX: Directionality.of(context) == TextDirection.rtl,
+      child: SizedBox.square(
+        dimension: MuonShapes.backIconSize,
+        child: CustomPaint(painter: _BackIconPainter(colour)),
+      ),
+    );
+  }
+}
+
+class _BackIconPainter extends CustomPainter {
+  const _BackIconPainter(this.colour);
+
+  final Color colour;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.shortestSide / 24;
+    canvas.save();
+    canvas.scale(scale);
+    canvas.drawPath(
+      Path()
+        ..moveTo(14.5, 5.5)
+        ..lineTo(8, 12)
+        ..lineTo(14.5, 18.5),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..color = colour,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_BackIconPainter oldDelegate) {
+    return oldDelegate.colour != colour;
+  }
+}
+
+/// The note beside an error or a warning, from the mockups.
+class MuonNoteIcon extends StatelessWidget {
+  const MuonNoteIcon({required this.colour, super.key});
+
+  final Color colour;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: MuonShapes.noteIconSize,
+      child: CustomPaint(painter: _NoteIconPainter(colour)),
+    );
+  }
+}
+
+class _NoteIconPainter extends CustomPainter {
+  const _NoteIconPainter(this.colour);
+
+  final Color colour;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.shortestSide / 24;
+    canvas.save();
+    canvas.scale(scale);
+    final stroke = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..color = colour;
+    canvas.drawCircle(const Offset(12, 12), 8.5, stroke);
+    canvas.drawLine(const Offset(12, 7.8), const Offset(12, 12.8), stroke);
+    canvas.drawLine(const Offset(12, 16), const Offset(12, 16.1), stroke);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_NoteIconPainter oldDelegate) {
+    return oldDelegate.colour != colour;
+  }
+}

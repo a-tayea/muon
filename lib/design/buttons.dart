@@ -53,6 +53,38 @@ class MuonPlainButton extends StatelessWidget {
   }
 }
 
+/// A small link in the accent colour, such as "Send a new code". Its touch
+/// area is at least 48 by 48. Pass the label from [Strings].
+class MuonTextLink extends StatelessWidget {
+  const MuonTextLink({required this.label, this.onPressed, super.key});
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colours = MuonColours.of(context);
+    return TextButton(
+      onPressed: onPressed,
+      style: ButtonStyle(
+        foregroundColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.disabled)) {
+            return colours.textDim;
+          }
+          return colours.accent;
+        }),
+        textStyle: WidgetStatePropertyAll(MuonTextStyles.textLink(colours)),
+        minimumSize: const WidgetStatePropertyAll(MuonShapes.minTouchSize),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(horizontal: 4),
+        ),
+        tapTargetSize: MaterialTapTargetSize.padded,
+      ),
+      child: Text(label),
+    );
+  }
+}
+
 ButtonStyle _style({
   required MuonColours colours,
   required Color foreground,

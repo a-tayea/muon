@@ -9,6 +9,8 @@ import 'package:muon/domain/interfaces/sign_in_gateway.dart';
 import 'package:muon/features/assistant/assistant_screen.dart';
 import 'package:muon/features/circles/circles_screen.dart';
 import 'package:muon/features/home/home_screen.dart';
+import 'package:muon/features/onboarding/email_code_screen.dart';
+import 'package:muon/features/onboarding/email_screen.dart';
 import 'package:muon/features/onboarding/onboarding_next_screen.dart';
 import 'package:muon/features/onboarding/welcome_screen.dart';
 import 'package:muon/features/settings/settings_screen.dart';
@@ -23,11 +25,13 @@ class MuonRouter {
       refreshListenable: _refresh,
       redirect: (context, state) {
         final signedIn = signInGateway.isSignedIn;
-        final onWelcome = state.matchedLocation == RoutePaths.welcome;
-        if (!signedIn && !onWelcome) {
+        final location = state.matchedLocation;
+        final signingIn = location == RoutePaths.welcome ||
+            location.startsWith('${RoutePaths.welcome}/');
+        if (!signedIn && !signingIn) {
           return RoutePaths.welcome;
         }
-        if (signedIn && onWelcome) {
+        if (signedIn && signingIn) {
           return RoutePaths.onboardingNext;
         }
         return null;
@@ -36,6 +40,18 @@ class MuonRouter {
         GoRoute(
           path: RoutePaths.welcome,
           builder: (context, state) => const WelcomeScreen(),
+          routes: [
+            GoRoute(
+              path: 'email',
+              builder: (context, state) => const EmailScreen(),
+              routes: [
+                GoRoute(
+                  path: 'code',
+                  builder: (context, state) => const EmailCodeScreen(),
+                ),
+              ],
+            ),
+          ],
         ),
         GoRoute(
           path: RoutePaths.onboardingNext,

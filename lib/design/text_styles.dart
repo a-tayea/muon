@@ -13,6 +13,10 @@ abstract final class MuonTextStyles {
   static const secondarySize = 14.0;
   static const smallSize = 12.5;
   static const tabLabelSize = 12.0;
+  static const codeDigitSize = 22.0;
+  static const stepBodySize = 15.0;
+  static const supportingSize = 13.5;
+  static const fieldTextSize = 16.0;
   static const avatarInitialSize = 15.0;
   static const titleTracking = -0.2;
 
@@ -35,6 +39,67 @@ abstract final class MuonTextStyles {
       largeQuestionSize,
       medium,
       letterSpacing: titleTracking,
+    );
+  }
+
+  static TextStyle codeDigit(MuonColours colours) {
+    return _style(
+      colours.text,
+      codeDigitSize,
+      regular,
+    );
+  }
+
+  /// The line under a large question.
+  static TextStyle stepBody(MuonColours colours) {
+    return _style(
+      colours.textDim,
+      stepBodySize,
+      regular,
+      height: 1.45,
+    );
+  }
+
+  static TextStyle supporting(MuonColours colours) {
+    return _style(
+      colours.textDim,
+      supportingSize,
+      regular,
+      height: 1.45,
+    );
+  }
+
+  static TextStyle fieldLabel(MuonColours colours) {
+    return _style(
+      colours.textDim,
+      supportingSize,
+      medium,
+    );
+  }
+
+  static TextStyle fieldText(MuonColours colours) {
+    return _style(
+      colours.text,
+      fieldTextSize,
+      regular,
+      height: 1.25,
+    );
+  }
+
+  static TextStyle fieldError(MuonColours colours) {
+    return _style(
+      colours.text,
+      secondarySize,
+      regular,
+      height: 1.45,
+    );
+  }
+
+  static TextStyle textLink(MuonColours colours) {
+    return _style(
+      colours.accent,
+      secondarySize,
+      medium,
     );
   }
 

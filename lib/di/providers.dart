@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:muon/domain/interfaces/clock.dart';
 import 'package:muon/domain/interfaces/google_identity.dart';
 import 'package:muon/domain/interfaces/handoff_clock.dart';
 import 'package:muon/domain/interfaces/handoff_ports.dart';
@@ -28,3 +29,5 @@ final handoffNameServerProvider = Provider<HandoffNameServer>(
 final googleIdentityProvider = Provider<GoogleIdentity>((ref) => _notWired());
 
 final signInGatewayProvider = Provider<SignInGateway>((ref) => _notWired());
+
+final clockProvider = Provider<Clock>((ref) => _notWired());

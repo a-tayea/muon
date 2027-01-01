@@ -13,6 +13,18 @@ abstract final class MuonShapes {
 
   static const card = BorderRadius.all(Radius.circular(cardRadius));
 
+  static const codeBox = BorderRadius.all(Radius.circular(14));
+  static const codeBoxHeight = 56.0;
+  static const codeBoxGap = 8.0;
+
+  /// A form field has the same shape as a code box.
+  static const field = codeBox;
+  static const fieldHeight = codeBoxHeight;
+
+  static const noteIconSize = 18.0;
+
+  static const backIconSize = 26.0;
+
   /// Fully round ends on a 50-high button.
   static const button = StadiumBorder();
 

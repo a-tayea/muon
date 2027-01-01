@@ -33,3 +33,17 @@ flutter run --dart-define-from-file=settings.json
 The Google client secret stays in the Supabase dashboard. It does not go in the app or in `settings.json`.
 
 On Android, a wrong SHA-1, package name, or web client ID can make the account picker look as if it was cancelled. The Google plugin cannot tell that case apart from a real dismiss. If sign-in returns quietly with no picker result, check those three values.
+
+## Email codes
+
+Email sign-in needs these settings in the hosted Supabase project, under Authentication:
+
+| Setting | Value |
+|---|---|
+| Your own email (SMTP) provider | Connected. The built-in sender reaches the project's team only |
+| Email provider | Enabled, with new sign-ups allowed |
+| Email OTP length | 6 |
+| Minimum interval between emails | 60 seconds, the wait the app shows |
+| "Confirm signup" and "Magic Link" email templates | The text of `supabase/templates/sign_in_code.html`. It shows `{{ .Token }}` and has no link |
+
+Local Supabase takes the same template from `supabase/config.jsonc` and catches the emails at `http://127.0.0.1:54324`.

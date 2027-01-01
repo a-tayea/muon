@@ -28,6 +28,19 @@ class LayeredSignInGateway implements SignInGateway {
   Future<SignInResult> signInWithGoogle() => _signInWithGoogle();
 
   @override
+  Future<void> sendEmailCode(String email) {
+    return authRepository.sendEmailCode(email);
+  }
+
+  @override
+  Future<void> verifyEmailCode({
+    required String email,
+    required String code,
+  }) {
+    return authRepository.verifyEmailCode(email: email, code: code);
+  }
+
+  @override
   Future<void> signOut() async {
     try {
       await _googleIdentity.signOut();

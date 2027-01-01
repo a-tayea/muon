@@ -12,6 +12,7 @@ import 'package:muon/domain/interfaces/sync_handoff.dart';
 import 'package:muon/platform/background/handoff_clock.dart';
 import 'package:muon/platform/background/isolate_name_server.dart';
 import 'package:muon/platform/background/port_sync_handoff.dart';
+import 'package:muon/platform/clock/system_clock.dart';
 import 'package:muon/platform/google_sign_in/native_google_identity.dart';
 import 'package:muon/platform/secure_storage/keystore_wrapped_database_key_store.dart';
 
@@ -65,7 +66,7 @@ Future<List<Override>> wiring() async {
     serverClientId: settings.googleWebClientId,
   );
 
-  if (settings.isConfigured) {
+  if (settings.hasSupabase) {
     final gateway = HostedSignInGateway(
       settings: settings,
       googleIdentity: googleIdentity,
@@ -79,6 +80,7 @@ Future<List<Override>> wiring() async {
       syncHandoffProvider.overrideWithValue(handoff),
       googleIdentityProvider.overrideWithValue(googleIdentity),
       signInGatewayProvider.overrideWithValue(gateway),
+      clockProvider.overrideWithValue(const SystemClock()),
     ];
   }
 
@@ -91,5 +93,6 @@ Future<List<Override>> wiring() async {
     syncHandoffProvider.overrideWithValue(handoff),
     googleIdentityProvider.overrideWithValue(googleIdentity),
     signInGatewayProvider.overrideWithValue(unconfigured),
+    clockProvider.overrideWithValue(const SystemClock()),
   ];
 }

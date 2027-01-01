@@ -1,6 +1,10 @@
 /// Path constants so screens can navigate without importing `app`.
 abstract final class RoutePaths {
   static const welcome = '/welcome';
+
+  /// Under Welcome, so back returns to it. An address never goes in a route.
+  static const email = '$welcome/email';
+  static const emailCode = '$email/code';
   static const onboardingNext = '/onboarding-next';
   static const home = '/home';
   static const circles = '/circles';

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:muon/domain/entities/circle.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/circle_repository.dart';
@@ -79,13 +81,36 @@ class FakeCircleRepository implements CircleRepository {
 class FakeMyCirclesRepository implements MyCirclesRepository {
   List<Circle> circles = [];
 
+  /// How many people are in each circle, by its ID.
+  final Map<String, int> people = {};
+  final StreamController<void> _changes = StreamController<void>.broadcast();
+
   @override
-  Future<List<Circle>> read() async {
-    return [...circles]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+  Future<List<Circle>> read() async => _inOrder();
+
+  @override
+  Stream<List<CircleWithPeople>> watch() {
+    return Stream.multi((listener) {
+      void send() {
+        listener.add([
+          for (final circle in _inOrder())
+            (circle: circle, people: people[circle.id] ?? 0),
+        ]);
+      }
+
+      send();
+      final subscription = _changes.stream.listen((_) => send());
+      listener.onCancel = subscription.cancel;
+    });
   }
 
   @override
   Future<void> replaceAll(List<Circle> circles) async {
     this.circles = [...circles];
+    _changes.add(null);
+  }
+
+  List<Circle> _inOrder() {
+    return [...circles]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
   }
 }

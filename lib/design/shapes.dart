@@ -32,6 +32,11 @@ abstract final class MuonShapes {
   static const logoMarkShare = 0.86;
 
   static const backIconSize = 26.0;
+  static const chevronSize = 22.0;
+
+  /// A mode ring in the list of circles, in a column as wide as an avatar.
+  static const listRingSize = 36.0;
+  static const listRingColumn = 44.0;
 
   /// The checkbox and the radio of a choice row.
   static const choiceMarkSize = 22.0;

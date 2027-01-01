@@ -17,6 +17,7 @@ void main() {
         clock: FakeHandoffClock(),
       ),
       topUpKeyPackages: () async => topUps++,
+      syncCircles: () async {},
     );
 
     expect(topUps, 1);
@@ -30,8 +31,30 @@ void main() {
           clock: FakeHandoffClock(),
         ),
         topUpKeyPackages: () async => throw StateError('offline'),
+        syncCircles: () async {},
       ),
       completes,
     );
+  });
+
+  test('start-up syncs the circles, and offline does not stop it', () async {
+    var syncs = 0;
+
+    await expectLater(
+      startUp(
+        handoff: PortSyncHandoff(
+          nameServer: FakeNameServer(),
+          clock: FakeHandoffClock(),
+        ),
+        topUpKeyPackages: () async {},
+        syncCircles: () async {
+          syncs++;
+          throw StateError('offline');
+        },
+      ),
+      completes,
+    );
+
+    expect(syncs, 1);
   });
 }

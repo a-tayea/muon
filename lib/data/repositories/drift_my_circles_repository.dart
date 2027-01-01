@@ -21,12 +21,32 @@ class DriftMyCirclesRepository implements MyCirclesRepository {
 
   @override
   Future<List<Circle>> read() async {
-    final query = _database.select(_database.circles)
-      ..orderBy([
-        (row) => OrderingTerm.asc(row.sortOrder),
-        (row) => OrderingTerm.asc(row.id),
-      ]);
+    final query = _database.select(_database.circles)..orderBy(_inOrder);
     return [for (final row in await query.get()) _circle(row)];
+  }
+
+  @override
+  Stream<List<CircleWithPeople>> watch() {
+    final circles = _database.circles;
+    final contacts = _database.contacts;
+    final people = contacts.accountId.count();
+    final query =
+        _database.select(circles).join([
+            leftOuterJoin(
+              contacts,
+              contacts.circleId.equalsExp(circles.id),
+              useColumns: false,
+            ),
+          ])
+          ..addColumns([people])
+          ..groupBy([circles.id])
+          ..orderBy([for (final term in _inOrder) term(circles)]);
+    return query.watch().map((rows) {
+      return [
+        for (final row in rows)
+          (circle: _circle(row.readTable(circles)), people: row.read(people)!),
+      ];
+    });
   }
 
   @override
@@ -36,6 +56,11 @@ class DriftMyCirclesRepository implements MyCirclesRepository {
       await (_database.delete(
         _database.circles,
       )..where((row) => row.id.isNotIn(ids))).go();
+      // The rows are written one at a time and only one may be main, so the
+      // mark comes off first. Otherwise it could not move to an earlier row.
+      await _database
+          .update(_database.circles)
+          .write(const CirclesCompanion(isMain: Value(false)));
       for (final circle in circles) {
         await _database
             .into(_database.circles)
@@ -43,6 +68,12 @@ class DriftMyCirclesRepository implements MyCirclesRepository {
       }
     });
   }
+
+  /// The user's order.
+  List<OrderingTerm Function($CirclesTable)> get _inOrder => [
+    (row) => OrderingTerm.asc(row.sortOrder),
+    (row) => OrderingTerm.asc(row.id),
+  ];
 
   Circle _circle(CircleRow row) {
     final override = row.overrideMode;

@@ -20,6 +20,7 @@ Future<void> main() async {
       return startUp(
         handoff: container.read(syncHandoffProvider),
         topUpKeyPackages: container.read(topUpKeyPackagesProvider).call,
+        syncCircles: container.read(syncCirclesProvider).call,
       );
     },
   );

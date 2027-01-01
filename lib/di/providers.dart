@@ -16,6 +16,7 @@ import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
 import 'package:muon/domain/use_cases/create_account.dart';
 import 'package:muon/domain/use_cases/create_starter_circles.dart';
 import 'package:muon/domain/use_cases/read_onboarding_step.dart';
+import 'package:muon/domain/use_cases/sync_circles.dart';
 import 'package:muon/domain/use_cases/top_up_key_packages.dart';
 
 Never _notWired() => throw StateError('not wired');
@@ -79,6 +80,15 @@ final readOnboardingStepProvider = Provider<ReadOnboardingStep>(
 
 final createStarterCirclesProvider = Provider<CreateStarterCircles>(
   (ref) => CreateStarterCircles(
+    myAccount: ref.watch(myAccountRepositoryProvider),
+    circles: ref.watch(circleRepositoryProvider),
+    myCircles: ref.watch(myCirclesRepositoryProvider),
+  ),
+);
+
+final syncCirclesProvider = Provider<SyncCircles>(
+  (ref) => SyncCircles(
+    accounts: ref.watch(accountRepositoryProvider),
     myAccount: ref.watch(myAccountRepositoryProvider),
     circles: ref.watch(circleRepositoryProvider),
     myCircles: ref.watch(myCirclesRepositoryProvider),

@@ -2,6 +2,9 @@ import 'package:meta/meta.dart';
 
 import 'package:muon/domain/entities/mode.dart';
 
+/// One of the user's circles, with how many people are in it.
+typedef CircleWithPeople = ({Circle circle, int people});
+
 /// A user-defined group of people. Never called a category or a bucket.
 @immutable
 class Circle {

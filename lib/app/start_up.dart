@@ -13,6 +13,7 @@ import 'package:muon/platform/push/firebase_push.dart';
 Future<void> startUp({
   required SyncHandoff handoff,
   required Future<void> Function() topUpKeyPackages,
+  required Future<void> Function() syncCircles,
 }) async {
   await handoff.attachApp(runSync: () async {});
   await runStartUpStep(
@@ -30,6 +31,7 @@ Future<void> startUp({
       () => startPush(backgroundHandler: firebaseMessagingBackground),
     ),
     runStartUpStep('key packages', topUpKeyPackages),
+    runStartUpStep('circles', syncCircles),
   ]);
 }
 

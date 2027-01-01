@@ -84,6 +84,18 @@ class MuonColours extends ThemeExtension<MuonColours> {
 
   List<Color> get circleColours => [ochre, blue, violet, rose, grey];
 
+  /// The colour a circle saved as [name]. Grey for one this version does not
+  /// know.
+  Color circleColour(String name) {
+    return switch (name) {
+      'ochre' => ochre,
+      'blue' => blue,
+      'violet' => violet,
+      'rose' => rose,
+      _ => grey,
+    };
+  }
+
   Color avatarFill(Color circle) {
     return Color.alphaBlend(
       circle.withValues(alpha: avatarFillMix),

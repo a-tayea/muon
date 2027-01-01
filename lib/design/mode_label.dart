@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'package:muon/design/colours.dart';
+import 'package:muon/design/icons.dart';
+import 'package:muon/design/shapes.dart';
 import 'package:muon/design/strings.dart';
 import 'package:muon/design/text_styles.dart';
 import 'package:muon/domain/entities/mode.dart';
@@ -35,26 +37,7 @@ class ModeLabel extends StatelessWidget {
 
   static const gap = 8.0;
 
-  String get words {
-    switch (mode) {
-      case Mode.available:
-        return Strings.available;
-      case Mode.quiet:
-        return Strings.quiet;
-      case Mode.catchUp:
-        final time = nextAt?.trim() ?? '';
-        if (time.isEmpty) {
-          return Strings.catchUp;
-        }
-        return Strings.catchUpNextAt(time);
-      case Mode.dontDisturb:
-        final time = until?.trim() ?? '';
-        if (time.isEmpty) {
-          return Strings.dontDisturb;
-        }
-        return Strings.dontDisturbUntil(time);
-    }
-  }
+  String get words => _modeWords(mode, until: until, nextAt: nextAt);
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +73,110 @@ class ModeLabel extends StatelessWidget {
         };
       },
     );
+  }
+}
+
+/// A circle's row in a list: its mode ring, its name, and under the name the
+/// mode in words before the number of people.
+class ModeRow extends StatelessWidget {
+  const ModeRow({
+    required this.title,
+    required this.mode,
+    required this.colour,
+    required this.people,
+    this.until,
+    this.nextAt,
+    this.divided = false,
+    this.onTap,
+    super.key,
+  });
+
+  final String title;
+  final Mode mode;
+  final Color colour;
+  final int people;
+
+  /// End time for Don't Disturb. Omitted when the mode has no end.
+  final String? until;
+
+  /// Next release time for Catch-up.
+  final String? nextAt;
+  final bool divided;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colours = MuonColours.of(context);
+    final words = _modeWords(mode, until: until, nextAt: nextAt);
+    // A Container, so the divider takes its own 1, as in the pictures.
+    return Container(
+      decoration: BoxDecoration(
+        border: divided ? Border(top: BorderSide(color: colours.line)) : null,
+      ),
+      child: MergeSemantics(
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: MuonShapes.listRingColumn,
+                    child: Center(
+                      child: _ModeRing(
+                        mode: mode,
+                        colour: colour,
+                        size: MuonShapes.listRingSize,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: MuonTextStyles.choiceTitle(colours)),
+                        const SizedBox(height: 3),
+                        Text(
+                          Strings.modeAndPeople(words, people),
+                          style: MuonTextStyles.choiceDetail(colours),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  MuonChevronIcon(colour: colours.textDim),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+String _modeWords(Mode mode, {String? until, String? nextAt}) {
+  switch (mode) {
+    case Mode.available:
+      return Strings.available;
+    case Mode.quiet:
+      return Strings.quiet;
+    case Mode.catchUp:
+      final time = nextAt?.trim() ?? '';
+      if (time.isEmpty) {
+        return Strings.catchUp;
+      }
+      return Strings.catchUpNextAt(time);
+    case Mode.dontDisturb:
+      final time = until?.trim() ?? '';
+      if (time.isEmpty) {
+        return Strings.dontDisturb;
+      }
+      return Strings.dontDisturbUntil(time);
   }
 }
 

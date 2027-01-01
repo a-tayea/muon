@@ -79,6 +79,10 @@ abstract final class Strings {
   static const mainCircleCanChange = 'You can change this later.';
   static const circlesNotMade = 'Could not make your circles. Try again.';
   static const signOut = 'Sign out';
+  static const circlesIntro =
+      'Each circle has its own profile, rules and quiet hours. Nobody sees '
+      'which circle they are in.';
+  static const newCircle = 'New circle';
 
   static const startUpFailedTitle = "muon can't open your chats";
   static const startUpFailedBody =
@@ -97,6 +101,10 @@ abstract final class Strings {
 
   static String newCodeIn(String time) =>
       'You can ask for a new code in $time';
+
+  /// The line under a circle's name, such as "Quiet, 14 people".
+  static String modeAndPeople(String mode, int people) =>
+      people == 1 ? '$mode, 1 person' : '$mode, $people people';
 
   static String catchUpNextAt(String time) => 'Catch-up, next at $time';
 

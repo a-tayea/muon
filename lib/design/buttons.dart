@@ -53,6 +53,32 @@ class MuonPlainButton extends StatelessWidget {
   }
 }
 
+/// A button with a thin border. Pass the label from [Strings].
+class MuonOutlinedButton extends StatelessWidget {
+  const MuonOutlinedButton({required this.label, this.onPressed, super.key});
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colours = MuonColours.of(context);
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: _style(
+          colours: colours,
+          foreground: colours.accent,
+        ).copyWith(
+          side: WidgetStatePropertyAll(BorderSide(color: colours.line)),
+        ),
+        child: Text(label, textAlign: TextAlign.center),
+      ),
+    );
+  }
+}
+
 /// A small link in the accent colour, such as "Send a new code". Its touch
 /// area is at least 48 by 48. Pass the label from [Strings].
 class MuonTextLink extends StatelessWidget {

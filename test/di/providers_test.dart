@@ -18,6 +18,7 @@ void main() {
       () => container.read(signInGatewayProvider),
       () => container.read(clockProvider),
       () => container.read(accountRepositoryProvider),
+      () => container.read(circleRepositoryProvider),
       () => container.read(myAccountRepositoryProvider),
       () => container.read(deviceTimeZoneProvider),
     ]) {

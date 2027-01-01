@@ -1,0 +1,35 @@
+import 'package:muon/domain/entities/circle.dart';
+
+/// The server's answer to deleting a circle.
+enum DeleteCircleResult {
+  deleted,
+
+  /// A contact or a group is still in the circle.
+  inUse,
+
+  /// Another circle has to be made the main one first.
+  isMain,
+}
+
+/// The server's circle functions. Implemented in `data/remote`.
+///
+/// A circle's name, colour, icon, order and auto-download choices leave the
+/// phone only encrypted. Its photo, mode and main mark are not set by creating
+/// or editing it.
+///
+/// Calls throw [Offline], [NotAllowed] or [Unknown].
+abstract class CircleRepository {
+  /// The first circle of an account becomes its main circle. Creating the same
+  /// circle again changes nothing, so a lost reply can be retried.
+  Future<void> createCircle(String deviceId, Circle circle);
+
+  Future<void> updateCircle(String deviceId, Circle circle);
+
+  /// Saves [circles], which are all of them, in their new order. Each one's
+  /// `sortOrder` is taken from its place in the list.
+  Future<void> reorderCircles(String deviceId, List<Circle> circles);
+
+  Future<DeleteCircleResult> deleteCircle(String deviceId, String circleId);
+
+  Future<void> setMainCircle(String deviceId, String circleId);
+}

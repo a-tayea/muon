@@ -8,7 +8,9 @@ import 'package:muon/data/local/app_database_path.dart';
 import 'package:muon/data/local/open_app_database.dart';
 import 'package:muon/data/remote/start_supabase.dart';
 import 'package:muon/data/remote/supabase_account_repository.dart';
+import 'package:muon/data/remote/supabase_circle_repository.dart';
 import 'package:muon/data/remote/unconfigured_account_repository.dart';
+import 'package:muon/data/remote/unconfigured_circle_repository.dart';
 import 'package:muon/data/remote/unconfigured_sign_in_gateway.dart';
 import 'package:muon/data/repositories/drift_my_account_repository.dart';
 import 'package:muon/di/providers.dart';
@@ -20,6 +22,7 @@ import 'package:muon/platform/clock/system_clock.dart';
 import 'package:muon/platform/google_sign_in/native_google_identity.dart';
 import 'package:muon/platform/secure_storage/keystore_wrapped_database_key_store.dart';
 import 'package:muon/platform/time_zone/channel_device_time_zone.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Kept so the encrypted connection stays open for the life of the isolate.
 AppDatabase? wiredAppDatabase;
@@ -81,15 +84,19 @@ Future<List<Override>> wiring() async {
       googleIdentity: googleIdentity,
     );
     await gateway.start();
-    final accounts = SupabaseAccountRepository(
-      () => startSupabase(
+    Future<SupabaseClient> connect() {
+      return startSupabase(
         url: settings.supabaseUrl,
         publishableKey: settings.supabaseAnonKey,
-      ),
-    );
+      );
+    }
+
+    final accounts = SupabaseAccountRepository(connect);
+    final circles = SupabaseCircleRepository(connect, myAccount: myAccount);
     return [
       myAccountRepositoryProvider.overrideWithValue(myAccount),
       accountRepositoryProvider.overrideWithValue(accounts),
+      circleRepositoryProvider.overrideWithValue(circles),
       wrappedDatabaseKeyStoreProvider.overrideWithValue(keyStore),
       handoffClockProvider.overrideWithValue(clock),
       handoffNameServerProvider.overrideWithValue(nameServer),
@@ -107,6 +114,9 @@ Future<List<Override>> wiring() async {
     myAccountRepositoryProvider.overrideWithValue(myAccount),
     accountRepositoryProvider.overrideWithValue(
       const UnconfiguredAccountRepository(),
+    ),
+    circleRepositoryProvider.overrideWithValue(
+      const UnconfiguredCircleRepository(),
     ),
     wrappedDatabaseKeyStoreProvider.overrideWithValue(keyStore),
     handoffClockProvider.overrideWithValue(clock),

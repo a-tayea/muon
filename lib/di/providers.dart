@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:muon/domain/interfaces/account_repository.dart';
+import 'package:muon/domain/interfaces/circle_repository.dart';
 import 'package:muon/domain/interfaces/clock.dart';
 import 'package:muon/domain/interfaces/device_time_zone.dart';
 import 'package:muon/domain/interfaces/google_identity.dart';
@@ -47,6 +48,10 @@ final accountRepositoryProvider = Provider<AccountRepository>(
 );
 
 final myAccountRepositoryProvider = Provider<MyAccountRepository>(
+  (ref) => _notWired(),
+);
+
+final circleRepositoryProvider = Provider<CircleRepository>(
   (ref) => _notWired(),
 );
 

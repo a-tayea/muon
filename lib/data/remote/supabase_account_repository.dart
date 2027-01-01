@@ -1,7 +1,6 @@
-import 'dart:async';
-import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:muon/data/remote/server_call.dart';
 import 'package:muon/domain/entities/key_packages.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/account_repository.dart';
@@ -46,18 +45,18 @@ class SupabaseAccountRepository implements AccountRepository {
         'p_username': username,
         'p_display_name': displayName,
         'p_time_zone': timeZone,
-        'p_identity_key': _bytea(identityPublicKey),
+        'p_identity_key': bytea(identityPublicKey),
         'p_device_id': deviceId,
         'p_app_version': appVersion,
         'p_phone': phone,
       });
       return CreateAccountResult.created;
     } on PostgrestException catch (error) {
-      return switch (_refusal(error)) {
+      return switch (refusalOf(error)) {
         'username_taken' => CreateAccountResult.usernameTaken,
         'invalid_username' => CreateAccountResult.usernameInvalid,
         'account_exists' => CreateAccountResult.accountExists,
-        _ => throw _failure(error),
+        _ => throw failureOf(error),
       };
     }
   }
@@ -70,10 +69,10 @@ class SupabaseAccountRepository implements AccountRepository {
     } on PostgrestException catch (error) {
       // The server checks the phone first, so this one is active and only the
       // account is not. [NotAllowed] would say it is some other phone's.
-      if (_refusal(error) == 'account_not_active') {
+      if (refusalOf(error) == 'account_not_active') {
         throw const Unknown();
       }
-      throw _failure(error);
+      throw failureOf(error);
     }
     if (reply case {
       'single_use': final int singleUse,
@@ -96,58 +95,15 @@ class SupabaseAccountRepository implements AccountRepository {
     try {
       await _call('publish_key_packages', {
         'p_device_id': deviceId,
-        'p_packages': [for (final one in packages.singleUse) _bytea(one)],
-        'p_last_resort': lastResort == null ? null : _bytea(lastResort),
+        'p_packages': [for (final one in packages.singleUse) bytea(one)],
+        'p_last_resort': lastResort == null ? null : bytea(lastResort),
       });
     } on PostgrestException catch (error) {
-      throw _failure(error);
+      throw failureOf(error);
     }
   }
 
-  /// Runs one server function. Refusals stay [PostgrestException]; everything
-  /// else becomes a failure without the original text.
-  Future<Object?> _call(String function, Map<String, Object?> params) async {
-    try {
-      return await _run(function, params).timeout(timeLimit);
-    } on PostgrestException {
-      rethrow;
-    } on IOException {
-      throw const Offline();
-    } on TimeoutException {
-      throw const Offline();
-    } on AuthRetryableFetchException {
-      throw const Offline();
-    } catch (_) {
-      throw const Unknown();
-    }
+  Future<Object?> _call(String function, Map<String, Object?> params) {
+    return callServer(_connect, function, params, timeLimit: timeLimit);
   }
-
-  Future<Object?> _run(String function, Map<String, Object?> params) async {
-    final client = await _connect();
-    return await client.rpc<Object?>(function, params: params);
-  }
-
-  String? _refusal(PostgrestException error) {
-    return error.code == 'P0001' ? error.message : null;
-  }
-
-  Failure _failure(PostgrestException error) {
-    switch (_refusal(error)) {
-      case 'not_signed_in':
-      case 'device_not_active':
-      case 'account_not_active':
-        return const NotAllowed();
-      case 'rate_limited':
-        final retryAt = DateTime.tryParse('${error.details}');
-        return retryAt == null ? const Unknown() : RateLimited(retryAt.toUtc());
-      default:
-        return const Unknown();
-    }
-  }
-}
-
-/// How the Data API reads binary data.
-String _bytea(List<int> bytes) {
-  final hex = bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
-  return '\\x$hex';
 }

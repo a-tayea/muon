@@ -12,8 +12,9 @@ import 'package:muon/design/text_styles.dart';
 /// not mode rings and not the user's circles, and a screen reader skips all of
 /// it. It stands still until M9-13.
 ///
-/// It is drawn at the size in the pictures, and shrinks when there is less
-/// room. The largest ring is wider than the screen.
+/// It is drawn at the size in the pictures, then scaled with the width it is
+/// given, so the screen looks like them on any phone. With little height it
+/// shrinks to fit. The largest ring is wider than the picture.
 class MuonWelcomePicture extends StatelessWidget {
   const MuonWelcomePicture({super.key});
 
@@ -51,7 +52,7 @@ class MuonWelcomePicture extends StatelessWidget {
       // The names are part of the drawing, so large text does not grow them.
       child: MediaQuery.withNoTextScaling(
         child: FittedBox(
-          fit: BoxFit.scaleDown,
+          fit: BoxFit.contain,
           alignment: Alignment.topCenter,
           child: SizedBox.fromSize(
             size: size,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:muon/design/avatar.dart';
 import 'package:muon/design/error_line.dart';
 import 'package:muon/design/sign_in_choice.dart';
 import 'package:muon/design/strings.dart';
@@ -108,11 +109,25 @@ void main() {
     );
   });
 
-  void screenSize(WidgetTester tester, Size size) {
+  void screenSize(WidgetTester tester, Size size, {double statusBar = 0}) {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
+    tester.view.padding = FakeViewPadding(top: statusBar);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPadding);
+  }
+
+  Rect logoRect(WidgetTester tester) {
+    return tester.getRect(find.byKey(MuonWelcomePicture.logoKey));
+  }
+
+  /// The rings end with the name of the largest, above "muon".
+  void expectRingsAboveWords(WidgetTester tester) {
+    expect(
+      tester.getRect(find.text(Strings.work)).bottom,
+      lessThanOrEqualTo(tester.getRect(find.text(Strings.appName)).top),
+    );
   }
 
   void expectOnScreen(WidgetTester tester, Size size) {
@@ -146,6 +161,79 @@ void main() {
     );
     expectOnScreen(tester, const Size(366, 758));
   });
+
+  // The pictures are 366 wide. The rings grow and shrink with the width, so
+  // every phone looks like them.
+  for (final size in [
+    const Size(360, 800),
+    const Size(366, 792),
+    const Size(412, 915),
+    const Size(523, 1047),
+  ]) {
+    testWidgets('the rings scale with the width at $size', (tester) async {
+      screenSize(tester, size, statusBar: 34);
+      await pumpMuonApp(tester);
+
+      final scale = size.width / 366;
+      // The centre of the rings, 252 below the status bar in the pictures.
+      final centre = Offset(size.width / 2, 34 + 252 * scale);
+      final logo = logoRect(tester);
+      expect(logo.center, offsetMoreOrLessEquals(centre, epsilon: 0.01));
+      expect(logo.width, moreOrLessEquals(80 * scale, epsilon: 0.01));
+      // Each name is on the bottom of its ring.
+      for (final (name, radius) in [
+        (Strings.family, 88),
+        (Strings.friends, 146),
+        (Strings.work, 204),
+      ]) {
+        expect(
+          tester.getCenter(find.text(name)).dy,
+          moreOrLessEquals(centre.dy + radius * scale, epsilon: 0.01),
+          reason: name,
+        );
+      }
+      expect(
+        tester.getRect(find.widgetWithText(MuonAvatar, 'S')).width,
+        moreOrLessEquals(46 * scale, epsilon: 0.01),
+      );
+      expectRingsAboveWords(tester);
+      expectOnScreen(tester, size);
+    });
+  }
+
+  testWidgets('the words and buttons are where the pictures have them', (
+    tester,
+  ) async {
+    screenSize(tester, const Size(366, 792), statusBar: 34);
+    await pumpMuonApp(tester);
+
+    // Measured on screens/welcome-light.png, which is drawn at 1.5 times.
+    expect(
+      tester.getCenter(find.text(Strings.appName)).dy,
+      moreOrLessEquals(569, epsilon: 1.5),
+    );
+    expect(
+      tester.getCenter(find.text(Strings.welcomeTagline)).dy,
+      moreOrLessEquals(611, epsilon: 1.5),
+    );
+  });
+
+  for (final (size, textScale) in [
+    (const Size(523, 800), 1.0),
+    (const Size(366, 792), 2.0),
+  ]) {
+    testWidgets('little height at $size, text $textScale, shrinks the rings', (
+      tester,
+    ) async {
+      screenSize(tester, size, statusBar: 34);
+      await pumpMuonApp(tester, textScale: textScale);
+
+      expect(tester.takeException(), isNull);
+      expect(logoRect(tester).width, lessThan(80 * size.width / 366));
+      expectRingsAboveWords(tester);
+      expectOnScreen(tester, size);
+    });
+  }
 
   for (final (size, scale) in [
     (const Size(360, 560), 1.0),

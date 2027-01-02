@@ -10,6 +10,7 @@ abstract final class RoutePaths {
 
   /// Under the starter circles, so back returns to them.
   static const mainCircle = '$starterCircles/main';
+  static const notSupported = '/not-supported';
   static const home = '/home';
   static const circles = '/circles';
 

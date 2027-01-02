@@ -25,6 +25,9 @@ abstract class MyAccountRepository {
   /// Throws [Unknown] when that account is not here.
   Future<void> confirm(String deviceId);
 
+  /// Marks an active phone of [accountId] as signed out. Deletes nothing.
+  Future<void> markSignedOut(String accountId);
+
   /// Removes an unconfirmed account. A confirmed one is never removed.
   Future<void> discardUnconfirmed();
 }

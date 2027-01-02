@@ -3,6 +3,18 @@ import 'dart:typed_data';
 import 'package:muon/domain/entities/key_packages.dart';
 import 'package:muon/domain/entities/my_profile.dart';
 
+/// How the server sees this phone, for the signed-in user.
+enum PhoneStanding {
+  /// The user has no account yet.
+  noAccount,
+
+  /// This is the account's active phone.
+  active,
+
+  /// The account exists, and this is not its active phone.
+  notActive,
+}
+
 /// The server's answer to creating an account.
 enum CreateAccountResult {
   created,
@@ -49,6 +61,9 @@ abstract class AccountRepository {
 
   /// The email address of the signed-in user, or null.
   Future<String?> signedInEmail();
+
+  /// Changes nothing. [deviceId] is null when this phone has none.
+  Future<PhoneStanding> phoneStanding(String? deviceId);
 
   Future<MyProfile> myProfile(String deviceId);
 

@@ -141,6 +141,20 @@ class DriftMyAccountRepository implements MyAccountRepository {
   }
 
   @override
+  Future<void> markSignedOut(String accountId) async {
+    await (_database.update(_database.myAccount)..where(
+          (row) =>
+              row.accountId.equals(accountId) &
+              row.phoneState.equals(_phoneStates[PhoneState.active]!),
+        ))
+        .write(
+          MyAccountCompanion(
+            phoneState: Value(_phoneStates[PhoneState.signedOut]!),
+          ),
+        );
+  }
+
+  @override
   Future<void> discardUnconfirmed() async {
     await (_database.delete(_database.myAccount)..where(_isUnconfirmed)).go();
   }

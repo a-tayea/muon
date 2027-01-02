@@ -90,6 +90,26 @@ void main() {
     expect(await repository.signedInAccountId(), userId);
   });
 
+  test('the phone asks how it stands', () async {
+    for (final (answer, standing) in [
+      ('no_account', PhoneStanding.noAccount),
+      ('active', PhoneStanding.active),
+      ('not_active', PhoneStanding.notActive),
+    ]) {
+      reply = answer;
+
+      expect(await repository.phoneStanding('device'), standing);
+    }
+    expect(requests.last.path, '/rest/v1/rpc/phone_status');
+    expect(requests.last.body, {'p_device_id': 'device'});
+
+    reply = 'something else';
+    await expectLater(
+      repository.phoneStanding(null),
+      throwsA(const Unknown()),
+    );
+  });
+
   test('creating an account sends the public key as bytes', () async {
     reply = userId;
 

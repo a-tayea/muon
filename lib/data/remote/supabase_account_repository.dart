@@ -12,11 +12,15 @@ class SupabaseAccountRepository implements AccountRepository {
   SupabaseAccountRepository(
     this._connect, {
     this.timeLimit = const Duration(seconds: 30),
+    this.standingTimeLimit = const Duration(seconds: 10),
   });
 
   /// How long one request may take. Without a limit, one that never returns
   /// would hold up every later attempt to create the account.
   final Duration timeLimit;
+
+  /// Shorter, because the next screen waits for the answer.
+  final Duration standingTimeLimit;
 
   /// Starts Supabase on first use, so the app also opens offline.
   final Future<SupabaseClient> Function() _connect;
@@ -39,6 +43,27 @@ class SupabaseAccountRepository implements AccountRepository {
     } catch (_) {
       throw const Unknown();
     }
+  }
+
+  @override
+  Future<PhoneStanding> phoneStanding(String? deviceId) async {
+    final Object? reply;
+    try {
+      reply = await callServer(
+        _connect,
+        'phone_status',
+        {'p_device_id': deviceId},
+        timeLimit: standingTimeLimit,
+      );
+    } on PostgrestException catch (error) {
+      throw failureOf(error);
+    }
+    return switch (reply) {
+      'no_account' => PhoneStanding.noAccount,
+      'active' => PhoneStanding.active,
+      'not_active' => PhoneStanding.notActive,
+      _ => throw const Unknown(),
+    };
   }
 
   @override

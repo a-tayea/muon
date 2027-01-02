@@ -13,7 +13,9 @@ void main() {
   late HttpServer server;
   late GoTrueClient client;
   late SupabaseAuthRepository repository;
-  late List<({String path, Map<String, dynamic> body})> requests;
+  late List<
+    ({String path, Map<String, String> query, Map<String, dynamic> body})
+  > requests;
   late int status;
   late Map<String, Object?> reply;
 
@@ -26,7 +28,10 @@ void main() {
       final body = await utf8.decodeStream(request);
       requests.add((
         path: request.uri.path,
-        body: jsonDecode(body) as Map<String, dynamic>,
+        query: request.uri.queryParameters,
+        body: body.isEmpty
+            ? <String, dynamic>{}
+            : jsonDecode(body) as Map<String, dynamic>,
       ));
       request.response
         ..statusCode = status
@@ -153,6 +158,77 @@ void main() {
     fail(500, 'unexpected_failure', 'Error sending magic link email');
 
     await expectLater(send(), throwsA(const Unknown()));
+  });
+
+  Future<void> signIn() {
+    reply = {
+      'access_token': _token(DateTime.now()),
+      'token_type': 'bearer',
+      'expires_in': 3600,
+      'refresh_token': 'refresh',
+      'user': {
+        'id': 'test',
+        'aud': 'authenticated',
+        'app_metadata': <String, Object?>{},
+        'user_metadata': <String, Object?>{},
+        'created_at': '2027-01-01T12:00:00Z',
+      },
+    };
+    return verify();
+  }
+
+  test('signing out ends this phone\'s session only', () async {
+    await signIn();
+    status = 204;
+    reply = {};
+
+    await repository.signOut();
+
+    expect(repository.isSignedIn, isFalse);
+    expect(requests.last.path, '/logout');
+    expect(requests.last.query, {'scope': 'local'});
+  });
+
+  test('signing out without a connection still signs out', () async {
+    await signIn();
+    await server.close(force: true);
+
+    await repository.signOut();
+
+    expect(repository.isSignedIn, isFalse);
+  });
+
+  test('a session the server no longer accepts signs out', () async {
+    await signIn();
+    final changes = <bool>[];
+    final subscription = repository.signedInChanges.listen(changes.add);
+    fail(400, 'refresh_token_not_found', 'Invalid Refresh Token');
+
+    await expectLater(client.refreshSession(), throwsA(isA<AuthException>()));
+    await pumpEventQueue();
+
+    expect(repository.isSignedIn, isFalse);
+    expect(changes.last, isFalse);
+    await subscription.cancel();
+  });
+
+  test('an expired session without a connection stays signed in', () async {
+    await signIn();
+    final errors = <Object>[];
+    final changes = <bool>[];
+    final subscription = repository.signedInChanges.listen(
+      changes.add,
+      onError: errors.add,
+    );
+    await server.close(force: true);
+
+    await expectLater(client.refreshSession(), throwsA(isA<AuthException>()));
+    await pumpEventQueue();
+
+    expect(repository.isSignedIn, isTrue);
+    expect(changes, isNot(contains(false)));
+    expect(errors, isEmpty);
+    await subscription.cancel();
   });
 
   test('no connection is offline', () async {

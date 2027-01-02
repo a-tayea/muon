@@ -17,6 +17,7 @@ import 'package:muon/features/home/home_screen.dart';
 import 'package:muon/features/onboarding/email_code_screen.dart';
 import 'package:muon/features/onboarding/email_screen.dart';
 import 'package:muon/features/onboarding/main_circle_screen.dart';
+import 'package:muon/features/onboarding/not_supported_screen.dart';
 import 'package:muon/features/onboarding/starter_circles_screen.dart';
 import 'package:muon/features/onboarding/username_screen.dart';
 import 'package:muon/features/onboarding/welcome_screen.dart';
@@ -88,6 +89,10 @@ class MuonRouter {
         GoRoute(
           path: RoutePaths.username,
           builder: (context, state) => const UsernameScreen(),
+        ),
+        GoRoute(
+          path: RoutePaths.notSupported,
+          builder: (context, state) => const NotSupportedScreen(),
         ),
         GoRoute(
           path: RoutePaths.starterCircles,
@@ -210,6 +215,7 @@ Future<String?> _onboardingRedirect(
     OnboardingStep.username => RoutePaths.username,
     OnboardingStep.circles => RoutePaths.starterCircles,
     OnboardingStep.done => RoutePaths.home,
+    OnboardingStep.unsupported => RoutePaths.notSupported,
   };
   final there = location == target || location.startsWith('$target/');
   return there ? null : target;

@@ -76,6 +76,23 @@ class FakeAccountRepository implements AccountRepository {
   @override
   Future<String?> signedInAccountId() async => signedIn;
 
+  /// Thrown when the phone asks how it stands.
+  Failure? statusFailure;
+
+  @override
+  Future<PhoneStanding> phoneStanding(String? deviceId) async {
+    final failure = statusFailure;
+    if (failure != null) {
+      throw failure;
+    }
+    if (activeDeviceId == null) {
+      return PhoneStanding.noAccount;
+    }
+    return deviceId == activeDeviceId
+        ? PhoneStanding.active
+        : PhoneStanding.notActive;
+  }
+
   String? email = 'ahmed@example.com';
 
   /// What the server holds of the signed-in user, once it has an account.
@@ -360,6 +377,22 @@ class FakeMyAccountRepository implements MyAccountRepository {
       theme: old.theme,
       assistantEnabled: old.assistantEnabled,
       phoneState: PhoneState.active,
+    );
+  }
+
+  @override
+  Future<void> markSignedOut(String accountId) async {
+    final old = account;
+    if (old == null ||
+        old.accountId != accountId ||
+        old.phoneState != PhoneState.active) {
+      return;
+    }
+    account = testAccount(
+      id: old.accountId,
+      phoneState: PhoneState.signedOut,
+      username: old.username,
+      displayName: old.displayName,
     );
   }
 

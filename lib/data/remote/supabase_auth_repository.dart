@@ -15,7 +15,11 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Stream<bool> get signedInChanges {
-    return _client.onAuthStateChange.map((state) => state.session != null);
+    // A refresh that could not reach the server arrives as an error. The
+    // session is kept, so nothing changed.
+    return _client.onAuthStateChange
+        .handleError((Object _) {})
+        .map((state) => state.session != null);
   }
 
   @override
@@ -70,9 +74,14 @@ class SupabaseAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() async {
     try {
-      await _client.signOut();
+      // This phone's session only. Others stay signed in.
+      await _client.signOut(scope: SignOutScope.local);
     } catch (_) {
-      throw const Unknown();
+      // The session is removed before the server is told, so without a
+      // connection this phone is signed out all the same.
+      if (_client.currentSession != null) {
+        throw const Unknown();
+      }
     }
   }
 

@@ -303,8 +303,10 @@ void main() {
   }
 
   testWidgets('an account that is on another phone is said so', (tester) async {
-    phone.server.activeDeviceId = 'the-first-phone';
     await open(tester);
+    // Made on another phone after this screen opened. One that is there
+    // before shows the "Not supported yet" screen instead.
+    phone.server.activeDeviceId = 'the-first-phone';
     await fill(tester);
 
     await continueOn(tester);

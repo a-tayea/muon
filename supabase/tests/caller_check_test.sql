@@ -6,14 +6,15 @@ select plan(34);
 
 -- Short allowlist of public functions that may skip the caller check.
 -- M2-01 wrappers check a signed-in user before an account or active phone
--- exists. Section 10.7 sign-in functions will be added here when they exist.
+-- exists. M2-13's phone_status asks before this phone is known to be active.
+-- Section 10.7 sign-in functions will be added here when they exist.
 create function tests.caller_check_allowlist()
 returns text[]
 language sql
 immutable
 set search_path = ''
 as $$
-  select array['check_username', 'create_account']::text[];
+  select array['check_username', 'create_account', 'phone_status']::text[];
 $$;
 
 create function tests.strip_sql_noise(src text)

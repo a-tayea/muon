@@ -160,4 +160,27 @@ void main() {
 
     expect(await repository.read(), account());
   });
+
+  test('marking signed out keeps the account and its keys', () async {
+    await repository.saveUnconfirmed(account(), keys('a'));
+    await repository.confirm('device-first');
+
+    await repository.markSignedOut('first');
+
+    final read = (await repository.read())!;
+    expect(read.phoneState, PhoneState.signedOut);
+    expect(read.username, 'ahmed');
+    expect(await repository.readKeys(), keys('a'));
+  });
+
+  test('only this account, once confirmed, is marked signed out', () async {
+    await repository.saveUnconfirmed(account(), keys('a'));
+
+    await repository.markSignedOut('first');
+    expect((await repository.read())!.phoneState, PhoneState.waiting);
+
+    await repository.confirm('device-first');
+    await repository.markSignedOut('someone-else');
+    expect((await repository.read())!.phoneState, PhoneState.active);
+  });
 }

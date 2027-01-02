@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:muon/design/card.dart';
 import 'package:muon/design/colours.dart';
+import 'package:muon/design/row.dart';
 import 'package:muon/design/setting_row.dart';
 import 'package:muon/design/spacing.dart';
 import 'package:muon/design/strings.dart';
@@ -133,12 +134,28 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ),
                     note(Strings.facesInCircles),
                   ],
+                  const SizedBox(height: 16),
+                  MuonCard(
+                    child: MuonRow(
+                      title: Strings.signOut,
+                      onTap: () => unawaited(_signOut()),
+                    ),
+                  ),
                 ],
               ),
             ),
         ],
       ),
     );
+  }
+
+  /// Nothing on the phone is deleted. The router leaves for Welcome.
+  Future<void> _signOut() async {
+    try {
+      await ref.read(signInGatewayProvider).signOut();
+    } catch (_) {
+      // Never log the error. The row stays, to try again.
+    }
   }
 
   /// Saved like any other change to a circle. On a failure the switch stays

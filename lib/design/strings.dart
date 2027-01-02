@@ -79,6 +79,10 @@ abstract final class Strings {
   static const mainCircleCanChange = 'You can change this later.';
   static const circlesNotMade = 'Could not make your circles. Try again.';
   static const signOut = 'Sign out';
+  static const notSupportedTitle = 'Not supported yet';
+  static const notSupportedBody =
+      'Your account is on another phone. Moving it to this one is not '
+      'supported yet. Nothing changes on your other phone.';
   static const circlesIntro =
       'Each circle has its own profile, rules and quiet hours. Nobody sees '
       'which circle they are in.';

@@ -16,6 +16,11 @@ class UnconfiguredAccountRepository implements AccountRepository {
   Future<String?> signedInEmail() async => null;
 
   @override
+  Future<PhoneStanding> phoneStanding(String? deviceId) async {
+    throw const Unknown();
+  }
+
+  @override
   Future<MyProfile> myProfile(String deviceId) async {
     throw const Unknown();
   }

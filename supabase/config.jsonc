@@ -144,8 +144,10 @@
     // },
 
     // Allow connections via S3 compatible clients
+    // Keep this off, here and on the hosted project. Its bulk delete tells a
+    // signed-in user whether a photo they may not see is there.
     "s3_protocol": {
-      "enabled": true
+      "enabled": false
     },
 
     // Image transformation API is available to Supabase Pro plan.

@@ -47,3 +47,13 @@ Email sign-in needs these settings in the hosted Supabase project, under Authent
 | "Confirm signup" and "Magic Link" email templates | The text of `supabase/templates/sign_in_code.html`. It shows `{{ .Token }}` and has no link |
 
 Local Supabase takes the same template from `supabase/config.jsonc` and catches the emails at `http://127.0.0.1:54324`.
+
+## Photos
+
+Before release, the hosted Supabase project needs this, under Storage:
+
+| Setting | Value |
+|---|---|
+| S3 protocol connection | Off. With it on, bulk delete tells a signed-in user whether a photo they may no longer see is still there, for example after being blocked |
+
+Check too that the migration could create the `objects_refuse_single_delete` trigger on `storage.objects`.

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:muon/domain/entities/circle.dart';
 import 'package:muon/domain/failures.dart';
@@ -80,6 +81,45 @@ class FakeCircleRepository implements CircleRepository {
   @override
   Future<void> reorderCircles(String deviceId, List<Circle> circles) async {
     await _call('reorder');
+  }
+
+  /// The uploaded photos that are still stored, by name.
+  final Map<String, Uint8List> photos = {};
+
+  /// The photo name on each circle, by the circle's ID.
+  final Map<String, String> photoOf = {};
+
+  int _names = 0;
+
+  @override
+  Future<String> newPhotoName(String deviceId) async {
+    await _call('new name');
+    return 'photo-${++_names}.jpg';
+  }
+
+  @override
+  Future<void> uploadPhoto(String name, Uint8List jpeg) async {
+    await _call('upload');
+    photos[name] = jpeg;
+  }
+
+  @override
+  Future<void> setPhoto(String deviceId, String circleId, String name) async {
+    await _call('photo ${saved[circleId]?.name}');
+    if (!saved.containsKey(circleId) || !photos.containsKey(name)) {
+      throw const Unknown();
+    }
+    photoOf[circleId] = name;
+  }
+
+  @override
+  Future<void> removeUnusedPhotos(String deviceId) async {
+    await _call('remove unused');
+    final used = {
+      for (final entry in photoOf.entries)
+        if (saved.containsKey(entry.key)) entry.value,
+    };
+    photos.removeWhere((name, _) => !used.contains(name));
   }
 }
 

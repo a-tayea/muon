@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:muon/data/crypto/circle_data_cipher.dart';
@@ -86,6 +88,80 @@ class SupabaseCircleRepository implements CircleRepository {
       'p_device_id': deviceId,
       'p_circle_id': circleId,
     });
+  }
+
+  @override
+  Future<String> newPhotoName(String deviceId) async {
+    final Object? name;
+    try {
+      name = await _call('new_circle_photo', {'p_device_id': deviceId});
+    } on PostgrestException catch (error) {
+      throw failureOf(error);
+    }
+    if (name is! String) {
+      throw const Unknown();
+    }
+    return name;
+  }
+
+  @override
+  Future<void> uploadPhoto(String name, Uint8List jpeg) {
+    return _store((photos) {
+      return photos.uploadBinary(
+        name,
+        jpeg,
+        fileOptions: const FileOptions(contentType: 'image/jpeg'),
+      );
+    });
+  }
+
+  @override
+  Future<void> setPhoto(String deviceId, String circleId, String name) {
+    return _run('set_circle_photo', {
+      'p_device_id': deviceId,
+      'p_circle_id': circleId,
+      'p_photo_path': name,
+    });
+  }
+
+  @override
+  Future<void> removeUnusedPhotos(String deviceId) async {
+    final Object? unused;
+    try {
+      unused = await _call('unused_circle_photos', {'p_device_id': deviceId});
+    } on PostgrestException catch (error) {
+      throw failureOf(error);
+    }
+    if (unused is! List) {
+      throw const Unknown();
+    }
+    final names = [...unused.whereType<String>()];
+    if (names.isNotEmpty) {
+      await _store((photos) => photos.remove(names));
+    }
+  }
+
+  /// One request to the private bucket that holds the photos.
+  Future<void> _store(
+    Future<Object?> Function(StorageFileApi photos) request,
+  ) async {
+    Future<Object?> run() async {
+      final client = await _connect();
+      return request(client.storage.from('avatars'));
+    }
+
+    try {
+      await run().timeout(timeLimit);
+    } on IOException {
+      throw const Offline();
+    } on TimeoutException {
+      throw const Offline();
+    } on AuthRetryableFetchException {
+      throw const Offline();
+    } catch (_) {
+      // Never keep the original text. It can name a path.
+      throw const Unknown();
+    }
   }
 
   Future<void> _save(String function, String deviceId, Circle circle) async {

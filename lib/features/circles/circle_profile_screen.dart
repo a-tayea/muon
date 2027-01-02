@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -9,6 +10,7 @@ import 'package:muon/design/avatar.dart';
 import 'package:muon/design/buttons.dart';
 import 'package:muon/design/card.dart';
 import 'package:muon/design/colours.dart';
+import 'package:muon/design/error_line.dart';
 import 'package:muon/design/setting_row.dart';
 import 'package:muon/design/shapes.dart';
 import 'package:muon/design/spacing.dart';
@@ -21,6 +23,8 @@ import 'package:muon/di/route_paths.dart';
 import 'package:muon/domain/entities/circle.dart';
 import 'package:muon/domain/rules/circle_bio.dart';
 import 'package:muon/domain/use_cases/change_circle.dart';
+import 'package:muon/features/circles/photo_crop_screen.dart';
+import 'package:muon/features/circles/state/circle_photo_state.dart';
 import 'package:muon/features/circles/state/circles_state.dart';
 
 /// The face people in one circle see: its bio, and what else they may know.
@@ -36,6 +40,23 @@ class CircleProfileScreen extends ConsumerWidget {
     final circle = ref.watch(circleProvider(circleId))?.circle;
     final name = ref.watch(myDisplayNameProvider).value?.trim() ?? '';
     void back() => context.go(RoutePaths.circle(circleId));
+    final photo = ref.watch(circlePhotoProvider(circleId));
+    final file = circle?.photoLocalPath;
+
+    Future<void> changePhoto() async {
+      final saver = ref.read(circlePhotoProvider(circleId).notifier);
+      final navigator = Navigator.of(context);
+      final picked = await saver.pick();
+      if (picked == null || !context.mounted) {
+        return;
+      }
+      final png = await navigator.push<Uint8List>(
+        MaterialPageRoute(builder: (_) => PhotoCropScreen(picture: picked)),
+      );
+      if (png != null && context.mounted) {
+        await ref.read(circlePhotoProvider(circleId).notifier).save(png);
+      }
+    }
 
     Widget switchRow(
       String title,
@@ -75,10 +96,19 @@ class CircleProfileScreen extends ConsumerWidget {
                       initials: name.characters.take(1).toString(),
                       size: MuonShapes.profileAvatarSize,
                       initialSize: MuonTextStyles.profileInitialSize,
+                      photo: file == null ? null : FileImage(File(file)),
                     ),
                   ),
-                  // Photos come with M2-10.
-                  const Center(child: MuonTextLink(label: Strings.changePhoto)),
+                  Center(
+                    child: MuonTextLink(
+                      label: photo.saving
+                          ? Strings.savingPhoto
+                          : Strings.changePhoto,
+                      onPressed: photo.saving ? null : changePhoto,
+                    ),
+                  ),
+                  if (photo.error case final error?)
+                    Center(child: MuonErrorLine(error)),
                   const SizedBox(height: 8),
                   _BioField(
                     key: ValueKey(circleId),

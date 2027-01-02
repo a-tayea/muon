@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:muon/domain/entities/circle.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/circle_repository.dart';
@@ -32,6 +34,26 @@ class UnconfiguredCircleRepository implements CircleRepository {
 
   @override
   Future<void> setMainCircle(String deviceId, String circleId) async {
+    throw const Unknown();
+  }
+
+  @override
+  Future<String> newPhotoName(String deviceId) async {
+    throw const Unknown();
+  }
+
+  @override
+  Future<void> uploadPhoto(String name, Uint8List jpeg) async {
+    throw const Unknown();
+  }
+
+  @override
+  Future<void> setPhoto(String deviceId, String circleId, String name) async {
+    throw const Unknown();
+  }
+
+  @override
+  Future<void> removeUnusedPhotos(String deviceId) async {
     throw const Unknown();
   }
 }

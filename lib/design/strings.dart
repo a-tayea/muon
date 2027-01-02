@@ -132,6 +132,12 @@ abstract final class Strings {
   static const nobodyHere = 'Nobody here yet';
   static const addSomeone = 'Add someone';
   static const changePhoto = 'Change photo';
+  static const savingPhoto = 'Saving photo';
+  static const cropPhoto = 'Crop photo';
+  static const cropHint = 'Move and zoom to choose what shows';
+  static const usePhoto = 'Use photo';
+  static const photoNotOpened = 'Could not open that picture. Try another.';
+  static const photoNotChanged = 'Could not change the photo. Try again.';
   static const bio = 'Bio';
   static const phoneNumber = 'Phone number';
   static const lastSeen = 'Last seen';

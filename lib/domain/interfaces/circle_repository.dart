@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:muon/domain/entities/circle.dart';
 
 /// The server's answer to deleting a circle.
@@ -38,4 +40,17 @@ abstract class CircleRepository {
   });
 
   Future<void> setMainCircle(String deviceId, String circleId);
+
+  /// A name for one upload. The server refuses any other, so that trying a
+  /// name cannot tell whether someone's photo is there.
+  Future<String> newPhotoName(String deviceId);
+
+  /// Uploads a photo under a name from [newPhotoName].
+  Future<void> uploadPhoto(String name, Uint8List jpeg);
+
+  /// Shows an uploaded photo on a circle.
+  Future<void> setPhoto(String deviceId, String circleId, String name);
+
+  /// Removes the account's uploaded photos that no circle shows.
+  Future<void> removeUnusedPhotos(String deviceId);
 }

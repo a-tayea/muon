@@ -40,7 +40,8 @@ void main() {
       request.response
         ..statusCode = status
         ..headers.contentType = ContentType.json
-        ..write(jsonEncode(reply));
+        // Storage answers a removal with the list of what it removed.
+        ..write(jsonEncode(request.method == 'DELETE' ? <Object>[] : reply));
       await request.response.close();
     });
     client = SupabaseClient(
@@ -285,5 +286,67 @@ void main() {
       repository.createCircle('device', circle()),
       throwsA(const Offline()),
     );
+  });
+
+  group('photos', () {
+    test('are uploaded to the private avatars bucket', () async {
+      reply = {'Key': 'avatars/a.jpg'};
+
+      await repository.uploadPhoto('a.jpg', Uint8List.fromList([9]));
+
+      expect(requests.single.path, '/storage/v1/object/avatars/a.jpg');
+    });
+
+    test('get their name from the server', () async {
+      reply = 'b.jpg';
+
+      expect(await repository.newPhotoName('device-1'), 'b.jpg');
+
+      expect(requests.single.path, '/rest/v1/rpc/new_circle_photo');
+      expect(jsonDecode(requests.single.text), {'p_device_id': 'device-1'});
+    });
+
+    test('are set on a circle', () async {
+      await repository.setPhoto('device-1', circleId, 'a.jpg');
+
+      expect(requests.single.path, '/rest/v1/rpc/set_circle_photo');
+      expect(jsonDecode(requests.single.text), {
+        'p_device_id': 'device-1',
+        'p_circle_id': circleId,
+        'p_photo_path': 'a.jpg',
+      });
+    });
+
+    test('that the server lists as unused are removed', () async {
+      reply = <Object>['old.jpg'];
+
+      await repository.removeUnusedPhotos('device-1');
+
+      expect(requests.map((r) => r.path), [
+        '/rest/v1/rpc/unused_circle_photos',
+        '/storage/v1/object/avatars',
+      ]);
+      expect(jsonDecode(requests.last.text), {
+        'prefixes': ['old.jpg'],
+      });
+    });
+
+    test('are not removed when none are unused', () async {
+      reply = <Object>[];
+
+      await repository.removeUnusedPhotos('device-1');
+
+      expect(requests, hasLength(1));
+    });
+
+    test('refused by storage give a failure without its text', () async {
+      status = 403;
+      reply = {'statusCode': '403', 'message': 'row-level security'};
+
+      await expectLater(
+        repository.uploadPhoto('a.jpg', Uint8List(1)),
+        throwsA(const Unknown()),
+      );
+    });
   });
 }

@@ -10,10 +10,12 @@ import 'package:muon/domain/interfaces/handoff_ports.dart';
 import 'package:muon/domain/interfaces/key_service.dart';
 import 'package:muon/domain/interfaces/my_account_repository.dart';
 import 'package:muon/domain/interfaces/my_circles_repository.dart';
+import 'package:muon/domain/interfaces/photos.dart';
 import 'package:muon/domain/interfaces/sign_in_gateway.dart';
 import 'package:muon/domain/interfaces/sync_handoff.dart';
 import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
 import 'package:muon/domain/use_cases/change_circle.dart';
+import 'package:muon/domain/use_cases/change_circle_photo.dart';
 import 'package:muon/domain/use_cases/create_account.dart';
 import 'package:muon/domain/use_cases/create_starter_circles.dart';
 import 'package:muon/domain/use_cases/delete_circle.dart';
@@ -64,6 +66,12 @@ final myCirclesRepositoryProvider = Provider<MyCirclesRepository>(
   (ref) => _notWired(),
 );
 
+final photoSourceProvider = Provider<PhotoSource>((ref) => _notWired());
+
+final photoEncoderProvider = Provider<PhotoEncoder>((ref) => _notWired());
+
+final photoFilesProvider = Provider<PhotoFiles>((ref) => _notWired());
+
 final topUpKeyPackagesProvider = Provider<TopUpKeyPackages>(
   (ref) => TopUpKeyPackages(
     accounts: ref.watch(accountRepositoryProvider),
@@ -111,6 +119,19 @@ final deleteCircleProvider = Provider<DeleteCircle>(
     circles: ref.watch(circleRepositoryProvider),
     myCircles: ref.watch(myCirclesRepositoryProvider),
     sync: ref.watch(syncCirclesProvider),
+    files: ref.watch(photoFilesProvider),
+  ),
+);
+
+final changeCirclePhotoProvider = Provider<ChangeCirclePhoto>(
+  (ref) => ChangeCirclePhoto(
+    accounts: ref.watch(accountRepositoryProvider),
+    myAccount: ref.watch(myAccountRepositoryProvider),
+    circles: ref.watch(circleRepositoryProvider),
+    myCircles: ref.watch(myCirclesRepositoryProvider),
+    sync: ref.watch(syncCirclesProvider),
+    encoder: ref.watch(photoEncoderProvider),
+    files: ref.watch(photoFilesProvider),
   ),
 );
 

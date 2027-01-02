@@ -10,6 +10,7 @@ class MuonAvatar extends StatelessWidget {
     this.initials,
     this.size = defaultSize,
     this.initialSize = MuonTextStyles.avatarInitialSize,
+    this.photo,
     super.key,
   });
 
@@ -17,6 +18,9 @@ class MuonAvatar extends StatelessWidget {
   final String? initials;
   final double size;
   final double initialSize;
+
+  /// Shown instead of the initials, which stay if it cannot be read.
+  final ImageProvider? photo;
 
   /// Home list size from the mockups.
   static const defaultSize = 44.0;
@@ -26,6 +30,17 @@ class MuonAvatar extends StatelessWidget {
     final colours = MuonColours.of(context);
     final fill = colours.avatarFill(colour);
     final letters = initials?.trim() ?? '';
+    final Widget? initialsText = letters.isEmpty
+        ? null
+        : Center(
+            child: Text(
+              letters,
+              style: MuonTextStyles.avatarInitial(
+                colours.avatarInitial(colour),
+              ).copyWith(fontSize: initialSize),
+            ),
+          );
+    final picture = photo;
     return SizedBox.square(
       dimension: size,
       child: DecoratedBox(
@@ -33,14 +48,15 @@ class MuonAvatar extends StatelessWidget {
           color: fill,
           shape: BoxShape.circle,
         ),
-        child: letters.isEmpty
-            ? null
-            : Center(
-                child: Text(
-                  letters,
-                  style: MuonTextStyles.avatarInitial(
-                    colours.avatarInitial(colour),
-                  ).copyWith(fontSize: initialSize),
+        child: picture == null
+            ? initialsText
+            : ClipOval(
+                child: Image(
+                  image: picture,
+                  fit: BoxFit.cover,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) =>
+                      initialsText ?? const SizedBox.shrink(),
                 ),
               ),
       ),

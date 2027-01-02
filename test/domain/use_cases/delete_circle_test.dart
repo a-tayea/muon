@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -11,6 +12,7 @@ import 'package:muon/domain/use_cases/sync_circles.dart';
 
 import '../../helpers/fake_account.dart';
 import '../../helpers/fake_circles.dart';
+import '../../helpers/fake_photos.dart';
 
 void main() {
   late FakeAccountRepository accounts;
@@ -19,6 +21,7 @@ void main() {
   late FakeMyCirclesRepository phone;
   late SyncCircles sync;
   late DeleteCircle delete;
+  late FakePhotoFiles files;
 
   setUp(() {
     accounts = FakeAccountRepository();
@@ -40,12 +43,14 @@ void main() {
       circles: server,
       myCircles: phone,
     );
+    files = FakePhotoFiles();
     delete = DeleteCircle(
       accounts: accounts,
       myAccount: account,
       circles: server,
       myCircles: phone,
       sync: sync,
+      files: files,
     );
   });
 
@@ -61,6 +66,36 @@ void main() {
     expect(server.names, ['Family']);
     expect(saved(), ['Family']);
     expect(phone.members['f'], hasLength(1));
+  });
+
+  test('the photo of a deleted circle is deleted with it', () async {
+    server
+      ..photos['w.jpg'] = Uint8List(1)
+      ..photoOf['w'] = 'w.jpg';
+    files.saved['photos/w.jpg'] = Uint8List(1);
+    phone.circles = [
+      phone.circles.first,
+      phone.circles.last.copyWith(
+        photoPath: 'w.jpg',
+        photoLocalPath: 'photos/w.jpg',
+      ),
+    ];
+
+    await delete('w', moveTo: 'f');
+
+    expect(files.saved, isEmpty);
+    expect(server.photos, isEmpty);
+  });
+
+  test('a photo that cannot be removed yet does not undo the delete', () async {
+    server.failures['remove unused'] = const Offline();
+    phone.circles = [
+      phone.circles.first,
+      phone.circles.last.copyWith(photoPath: 'w.jpg'),
+    ];
+
+    expect(await delete('w'), DeleteCircleResult.deleted);
+    expect(saved(), ['Family']);
   });
 
   test('without a connection the circle stays', () async {

@@ -21,6 +21,9 @@ import 'package:muon/platform/background/isolate_name_server.dart';
 import 'package:muon/platform/background/port_sync_handoff.dart';
 import 'package:muon/platform/clock/system_clock.dart';
 import 'package:muon/platform/google_sign_in/native_google_identity.dart';
+import 'package:muon/platform/media/app_photo_files.dart';
+import 'package:muon/platform/media/compress_photo_encoder.dart';
+import 'package:muon/platform/media/gallery_photo_source.dart';
 import 'package:muon/platform/secure_storage/keystore_wrapped_database_key_store.dart';
 import 'package:muon/platform/time_zone/channel_device_time_zone.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -75,6 +78,12 @@ Future<List<Override>> wiring() async {
   final myAccount = DriftMyAccountRepository(database);
   final myCircles = DriftMyCirclesRepository(database);
 
+  final photos = [
+    photoSourceProvider.overrideWithValue(const GalleryPhotoSource()),
+    photoEncoderProvider.overrideWithValue(const CompressPhotoEncoder()),
+    photoFilesProvider.overrideWithValue(const AppPhotoFiles()),
+  ];
+
   final settings = AppSettings.fromEnvironment();
   final googleIdentity = NativeGoogleIdentity(
     serverClientId: settings.googleWebClientId,
@@ -109,6 +118,7 @@ Future<List<Override>> wiring() async {
       signInGatewayProvider.overrideWithValue(gateway),
       clockProvider.overrideWithValue(const SystemClock()),
       deviceTimeZoneProvider.overrideWithValue(const ChannelDeviceTimeZone()),
+      ...photos,
     ];
   }
 
@@ -131,5 +141,6 @@ Future<List<Override>> wiring() async {
     signInGatewayProvider.overrideWithValue(unconfigured),
     clockProvider.overrideWithValue(const SystemClock()),
     deviceTimeZoneProvider.overrideWithValue(const ChannelDeviceTimeZone()),
+    ...photos,
   ];
 }

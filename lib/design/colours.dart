@@ -231,3 +231,6 @@ class MuonColours extends ThemeExtension<MuonColours> {
     );
   }
 }
+
+/// Behind a transparent picture that is saved as a JPEG. Not a theme colour.
+const photoBackdrop = Color(0xFFFFFFFF);

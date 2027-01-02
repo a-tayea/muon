@@ -71,6 +71,24 @@ class DriftMyCirclesRepository implements MyCirclesRepository {
   }
 
   @override
+  Future<void> add(Circle circle) {
+    final circles = _database.circles;
+    // In one step, so that two circles never take the same place.
+    return _database.transaction(() async {
+      final last = circles.sortOrder.max();
+      final query = _database.selectOnly(circles)..addColumns([last]);
+      final place = (await query.getSingle()).read(last);
+      await _database
+          .into(circles)
+          .insert(
+            _companion(
+              circle,
+            ).copyWith(sortOrder: Value(place == null ? 0 : place + 1)),
+          );
+    });
+  }
+
+  @override
   Future<void> edit(String circleId, Circle Function(Circle circle) change) {
     return _database.transaction(() async {
       final query = _database.select(_database.circles)

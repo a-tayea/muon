@@ -84,6 +84,14 @@ void main() {
     expect(opened.name, '家' * 500);
   });
 
+  test('thirty of the longest emoji fit in what the server accepts', () async {
+    for (final emoji in ['👨‍👩‍👧‍👦', '👩🏽‍❤️‍💋‍👨🏿']) {
+      final sealed = await seal(data(name: emoji * 30));
+
+      expect(sealed.length, lessThanOrEqualTo(4096), reason: emoji);
+    }
+  });
+
   test('data moved to another circle does not open', () async {
     final sealed = await seal(data());
 

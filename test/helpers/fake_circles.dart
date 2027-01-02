@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:muon/domain/entities/circle.dart';
@@ -160,6 +161,36 @@ class FakeMyCirclesRepository implements MyCirclesRepository {
   @override
   Future<void> replaceAll(List<Circle> circles) async {
     this.circles = [...circles];
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> add(Circle circle) async {
+    final places = [for (final saved in circles) saved.sortOrder];
+    final place = places.isEmpty ? 0 : places.reduce(max) + 1;
+    circles = [
+      ...circles,
+      Circle(
+        id: circle.id,
+        name: circle.name,
+        colour: circle.colour,
+        icon: circle.icon,
+        sortOrder: place,
+        isMain: circle.isMain,
+        photoPublic: circle.photoPublic,
+        showPhone: circle.showPhone,
+        showLastSeen: circle.showLastSeen,
+        showTyping: circle.showTyping,
+        showReadReceipts: circle.showReadReceipts,
+        showHoldUntil: circle.showHoldUntil,
+        allowVoice: circle.allowVoice,
+        allowImage: circle.allowImage,
+        allowFile: circle.allowFile,
+        autoDownloadImages: circle.autoDownloadImages,
+        autoDownloadFiles: circle.autoDownloadFiles,
+        mode: circle.mode,
+      ),
+    ];
     _changes.add(null);
   }
 

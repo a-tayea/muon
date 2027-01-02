@@ -73,8 +73,10 @@ class CirclesScreen extends ConsumerWidget {
                     ),
                   ),
                 const SizedBox(height: 14),
-                // The New circle screen is not built yet.
-                const MuonOutlinedButton(label: Strings.newCircle),
+                MuonOutlinedButton(
+                  label: Strings.newCircle,
+                  onPressed: () => context.go(RoutePaths.newCircle),
+                ),
               ],
             ),
           ),

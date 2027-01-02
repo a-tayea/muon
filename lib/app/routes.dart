@@ -13,6 +13,7 @@ import 'package:muon/features/circles/circle_profile_screen.dart';
 import 'package:muon/features/circles/circle_screen.dart';
 import 'package:muon/features/circles/circles_screen.dart';
 import 'package:muon/features/circles/delete_circle_screen.dart';
+import 'package:muon/features/circles/edit_circle_screen.dart';
 import 'package:muon/features/home/home_screen.dart';
 import 'package:muon/features/onboarding/email_code_screen.dart';
 import 'package:muon/features/onboarding/email_screen.dart';
@@ -123,10 +124,20 @@ class MuonRouter {
                   path: RoutePaths.circles,
                   builder: (context, state) => const CirclesScreen(),
                   routes: [
+                    // Before ':circleId', which would take it for one.
+                    GoRoute(
+                      path: 'new',
+                      parentNavigatorKey: root,
+                      builder: (context, state) => const EditCircleScreen(),
+                    ),
                     overTabs(
                       ':circleId',
                       (id) => CircleScreen(circleId: id),
                       [
+                        overTabs(
+                          'name',
+                          (id) => EditCircleScreen(circleId: id),
+                        ),
                         overTabs(
                           'profile',
                           (id) => CircleProfileScreen(circleId: id),

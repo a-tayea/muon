@@ -182,13 +182,13 @@ void main() {
     ]);
   });
 
-  testWidgets('New circle is dimmed until it has a screen', (tester) async {
+  testWidgets('New circle opens its screen', (tester) async {
     await openCircles(tester);
 
-    final button = tester.widget<OutlinedButton>(
-      find.widgetWithText(OutlinedButton, Strings.newCircle),
-    );
-    expect(button.onPressed, isNull);
+    await tester.tap(find.text(Strings.newCircle));
+    await tester.pumpAndSettle();
+
+    expect(find.text(Strings.onlyYouSeeName), findsOneWidget);
   });
 
   for (final width in [366.0, 523.0]) {

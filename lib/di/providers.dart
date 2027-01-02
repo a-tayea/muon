@@ -17,6 +17,7 @@ import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
 import 'package:muon/domain/use_cases/change_circle.dart';
 import 'package:muon/domain/use_cases/change_circle_photo.dart';
 import 'package:muon/domain/use_cases/create_account.dart';
+import 'package:muon/domain/use_cases/create_circle.dart';
 import 'package:muon/domain/use_cases/create_starter_circles.dart';
 import 'package:muon/domain/use_cases/delete_circle.dart';
 import 'package:muon/domain/use_cases/edit_profile.dart';
@@ -110,6 +111,13 @@ final changeCircleProvider = Provider<ChangeCircle>(
   (ref) => ChangeCircle(
     myCircles: ref.watch(myCirclesRepositoryProvider),
     sync: ref.watch(syncCirclesProvider),
+  ),
+);
+
+final createCircleProvider = Provider<CreateCircle>(
+  (ref) => CreateCircle(
+    myCircles: ref.watch(myCirclesRepositoryProvider),
+    changeCircle: ref.watch(changeCircleProvider),
   ),
 );
 

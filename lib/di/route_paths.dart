@@ -14,8 +14,12 @@ abstract final class RoutePaths {
   static const home = '/home';
   static const circles = '/circles';
 
+  /// IDs are UUIDs, so this is never one of them.
+  static const newCircle = '$circles/new';
+
   /// One circle and what opens from it. Only its ID is in the address.
   static String circle(String id) => '$circles/$id';
+  static String circleName(String id) => '${circle(id)}/name';
   static String circleProfile(String id) => '${circle(id)}/profile';
   static String circlePeople(String id) => '${circle(id)}/people';
   static String deleteCircle(String id) => '${circle(id)}/delete';

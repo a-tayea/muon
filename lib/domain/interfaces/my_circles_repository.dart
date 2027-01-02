@@ -13,6 +13,9 @@ abstract class MyCirclesRepository {
   /// is removed. All or none.
   Future<void> replaceAll(List<Circle> circles);
 
+  /// Saves a new circle, last in the order, whatever its `sortOrder` says.
+  Future<void> add(Circle circle);
+
   /// Saves what [change] makes of the circle as it is now, in one step, so that
   /// two changes made at once both last. Nothing happens if there is no such
   /// circle.

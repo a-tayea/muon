@@ -53,6 +53,10 @@ class CircleScreen extends ConsumerWidget {
               ),
               itemBuilder: (_) => [
                 PopupMenuItem<void>(
+                  onTap: () => context.go(RoutePaths.circleName(circleId)),
+                  child: const Text(Strings.nameAndColour),
+                ),
+                PopupMenuItem<void>(
                   onTap: () => context.go(RoutePaths.deleteCircle(circleId)),
                   child: const Text(Strings.deleteCircle),
                 ),

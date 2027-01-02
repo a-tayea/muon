@@ -118,6 +118,21 @@ abstract final class Strings {
 
   static String dontDisturbUntil(String time) => "Don't Disturb until $time";
 
+  static const nameAndColour = 'Name and colour';
+  static const circleName = 'Name';
+  static const onlyYouSeeName = 'Only you see this name.';
+  static const circleNameTooLong = 'Use 30 characters or fewer.';
+  static const colour = 'Colour';
+  static const ochre = 'Ochre';
+  static const blue = 'Blue';
+  static const violet = 'Violet';
+  static const rose = 'Rose';
+  static const grey = 'Grey';
+  static const startsAvailable =
+      'It starts on Available. You can set quiet hours next.';
+  static const create = 'Create';
+  static String createCircle(String name) => 'Create $name';
+
   static const moreOptions = 'More options';
   static const deleteCircle = 'Delete circle';
   static const rightNow = 'Right now';

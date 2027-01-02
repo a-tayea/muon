@@ -67,9 +67,11 @@ class Circle {
   final DateTime? overrideEndsAt;
   final DateTime? nextChangeAt;
 
-  /// The same circle with what its owner can switch, write or show changed. A
-  /// value left out stays, and an empty [bio] removes it.
+  /// The same circle with what its owner can name, switch, write or show
+  /// changed. A value left out stays, and an empty [bio] removes it.
   Circle copyWith({
+    String? name,
+    String? colour,
     String? bio,
     String? photoPath,
     String? photoLocalPath,
@@ -85,8 +87,8 @@ class Circle {
   }) {
     return Circle(
       id: id,
-      name: name,
-      colour: colour,
+      name: name ?? this.name,
+      colour: colour ?? this.colour,
       icon: icon,
       sortOrder: sortOrder,
       isMain: isMain,

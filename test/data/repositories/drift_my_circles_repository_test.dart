@@ -10,6 +10,10 @@ import 'package:muon/data/repositories/drift_my_circles_repository.dart';
 import 'package:muon/domain/entities/circle.dart';
 import 'package:muon/domain/entities/mode.dart';
 import 'package:muon/domain/rules/starter_circles.dart';
+import 'package:muon/domain/use_cases/sync_circles.dart';
+
+import '../../helpers/fake_account.dart';
+import '../../helpers/fake_circles.dart';
 
 void main() {
   late AppDatabase database;
@@ -196,6 +200,19 @@ void main() {
         );
   }
 
+  test('an added circle goes last', () async {
+    await repository.add(
+      starterCircle(StarterCircle.others, id: 'o', name: 'Others'),
+    );
+    await repository.add(
+      starterCircle(StarterCircle.family, id: 'f', name: 'Family'),
+    );
+
+    final saved = await repository.read();
+    expect(saved.map((circle) => circle.id), ['o', 'f']);
+    expect(saved.map((circle) => circle.sortOrder), [0, 1]);
+  });
+
   test('an edit changes one circle and keeps the others', () async {
     await repository.replaceAll([
       plain(StarterCircle.family, isMain: true),
@@ -243,6 +260,37 @@ void main() {
     expect(await circles.read(), [
       change(plain(StarterCircle.others, isMain: true)),
     ]);
+  });
+
+  test('a circle added or renamed survives reopening, and is sent then', () async {
+    final folder = await Directory.systemTemp.createTemp('muon');
+    addTearDown(() => folder.delete(recursive: true));
+    final file = File('${folder.path}/app.db');
+    var onDisk = AppDatabase(NativeDatabase(file));
+    var circles = DriftMyCirclesRepository(onDisk);
+    await circles.replaceAll([plain(StarterCircle.work, isMain: true)]);
+    await circles.add(
+      starterCircle(StarterCircle.others, id: 'new', name: 'Study'),
+    );
+    await circles.edit(
+      'work',
+      (c) => c.copyWith(name: 'Office', colour: 'rose'),
+    );
+    await onDisk.close();
+
+    onDisk = AppDatabase(NativeDatabase(file));
+    addTearDown(onDisk.close);
+    circles = DriftMyCirclesRepository(onDisk);
+    final server = FakeCircleRepository();
+    await SyncCircles(
+      accounts: FakeAccountRepository(),
+      myAccount: FakeMyAccountRepository()..account = testAccount(),
+      circles: server,
+      myCircles: circles,
+    )();
+
+    expect(server.names, ['Office', 'Study']);
+    expect(server.saved['work']!.colour, 'rose');
   });
 
   test('deleting a circle moves its people and chats', () async {

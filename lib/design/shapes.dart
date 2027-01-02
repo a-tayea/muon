@@ -48,6 +48,13 @@ abstract final class MuonShapes {
   /// A tile that cannot be used yet.
   static const dimmed = 0.5;
 
+  /// A colour to choose, with room around it for the ring that marks it: a 32
+  /// fill, a 4 gap and a 2 ring.
+  static const swatchSize = 44.0;
+  static const swatchFill = 32.0;
+  static const swatchRing = 2.0;
+  static const swatchColumn = 52.0;
+
   static const textAreaHeight = 92.0;
   static const profileAvatarSize = 84.0;
 

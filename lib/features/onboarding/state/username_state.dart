@@ -27,6 +27,7 @@ class UsernameState {
     this.nameError,
     this.usernameError,
     this.refused = '',
+    this.waitMinutes = 0,
   });
 
   /// While the account is being made, or the phone is signing out.
@@ -36,6 +37,10 @@ class UsernameState {
 
   /// The username [usernameError] is about.
   final String refused;
+
+  /// With [UsernameError.tooManyTries], how long until the next try. 0 when
+  /// that is not known.
+  final int waitMinutes;
 }
 
 class UsernameNotifier extends Notifier<UsernameState> {
@@ -48,6 +53,7 @@ class UsernameNotifier extends Notifier<UsernameState> {
         busy: state.busy,
         usernameError: state.usernameError,
         refused: state.refused,
+        waitMinutes: state.waitMinutes,
       );
     }
   }
@@ -101,14 +107,18 @@ class UsernameNotifier extends Notifier<UsernameState> {
       return false;
     }
     state = const UsernameState(busy: true);
-    final error = await _create(displayName, username);
+    final (error, retryAt) = await _create(displayName, username);
     if (!ref.mounted) {
       return false;
     }
     // Stays busy after success, until the next screen takes over.
     state = error == null
         ? const UsernameState(busy: true)
-        : UsernameState(usernameError: error, refused: username);
+        : UsernameState(
+            usernameError: error,
+            refused: username,
+            waitMinutes: _minutesUntil(retryAt),
+          );
     return error == null;
   }
 
@@ -129,8 +139,23 @@ class UsernameNotifier extends Notifier<UsernameState> {
     return true;
   }
 
-  /// Null when the account was created.
-  Future<UsernameError?> _create(String displayName, String username) async {
+  /// Rounded up. Never more than the server's window of an hour, in case the
+  /// phone's clock is wrong.
+  int _minutesUntil(DateTime? time) {
+    if (time == null) {
+      return 0;
+    }
+    final left = time.difference(ref.read(clockProvider).now());
+    final minutes = (left.inSeconds / Duration.secondsPerMinute).ceil();
+    return minutes.clamp(0, Duration.minutesPerHour);
+  }
+
+  /// No error when the account was created. The time is when to try again,
+  /// after too many tries.
+  Future<(UsernameError?, DateTime?)> _create(
+    String displayName,
+    String username,
+  ) async {
     final createAccount = ref.read(createAccountProvider);
     final timeZone = ref.read(deviceTimeZoneProvider);
     try {
@@ -140,24 +165,26 @@ class UsernameNotifier extends Notifier<UsernameState> {
         timeZone: accountTimeZone(await timeZone.name()),
         appVersion: appVersion,
       );
-      return switch (result) {
+      final error = switch (result) {
         CreateAccountResult.created => null,
         CreateAccountResult.usernameTaken => UsernameError.taken,
         CreateAccountResult.usernameInvalid => UsernameError.invalid,
         CreateAccountResult.accountExists =>
           UsernameError.accountOnAnotherPhone,
       };
+      return (error, null);
     } on Offline {
-      return UsernameError.offline;
-    } on RateLimited {
-      return UsernameError.tooManyTries;
+      return (UsernameError.offline, null);
+    } on RateLimited catch (failure) {
+      return (UsernameError.tooManyTries, failure.retryAt);
     } on NotAllowed {
-      return await _holdsAnotherAccount()
+      final error = await _holdsAnotherAccount()
           ? UsernameError.otherAccountOnThisPhone
           : UsernameError.notCreated;
+      return (error, null);
     } catch (_) {
       // Never log the error. It could name a key or the username.
-      return UsernameError.notCreated;
+      return (UsernameError.notCreated, null);
     }
   }
 

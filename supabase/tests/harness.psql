@@ -10,6 +10,19 @@ create schema if not exists tests;
 
 create extension if not exists http with schema extensions;
 
+-- Username answers are also counted in sequences, which no rollback undoes, so
+-- every test file starts them again. Local database only.
+do $$
+begin
+  perform pg_catalog.setval(c.oid, 1, false)
+  from pg_catalog.pg_class c
+  join pg_catalog.pg_namespace n on n.oid = c.relnamespace
+  where n.nspname = 'private'
+    and c.relkind = 'S'
+    and c.relname like 'username\_attempts\_%';
+end;
+$$;
+
 create or replace function tests.create_signed_in_user(user_id uuid, email text)
 returns void
 language plpgsql

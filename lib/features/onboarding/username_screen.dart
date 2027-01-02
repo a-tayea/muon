@@ -93,7 +93,7 @@ class _UsernameScreenState extends ConsumerState<UsernameScreen> {
           controller: _username,
           error: usernameError == null
               ? null
-              : _usernameErrorText(usernameError, state.refused),
+              : _usernameErrorText(usernameError, state),
           autocorrect: false,
           inputFormatters: [_lowercase],
           textInputAction: TextInputAction.done,
@@ -157,12 +157,14 @@ String _nameErrorText(NameError error) {
   };
 }
 
-String _usernameErrorText(UsernameError error, String username) {
+String _usernameErrorText(UsernameError error, UsernameState state) {
   return switch (error) {
-    UsernameError.taken => Strings.usernameTaken(username),
+    UsernameError.taken => Strings.usernameTaken(state.refused),
     UsernameError.invalid => Strings.usernameInvalid,
     UsernameError.offline => Strings.noConnection,
-    UsernameError.tooManyTries => Strings.tooManyTries,
+    UsernameError.tooManyTries => state.waitMinutes == 0
+        ? Strings.tooManyTries
+        : Strings.tooManyUsernameTries(state.waitMinutes),
     UsernameError.accountOnAnotherPhone => Strings.accountOnAnotherPhone,
     UsernameError.otherAccountOnThisPhone => Strings.otherAccountOnThisPhone,
     UsernameError.notCreated => Strings.accountNotCreated,

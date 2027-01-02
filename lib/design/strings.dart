@@ -92,6 +92,10 @@ abstract final class Strings {
   static String usernameTaken(String username) =>
       "@$username isn't available. Try another one.";
 
+  static String tooManyUsernameTries(int minutes) => minutes == 1
+      ? 'Too many usernames tried. Try again in 1 minute.'
+      : 'Too many usernames tried. Try again in $minutes minutes.';
+
   static String continueWithCircles(int count) =>
       count == 1 ? 'Continue with 1 circle' : 'Continue with $count circles';
 

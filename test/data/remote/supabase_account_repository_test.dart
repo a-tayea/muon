@@ -147,6 +147,15 @@ void main() {
     );
   });
 
+  test('too many username tries carry the time to try again', () async {
+    refuse('rate_limited', details: '2027-01-01T13:00:00Z');
+
+    await expectLater(
+      create(),
+      throwsA(RateLimited(DateTime.utc(2027, 1, 1, 13))),
+    );
+  });
+
   test('any other refusal is unknown', () async {
     refuse('invalid_time_zone');
 

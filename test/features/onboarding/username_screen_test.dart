@@ -266,6 +266,42 @@ void main() {
     });
   }
 
+  // The test clock stands at 2027-01-01 12:00 UTC.
+  for (final (wait, message) in [
+    (
+      const Duration(minutes: 25),
+      'Too many usernames tried. Try again in 25 minutes.',
+    ),
+    (
+      const Duration(minutes: 24, seconds: 1),
+      'Too many usernames tried. Try again in 25 minutes.',
+    ),
+    (
+      const Duration(seconds: 20),
+      'Too many usernames tried. Try again in 1 minute.',
+    ),
+    // The phone's clock is behind. The server's window is only an hour.
+    (
+      const Duration(hours: 5),
+      'Too many usernames tried. Try again in 60 minutes.',
+    ),
+  ]) {
+    testWidgets('a limit ${wait.inSeconds} s long says how long to wait', (
+      tester,
+    ) async {
+      phone.server.createFailure = RateLimited(
+        DateTime.utc(2027, 1, 1, 12).add(wait),
+      );
+      await open(tester);
+      await fill(tester);
+
+      await continueOn(tester);
+
+      expect(find.byKey(UsernameScreen.screenKey), findsOneWidget);
+      expect(find.widgetWithText(MuonErrorLine, message), findsOneWidget);
+    });
+  }
+
   testWidgets('an account that is on another phone is said so', (tester) async {
     phone.server.activeDeviceId = 'the-first-phone';
     await open(tester);

@@ -69,10 +69,21 @@ class MuonApp extends ConsumerStatefulWidget {
 
 class _MuonAppState extends ConsumerState<MuonApp> {
   late final MuonRouter _muonRouter;
+  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
+    // A circle change made offline waits for the next sync. Others see what
+    // the server holds, so a switch turned off must not wait for a restart.
+    _lifecycle = AppLifecycleListener(
+      onShow: () => unawaited(
+        runStartUpStep(
+          'circles',
+          () => ref.read(syncCirclesProvider).call(),
+        ),
+      ),
+    );
     _muonRouter = MuonRouter(
       signInGateway: ref.read(signInGatewayProvider),
       readOnboardingStep: () => ref.read(readOnboardingStepProvider).call(),
@@ -81,6 +92,7 @@ class _MuonAppState extends ConsumerState<MuonApp> {
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     _muonRouter.dispose();
     super.dispose();
   }

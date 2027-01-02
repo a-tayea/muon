@@ -6,6 +6,7 @@ import 'package:muon/data/local/app_database.dart';
 import 'package:muon/data/repositories/drift_my_account_repository.dart';
 import 'package:muon/domain/entities/account_keys.dart';
 import 'package:muon/domain/entities/my_account.dart';
+import 'package:muon/domain/entities/my_profile.dart';
 import 'package:muon/domain/failures.dart';
 
 void main() {
@@ -113,5 +114,50 @@ void main() {
     await repository.discardUnconfirmed();
 
     expect(await repository.read(), isNull);
+  });
+
+  test('the server profile and the theme are saved, and watched', () async {
+    await repository.saveUnconfirmed(account(), keys('a'));
+    final seen = <MyAccount?>[];
+    final subscription = repository.watch().listen(seen.add);
+    addTearDown(subscription.cancel);
+    final changed = DateTime.utc(2027, 1, 2, 12);
+
+    await repository.saveProfile(
+      'first',
+      MyProfile(
+        username: 'new_name',
+        usernameChangedAt: changed,
+        displayName: 'New',
+        openMessaging: true,
+      ),
+    );
+    await repository.setTheme(AccountTheme.dark);
+    await pumpEventQueue();
+
+    final read = (await repository.read())!;
+    expect(read.username, 'new_name');
+    expect(read.usernameChangedAt, changed);
+    expect(read.displayName, 'New');
+    expect(read.phone, isNull);
+    expect(read.openMessaging, isTrue);
+    expect(read.theme, AccountTheme.dark);
+    expect(seen.last, read);
+    expect(await repository.readKeys(), keys('a'));
+  });
+
+  test('another account\'s profile is not saved', () async {
+    await repository.saveUnconfirmed(account(), keys('a'));
+
+    await repository.saveProfile(
+      'someone-else',
+      const MyProfile(
+        username: 'other',
+        displayName: 'Other',
+        openMessaging: true,
+      ),
+    );
+
+    expect(await repository.read(), account());
   });
 }

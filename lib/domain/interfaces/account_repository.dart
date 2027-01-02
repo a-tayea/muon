@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:muon/domain/entities/key_packages.dart';
+import 'package:muon/domain/entities/my_profile.dart';
 
 /// The server's answer to creating an account.
 enum CreateAccountResult {
@@ -12,12 +13,54 @@ enum CreateAccountResult {
   accountExists,
 }
 
+/// The server's answer to a username change.
+sealed class UsernameChange {
+  const UsernameChange();
+}
+
+final class UsernameChanged extends UsernameChange {
+  const UsernameChanged(this.profile);
+
+  final MyProfile profile;
+}
+
+final class UsernameTaken extends UsernameChange {
+  const UsernameTaken();
+}
+
+final class UsernameNotValid extends UsernameChange {
+  const UsernameNotValid();
+}
+
+/// R-ACC-3: it was changed less than 90 days ago.
+final class UsernameTooSoon extends UsernameChange {
+  const UsernameTooSoon(this.nextAt);
+
+  /// When a change becomes possible.
+  final DateTime nextAt;
+}
+
 /// The server's account functions. Implemented in `data/remote`.
 ///
 /// Calls throw [Offline], [NotAllowed], [RateLimited] or [Unknown].
 abstract class AccountRepository {
   /// The account ID of the signed-in user, or null.
   Future<String?> signedInAccountId();
+
+  /// The email address of the signed-in user, or null.
+  Future<String?> signedInEmail();
+
+  Future<MyProfile> myProfile(String deviceId);
+
+  /// A value left out stays. An empty [phone] removes it.
+  Future<MyProfile> updateProfile(
+    String deviceId, {
+    String? displayName,
+    String? phone,
+    bool? openMessaging,
+  });
+
+  Future<UsernameChange> changeUsername(String deviceId, String username);
 
   Future<CreateAccountResult> createAccount({
     required String username,

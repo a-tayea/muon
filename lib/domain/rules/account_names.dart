@@ -23,3 +23,6 @@ DisplayNameProblem? checkDisplayName(String name) {
   }
   return null;
 }
+
+/// The server refuses a longer phone number.
+const maxPhoneLength = 32;

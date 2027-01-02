@@ -11,6 +11,7 @@ import 'package:muon/app/wiring.dart';
 import 'package:muon/design/strings.dart';
 import 'package:muon/design/theme.dart';
 import 'package:muon/di/providers.dart';
+import 'package:muon/domain/entities/my_account.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -51,17 +52,36 @@ Future<void> startApp({
     return;
   }
   final container = ProviderContainer(overrides: overrides);
+  // Read before the first frame, so a chosen theme does not flash the other.
+  var theme = AccountTheme.system;
+  try {
+    final account = await container.read(myAccountRepositoryProvider).read();
+    theme = account?.theme ?? theme;
+  } catch (_) {
+    // Never log the error. The phone's theme is used.
+  }
   show(
     UncontrolledProviderScope(
       container: container,
-      child: const MuonApp(),
+      child: MuonApp(initialTheme: theme),
     ),
   );
   unawaited(startServices(container));
 }
 
+/// The theme chosen in Appearance. The phone's until an account is read.
+final _themeProvider = StreamProvider<AccountTheme>((ref) {
+  return ref
+      .watch(myAccountRepositoryProvider)
+      .watch()
+      .map((account) => account?.theme ?? AccountTheme.system);
+});
+
 class MuonApp extends ConsumerStatefulWidget {
-  const MuonApp({super.key});
+  const MuonApp({this.initialTheme = AccountTheme.system, super.key});
+
+  /// Shown until the account is watched.
+  final AccountTheme initialTheme;
 
   @override
   ConsumerState<MuonApp> createState() => _MuonAppState();
@@ -103,7 +123,12 @@ class _MuonAppState extends ConsumerState<MuonApp> {
       title: Strings.appName,
       theme: MuonTheme.light(),
       darkTheme: MuonTheme.dark(),
-      themeMode: ThemeMode.system,
+      themeMode: switch (ref.watch(_themeProvider).value ??
+          widget.initialTheme) {
+        AccountTheme.light => ThemeMode.light,
+        AccountTheme.dark => ThemeMode.dark,
+        AccountTheme.system => ThemeMode.system,
+      },
       routerConfig: _muonRouter.router,
     );
   }

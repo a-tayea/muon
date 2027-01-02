@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import 'package:muon/data/local/app_database.dart';
 import 'package:muon/domain/entities/account_keys.dart';
 import 'package:muon/domain/entities/my_account.dart';
+import 'package:muon/domain/entities/my_profile.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/my_account_repository.dart';
 
@@ -28,9 +29,40 @@ class DriftMyAccountRepository implements MyAccountRepository {
   @override
   Future<MyAccount?> read() async {
     final row = await _row();
-    if (row == null) {
-      return null;
-    }
+    return row == null ? null : _account(row);
+  }
+
+  @override
+  Stream<MyAccount?> watch() {
+    return _database
+        .select(_database.myAccount)
+        .watchSingleOrNull()
+        .map((row) => row == null ? null : _account(row));
+  }
+
+  @override
+  Future<void> saveProfile(String accountId, MyProfile profile) async {
+    await (_database.update(
+      _database.myAccount,
+    )..where((row) => row.accountId.equals(accountId))).write(
+      MyAccountCompanion(
+        username: Value(profile.username),
+        usernameChangedAt: Value(profile.usernameChangedAt),
+        displayName: Value(profile.displayName),
+        phone: Value(profile.phone),
+        openMessaging: Value(profile.openMessaging),
+      ),
+    );
+  }
+
+  @override
+  Future<void> setTheme(AccountTheme theme) async {
+    await _database
+        .update(_database.myAccount)
+        .write(MyAccountCompanion(theme: Value(_themes[theme]!)));
+  }
+
+  MyAccount _account(MyAccountRow row) {
     return MyAccount(
       accountId: row.accountId,
       deviceId: row.deviceId,

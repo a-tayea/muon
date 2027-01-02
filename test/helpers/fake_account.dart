@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:muon/domain/entities/account_keys.dart';
 import 'package:muon/domain/entities/key_packages.dart';
 import 'package:muon/domain/entities/my_account.dart';
+import 'package:muon/domain/entities/my_profile.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/account_repository.dart';
 import 'package:muon/domain/interfaces/key_service.dart';
@@ -73,6 +75,106 @@ class FakeAccountRepository implements AccountRepository {
 
   @override
   Future<String?> signedInAccountId() async => signedIn;
+
+  String? email = 'ahmed@example.com';
+
+  /// What the server holds of the signed-in user, once it has an account.
+  MyProfile profile = const MyProfile(
+    username: 'ahmed',
+    displayName: 'Ahmed',
+    openMessaging: false,
+  );
+
+  /// Thrown by the profile functions, before the server acts.
+  Failure? profileFailure;
+
+  /// Only reading the profile fails.
+  bool failRead = false;
+
+  /// The change is made but the answer never arrives.
+  bool loseProfileAnswer = false;
+
+  /// The server's time, for the 90 days of a username.
+  DateTime Function() now = () => DateTime.utc(2027, 1, 2, 12);
+
+  /// Every username a change was asked for.
+  final List<String> renames = [];
+
+  @override
+  Future<String?> signedInEmail() async => email;
+
+  void _refuse(String deviceId) {
+    final failure = profileFailure;
+    if (failure != null) {
+      throw failure;
+    }
+    // Tests that start with an account set no active phone.
+    if (activeDeviceId != null && deviceId != activeDeviceId) {
+      throw const NotAllowed();
+    }
+  }
+
+  MyProfile _answer() {
+    if (loseProfileAnswer) {
+      loseProfileAnswer = false;
+      throw const Offline();
+    }
+    return profile;
+  }
+
+  @override
+  Future<MyProfile> myProfile(String deviceId) async {
+    _refuse(deviceId);
+    if (failRead) {
+      throw const Offline();
+    }
+    return profile;
+  }
+
+  @override
+  Future<MyProfile> updateProfile(
+    String deviceId, {
+    String? displayName,
+    String? phone,
+    bool? openMessaging,
+  }) async {
+    _refuse(deviceId);
+    profile = MyProfile(
+      username: profile.username,
+      usernameChangedAt: profile.usernameChangedAt,
+      displayName: displayName ?? profile.displayName,
+      phone: phone == null ? profile.phone : (phone.isEmpty ? null : phone),
+      openMessaging: openMessaging ?? profile.openMessaging,
+    );
+    return _answer();
+  }
+
+  @override
+  Future<UsernameChange> changeUsername(
+    String deviceId,
+    String username,
+  ) async {
+    renames.add(username);
+    _refuse(deviceId);
+    if (username == profile.username) {
+      return UsernameChanged(profile);
+    }
+    final next = profile.usernameChangedAt?.add(const Duration(days: 90));
+    if (next != null && next.isAfter(now())) {
+      return UsernameTooSoon(next);
+    }
+    if (takenNames.contains(username)) {
+      return const UsernameTaken();
+    }
+    profile = MyProfile(
+      username: username,
+      usernameChangedAt: now(),
+      displayName: profile.displayName,
+      phone: profile.phone,
+      openMessaging: profile.openMessaging,
+    );
+    return UsernameChanged(_answer());
+  }
 
   @override
   Future<CreateAccountResult> createAccount({
@@ -148,11 +250,86 @@ class FakeAccountRepository implements AccountRepository {
 }
 
 class FakeMyAccountRepository implements MyAccountRepository {
-  MyAccount? account;
+  MyAccount? _account;
   AccountKeys? keys;
+  final StreamController<void> _changes = StreamController<void>.broadcast();
+
+  MyAccount? get account => _account;
+
+  set account(MyAccount? account) {
+    _account = account;
+    _changes.add(null);
+  }
 
   @override
   Future<MyAccount?> read() async => account;
+
+  @override
+  Stream<MyAccount?> watch() {
+    return Stream.multi((listener) {
+      listener.add(account);
+      final subscription = _changes.stream.listen(
+        (_) => listener.add(account),
+      );
+      listener.onCancel = subscription.cancel;
+    });
+  }
+
+  @override
+  Future<void> saveProfile(String accountId, MyProfile profile) async {
+    final old = account;
+    if (old == null || old.accountId != accountId) {
+      return;
+    }
+    account = _copy(
+      old,
+      username: profile.username,
+      usernameChangedAt: profile.usernameChangedAt,
+      displayName: profile.displayName,
+      phone: profile.phone,
+      openMessaging: profile.openMessaging,
+    );
+  }
+
+  @override
+  Future<void> setTheme(AccountTheme theme) async {
+    final old = account!;
+    account = _copy(
+      old,
+      username: old.username,
+      usernameChangedAt: old.usernameChangedAt,
+      displayName: old.displayName,
+      phone: old.phone,
+      openMessaging: old.openMessaging,
+      theme: theme,
+    );
+  }
+
+  MyAccount _copy(
+    MyAccount old, {
+    required String username,
+    required DateTime? usernameChangedAt,
+    required String displayName,
+    required String? phone,
+    required bool openMessaging,
+    AccountTheme? theme,
+  }) {
+    return MyAccount(
+      accountId: old.accountId,
+      deviceId: old.deviceId,
+      username: username,
+      usernameChangedAt: usernameChangedAt,
+      displayName: displayName,
+      phone: phone,
+      openMessaging: openMessaging,
+      timeZone: old.timeZone,
+      theme: theme ?? old.theme,
+      assistantEnabled: old.assistantEnabled,
+      phoneState: old.phoneState,
+      waitingUntil: old.waitingUntil,
+      lastBackupAt: old.lastBackupAt,
+    );
+  }
 
   @override
   Future<AccountKeys?> readKeys() async => keys;

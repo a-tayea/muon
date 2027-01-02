@@ -20,4 +20,9 @@ abstract final class RoutePaths {
   static String deleteCircle(String id) => '${circle(id)}/delete';
   static const assistant = '/assistant';
   static const settings = '/settings';
+  static const profile = '$settings/profile';
+  static const profileName = '$profile/name';
+  static const profileUsername = '$profile/username';
+  static const profilePhone = '$profile/phone';
+  static const appearance = '$settings/appearance';
 }

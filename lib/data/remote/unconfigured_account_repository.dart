@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:muon/domain/entities/key_packages.dart';
+import 'package:muon/domain/entities/my_profile.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/account_repository.dart';
 
@@ -10,6 +11,32 @@ class UnconfiguredAccountRepository implements AccountRepository {
 
   @override
   Future<String?> signedInAccountId() async => null;
+
+  @override
+  Future<String?> signedInEmail() async => null;
+
+  @override
+  Future<MyProfile> myProfile(String deviceId) async {
+    throw const Unknown();
+  }
+
+  @override
+  Future<MyProfile> updateProfile(
+    String deviceId, {
+    String? displayName,
+    String? phone,
+    bool? openMessaging,
+  }) async {
+    throw const Unknown();
+  }
+
+  @override
+  Future<UsernameChange> changeUsername(
+    String deviceId,
+    String username,
+  ) async {
+    throw const Unknown();
+  }
 
   @override
   Future<CreateAccountResult> createAccount({

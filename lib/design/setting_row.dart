@@ -51,6 +51,8 @@ class MuonSwitchRow extends StatelessWidget {
     return _SettingRow(
       divided: divided,
       onTap: change == null ? null : () => change(!value),
+      // A screen reader uses the switch, which has the name.
+      spokenTap: false,
       // The switch is 44 wide in a 48 touch area.
       padding: const EdgeInsetsDirectional.fromSTEB(16, 3, 14, 3),
       children: [
@@ -90,7 +92,7 @@ class MuonValueRow extends StatelessWidget {
     final colours = MuonColours.of(context);
     return MergeSemantics(
       child: Semantics(
-        button: true,
+        button: onTap != null,
         child: _SettingRow(
           divided: divided,
           onTap: onTap,
@@ -122,8 +124,10 @@ class _SettingRow extends StatelessWidget {
     required this.onTap,
     required this.padding,
     required this.children,
+    this.spokenTap = true,
   });
 
+  final bool spokenTap;
   final bool divided;
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
@@ -141,6 +145,7 @@ class _SettingRow extends StatelessWidget {
         type: MaterialType.transparency,
         child: InkWell(
           onTap: onTap,
+          excludeFromSemantics: !spokenTap,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: MuonShapes.minTouch),
             child: Padding(

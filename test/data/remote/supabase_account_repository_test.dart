@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:muon/data/remote/supabase_account_repository.dart';
 import 'package:muon/domain/entities/key_packages.dart';
+import 'package:muon/domain/entities/my_profile.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/account_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -227,6 +228,69 @@ void main() {
       'p_packages': [r'\x01', r'\x02'],
       'p_last_resort': r'\x03',
     });
+  });
+
+  const profileReply = {
+    'username': 'ahmed',
+    'username_changed_at': '2027-01-02T12:00:00+00:00',
+    'display_name': 'Ahmed',
+    'phone': null,
+    'open_messaging': true,
+  };
+
+  test('only what is changed is sent, and the profile is read', () async {
+    reply = profileReply;
+
+    final profile = await repository.updateProfile(
+      'device',
+      openMessaging: true,
+    );
+
+    expect(requests.single.path, '/rest/v1/rpc/update_profile');
+    expect(requests.single.body, {
+      'p_device_id': 'device',
+      'p_open_messaging': true,
+    });
+    expect(
+      profile,
+      MyProfile(
+        username: 'ahmed',
+        usernameChangedAt: DateTime.utc(2027, 1, 2, 12),
+        displayName: 'Ahmed',
+        openMessaging: true,
+      ),
+    );
+  });
+
+  test('a username change reads each answer', () async {
+    reply = profileReply;
+    expect(
+      await repository.changeUsername('device', 'ahmed'),
+      isA<UsernameChanged>(),
+    );
+    expect(requests.single.body, {
+      'p_device_id': 'device',
+      'p_username': 'ahmed',
+    });
+
+    refuse('username_taken');
+    expect(
+      await repository.changeUsername('device', 'x'),
+      isA<UsernameTaken>(),
+    );
+    refuse('invalid_username');
+    expect(
+      await repository.changeUsername('device', 'x'),
+      isA<UsernameNotValid>(),
+    );
+    refuse('username_change_too_soon', details: '2027-04-02T12:00:00Z');
+    final tooSoon = await repository.changeUsername('device', 'x');
+    expect((tooSoon as UsernameTooSoon).nextAt, DateTime.utc(2027, 4, 2, 12));
+    refuse('rate_limited', details: '2027-01-02T13:00:00Z');
+    await expectLater(
+      repository.changeUsername('device', 'x'),
+      throwsA(RateLimited(DateTime.utc(2027, 1, 2, 13))),
+    );
   });
 }
 

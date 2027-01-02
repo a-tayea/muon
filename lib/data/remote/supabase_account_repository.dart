@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:muon/data/remote/server_call.dart';
 import 'package:muon/domain/entities/key_packages.dart';
+import 'package:muon/domain/entities/my_profile.dart';
 import 'package:muon/domain/failures.dart';
 import 'package:muon/domain/interfaces/account_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -28,6 +29,94 @@ class SupabaseAccountRepository implements AccountRepository {
     } catch (_) {
       throw const Unknown();
     }
+  }
+
+  @override
+  Future<String?> signedInEmail() async {
+    try {
+      final client = await _connect().timeout(timeLimit);
+      return client.auth.currentSession?.user.email;
+    } catch (_) {
+      throw const Unknown();
+    }
+  }
+
+  @override
+  Future<MyProfile> myProfile(String deviceId) async {
+    try {
+      return _profile(await _call('my_profile', {'p_device_id': deviceId}));
+    } on PostgrestException catch (error) {
+      throw failureOf(error);
+    }
+  }
+
+  @override
+  Future<MyProfile> updateProfile(
+    String deviceId, {
+    String? displayName,
+    String? phone,
+    bool? openMessaging,
+  }) async {
+    try {
+      return _profile(
+        await _call('update_profile', {
+          'p_device_id': deviceId,
+          'p_display_name': ?displayName,
+          'p_phone': ?phone,
+          'p_open_messaging': ?openMessaging,
+        }),
+      );
+    } on PostgrestException catch (error) {
+      throw failureOf(error);
+    }
+  }
+
+  @override
+  Future<UsernameChange> changeUsername(
+    String deviceId,
+    String username,
+  ) async {
+    try {
+      final reply = await _call('change_username', {
+        'p_device_id': deviceId,
+        'p_username': username,
+      });
+      return UsernameChanged(_profile(reply));
+    } on PostgrestException catch (error) {
+      switch (refusalOf(error)) {
+        case 'username_taken':
+          return const UsernameTaken();
+        case 'invalid_username':
+          return const UsernameNotValid();
+        case 'username_change_too_soon':
+          final nextAt = DateTime.tryParse('${error.details}');
+          if (nextAt != null) {
+            return UsernameTooSoon(nextAt.toUtc());
+          }
+      }
+      throw failureOf(error);
+    }
+  }
+
+  MyProfile _profile(Object? reply) {
+    if (reply case {
+      'username': final String username,
+      'username_changed_at': final String? changedAt,
+      'display_name': final String displayName,
+      'phone': final String? phone,
+      'open_messaging': final bool openMessaging,
+    }) {
+      return MyProfile(
+        username: username,
+        usernameChangedAt: changedAt == null
+            ? null
+            : DateTime.tryParse(changedAt)?.toUtc(),
+        displayName: displayName,
+        phone: phone,
+        openMessaging: openMessaging,
+      );
+    }
+    throw const Unknown();
   }
 
   @override

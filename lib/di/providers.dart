@@ -19,6 +19,7 @@ import 'package:muon/domain/use_cases/change_circle_photo.dart';
 import 'package:muon/domain/use_cases/create_account.dart';
 import 'package:muon/domain/use_cases/create_starter_circles.dart';
 import 'package:muon/domain/use_cases/delete_circle.dart';
+import 'package:muon/domain/use_cases/edit_profile.dart';
 import 'package:muon/domain/use_cases/read_onboarding_step.dart';
 import 'package:muon/domain/use_cases/sync_circles.dart';
 import 'package:muon/domain/use_cases/top_up_key_packages.dart';
@@ -132,6 +133,13 @@ final changeCirclePhotoProvider = Provider<ChangeCirclePhoto>(
     sync: ref.watch(syncCirclesProvider),
     encoder: ref.watch(photoEncoderProvider),
     files: ref.watch(photoFilesProvider),
+  ),
+);
+
+final editProfileProvider = Provider<EditProfile>(
+  (ref) => EditProfile(
+    accounts: ref.watch(accountRepositoryProvider),
+    myAccount: ref.watch(myAccountRepositoryProvider),
   ),
 );
 

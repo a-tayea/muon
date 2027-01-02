@@ -20,6 +20,9 @@ import 'package:muon/features/onboarding/main_circle_screen.dart';
 import 'package:muon/features/onboarding/starter_circles_screen.dart';
 import 'package:muon/features/onboarding/username_screen.dart';
 import 'package:muon/features/onboarding/welcome_screen.dart';
+import 'package:muon/features/settings/appearance_screen.dart';
+import 'package:muon/features/settings/edit_profile_screen.dart';
+import 'package:muon/features/settings/profile_screen.dart';
 import 'package:muon/features/settings/settings_screen.dart';
 
 export 'package:muon/design/tab_bar.dart' show tabBarKey;
@@ -150,6 +153,27 @@ class MuonRouter {
                 GoRoute(
                   path: RoutePaths.settings,
                   builder: (context, state) => const SettingsScreen(),
+                  routes: [
+                    GoRoute(
+                      path: 'profile',
+                      parentNavigatorKey: root,
+                      builder: (context, state) => const ProfileScreen(),
+                      routes: [
+                        for (final field in ProfileField.values)
+                          GoRoute(
+                            path: field.name,
+                            parentNavigatorKey: root,
+                            builder: (context, state) =>
+                                EditProfileScreen(field: field),
+                          ),
+                      ],
+                    ),
+                    GoRoute(
+                      path: 'appearance',
+                      parentNavigatorKey: root,
+                      builder: (context, state) => const AppearanceScreen(),
+                    ),
+                  ],
                 ),
               ],
             ),

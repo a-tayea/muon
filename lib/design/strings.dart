@@ -148,6 +148,43 @@ abstract final class Strings {
       "People in your other circles don't see any of this.";
   static const circleNotDeleted = 'Could not delete the circle. Try again.';
 
+  static const profile = 'Profile';
+  static const name = 'Name';
+  static const notAdded = 'Not added';
+  static const email = 'Email';
+  static const usernameOnceEvery =
+      'You can change your username once every 90 days.';
+  static const whatPeopleSee = 'What people see';
+  static const mainCircle = 'Main circle';
+  static const showPhotoToEveryone = 'Show its photo to everyone';
+  static const facesInCircles =
+      'Each circle has its own photo and bio. Change them in Circles.';
+  static const reachingYou = 'Reaching you';
+  static const openMessaging = 'People who know my username can message me';
+  static const app = 'App';
+  static const appearance = 'Appearance';
+  static const sameAsPhone = 'Same as phone';
+  static const followsPhone = "Follows your phone's setting";
+  static const light = 'Light';
+  static const dark = 'Dark';
+  static const save = 'Save';
+  static const phoneHelp = 'Optional. Leave it empty to remove it.';
+  static const phoneTooLong = 'Use 32 characters or fewer.';
+  static const notSaved = 'Could not save. Try again.';
+
+  static const _months = [
+    'January', 'February', 'March', 'April', 'May', 'June', 'July', //
+    'August', 'September', 'October', 'November', 'December',
+  ];
+
+  /// A day without its year, such as "12 March".
+  static String day(DateTime time) => '${time.day} ${_months[time.month - 1]}';
+
+  static String usernameNextFrom(DateTime time) => 'Next from ${day(time)}.';
+
+  static String usernameTooSoon(DateTime time) =>
+      'You can change your username again from ${day(time)}.';
+
   static String yourProfile(String circle) =>
       'Your ${circle.toLowerCase()} profile';
 

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -95,7 +94,7 @@ class _UsernameScreenState extends ConsumerState<UsernameScreen> {
               ? null
               : _usernameErrorText(usernameError, state),
           autocorrect: false,
-          inputFormatters: [_lowercase],
+          inputFormatters: [lowercaseFormatter],
           textInputAction: TextInputAction.done,
           autofillHints: const [AutofillHints.newUsername],
           onChanged: (_) =>
@@ -136,19 +135,6 @@ class _UsernameScreenState extends ConsumerState<UsernameScreen> {
     }
   }
 }
-
-final _capitals = RegExp('[A-Z]');
-
-/// Turns capitals into lowercase while typing. Other characters stay, and are
-/// refused on Continue.
-final _lowercase = TextInputFormatter.withFunction((_, value) {
-  return value.copyWith(
-    text: value.text.replaceAllMapped(
-      _capitals,
-      (match) => match[0]!.toLowerCase(),
-    ),
-  );
-});
 
 String _nameErrorText(NameError error) {
   return switch (error) {

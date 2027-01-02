@@ -135,3 +135,16 @@ class MuonFormField extends StatelessWidget {
     );
   }
 }
+
+final _capitals = RegExp('[A-Z]');
+
+/// For a username field. Turns capitals into lowercase while typing. Other
+/// characters stay, and are refused on Continue.
+final lowercaseFormatter = TextInputFormatter.withFunction((_, value) {
+  return value.copyWith(
+    text: value.text.replaceAllMapped(
+      _capitals,
+      (match) => match[0]!.toLowerCase(),
+    ),
+  );
+});

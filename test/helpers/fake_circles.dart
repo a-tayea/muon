@@ -53,15 +53,20 @@ class FakeCircleRepository implements CircleRepository {
     mainId = circleId;
   }
 
+  /// Where the last delete moved the circle's people and groups.
+  String? movedTo;
+
   @override
   Future<DeleteCircleResult> deleteCircle(
     String deviceId,
-    String circleId,
-  ) async {
+    String circleId, {
+    String? moveTo,
+  }) async {
     await _call('delete ${saved[circleId]?.name}');
     if (circleId == mainId) {
       return DeleteCircleResult.isMain;
     }
+    movedTo = moveTo;
     saved.remove(circleId);
     return DeleteCircleResult.deleted;
   }
@@ -81,8 +86,13 @@ class FakeCircleRepository implements CircleRepository {
 class FakeMyCirclesRepository implements MyCirclesRepository {
   List<Circle> circles = [];
 
-  /// How many people are in each circle, by its ID.
+  /// How many people are in each circle, by its ID. Used where [members] has
+  /// nobody.
   final Map<String, int> people = {};
+
+  /// The people and the groups of each circle, by its ID.
+  final Map<String, List<CirclePerson>> members = {};
+  final Map<String, List<CircleGroup>> groups = {};
   final StreamController<void> _changes = StreamController<void>.broadcast();
 
   @override
@@ -94,7 +104,10 @@ class FakeMyCirclesRepository implements MyCirclesRepository {
       void send() {
         listener.add([
           for (final circle in _inOrder())
-            (circle: circle, people: people[circle.id] ?? 0),
+            (
+              circle: circle,
+              people: members[circle.id]?.length ?? people[circle.id] ?? 0,
+            ),
         ]);
       }
 
@@ -108,6 +121,54 @@ class FakeMyCirclesRepository implements MyCirclesRepository {
   Future<void> replaceAll(List<Circle> circles) async {
     this.circles = [...circles];
     _changes.add(null);
+  }
+
+  @override
+  Future<void> edit(
+    String circleId,
+    Circle Function(Circle circle) change,
+  ) async {
+    circles = [
+      for (final circle in circles)
+        circle.id == circleId ? change(circle) : circle,
+    ];
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> delete(String circleId, {String? moveTo}) async {
+    final target = moveTo ?? circles.firstWhere((c) => c.isMain).id;
+    circles = [
+      for (final circle in circles)
+        if (circle.id != circleId) circle,
+    ];
+    final movedPeople = members.remove(circleId);
+    if (movedPeople != null) {
+      members[target] = [...?members[target], ...movedPeople];
+    }
+    final movedGroups = groups.remove(circleId);
+    if (movedGroups != null) {
+      groups[target] = [...?groups[target], ...movedGroups];
+    }
+    _changes.add(null);
+  }
+
+  @override
+  Stream<List<CirclePerson>> watchPeople(String circleId) {
+    return _watch(() => members[circleId] ?? const []);
+  }
+
+  @override
+  Stream<List<CircleGroup>> watchGroups(String circleId) {
+    return _watch(() => groups[circleId] ?? const []);
+  }
+
+  Stream<T> _watch<T>(T Function() read) {
+    return Stream.multi((listener) {
+      listener.add(read());
+      final subscription = _changes.stream.listen((_) => listener.add(read()));
+      listener.onCancel = subscription.cancel;
+    });
   }
 
   List<Circle> _inOrder() {

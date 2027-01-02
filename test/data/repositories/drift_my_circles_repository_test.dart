@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -135,5 +138,197 @@ void main() {
           );
     }
     await until([('Family', 0), ('Friends', 2)]);
+  });
+
+  Circle plain(StarterCircle kind, {bool isMain = false}) {
+    return starterCircle(kind, id: kind.name, name: kind.name, isMain: isMain);
+  }
+
+  Future<void> addContact(String person, String circleId) {
+    return database
+        .into(database.contacts)
+        .insert(
+          ContactsCompanion.insert(
+            accountId: person,
+            circleId: circleId,
+            addedAt: DateTime.utc(2027),
+          ),
+        );
+  }
+
+  Future<void> addGroup(
+    String id,
+    String circleId, {
+    String state = 'active',
+  }) {
+    return database
+        .into(database.chats)
+        .insert(
+          ChatsCompanion.insert(
+            id: id,
+            kind: 'group',
+            circleId: Value(circleId),
+            place: 'circle',
+            title: Value('Group $id'),
+            allowVoice: true,
+            allowImage: true,
+            allowFile: true,
+            hideMyUsername: false,
+            isVisible: true,
+            state: state,
+            unreadCount: 0,
+          ),
+        );
+  }
+
+  Future<void> addMember(String chatId, String tag, {bool left = false}) {
+    return database
+        .into(database.chatMembers)
+        .insert(
+          ChatMembersCompanion.insert(
+            chatId: chatId,
+            memberTag: tag,
+            profileKey: 'member:$chatId:$tag',
+            role: 'member',
+            joinedAt: DateTime.utc(2027),
+            leftAt: Value(left ? DateTime.utc(2027, 1, 2) : null),
+          ),
+        );
+  }
+
+  test('an edit changes one circle and keeps the others', () async {
+    await repository.replaceAll([
+      plain(StarterCircle.family, isMain: true),
+      plain(StarterCircle.work),
+    ]);
+
+    await repository.edit('work', (c) => c.copyWith(showTyping: true));
+    await repository.edit('work', (c) => c.copyWith(allowFile: false));
+    await repository.edit('missing', (c) => c.copyWith(allowFile: false));
+
+    final saved = await repository.read();
+    expect(saved, [
+      plain(StarterCircle.family, isMain: true),
+      plain(StarterCircle.work).copyWith(showTyping: true, allowFile: false),
+    ]);
+  });
+
+  test('every switch and the bio survive reopening the database', () async {
+    final folder = await Directory.systemTemp.createTemp('muon');
+    addTearDown(() => folder.delete(recursive: true));
+    final file = File('${folder.path}/app.db');
+    var onDisk = AppDatabase(NativeDatabase(file));
+    var circles = DriftMyCirclesRepository(onDisk);
+    await circles.replaceAll([plain(StarterCircle.others, isMain: true)]);
+    Circle change(Circle circle) {
+      return circle.copyWith(
+        bio: 'Home',
+        showPhone: true,
+        showLastSeen: true,
+        showTyping: true,
+        showReadReceipts: true,
+        showHoldUntil: true,
+        allowVoice: true,
+        allowImage: true,
+        allowFile: true,
+      );
+    }
+
+    await circles.edit('others', change);
+    await onDisk.close();
+
+    onDisk = AppDatabase(NativeDatabase(file));
+    addTearDown(onDisk.close);
+    circles = DriftMyCirclesRepository(onDisk);
+    expect(await circles.read(), [
+      change(plain(StarterCircle.others, isMain: true)),
+    ]);
+  });
+
+  test('deleting a circle moves its people and chats', () async {
+    await repository.replaceAll([
+      plain(StarterCircle.family, isMain: true),
+      plain(StarterCircle.friends),
+      plain(StarterCircle.work),
+    ]);
+    await addContact('a', 'work');
+    await addGroup('g', 'work');
+    await addGroup('old', 'work', state: 'left');
+
+    await repository.delete('work', moveTo: 'friends');
+
+    expect([for (final c in await repository.read()) c.id], [
+      'family',
+      'friends',
+    ]);
+    final contacts = await database.select(database.contacts).get();
+    expect(contacts.single.circleId, 'friends');
+    final chats = await database.select(database.chats).get();
+    expect([for (final chat in chats) chat.circleId], ['friends', 'friends']);
+  });
+
+  test('with no target, what is left goes to the main circle', () async {
+    await repository.replaceAll([
+      plain(StarterCircle.family, isMain: true),
+      plain(StarterCircle.work),
+    ]);
+    await addGroup('old', 'work', state: 'removed');
+
+    await repository.delete('work');
+
+    final chats = await database.select(database.chats).get();
+    expect(chats.single.circleId, 'family');
+    expect(await repository.read(), hasLength(1));
+  });
+
+  test('the people of a circle, by name', () async {
+    await repository.replaceAll([
+      plain(StarterCircle.family, isMain: true),
+      plain(StarterCircle.work),
+    ]);
+    await addContact('z', 'work');
+    await addContact('a', 'work');
+    await addContact('n', 'work');
+    await addContact('f', 'family');
+    for (final (id, name, username) in [
+      ('z', 'hana', 'hana_s'),
+      ('a', 'Tarek', 'tarek_m'),
+    ]) {
+      await database
+          .into(database.profiles)
+          .insert(
+            ProfilesCompanion.insert(
+              profileKey: 'account:$id',
+              displayName: Value(name),
+              username: Value(username),
+              fetchedAt: DateTime.utc(2027),
+            ),
+          );
+    }
+
+    expect(await repository.watchPeople('work').first, [
+      (accountId: 'n', name: null, username: null),
+      (accountId: 'z', name: 'hana', username: 'hana_s'),
+      (accountId: 'a', name: 'Tarek', username: 'tarek_m'),
+    ]);
+  });
+
+  test('the groups of a circle, with their members', () async {
+    await repository.replaceAll([
+      plain(StarterCircle.family, isMain: true),
+      plain(StarterCircle.work),
+    ]);
+    await addGroup('b', 'work');
+    await addGroup('a', 'work');
+    await addGroup('gone', 'work', state: 'left');
+    await addGroup('elsewhere', 'family');
+    await addMember('a', '1');
+    await addMember('a', '2');
+    await addMember('a', '3', left: true);
+
+    expect(await repository.watchGroups('work').first, [
+      (chatId: 'a', name: 'Group a', members: 2),
+      (chatId: 'b', name: 'Group b', members: 0),
+    ]);
   });
 }

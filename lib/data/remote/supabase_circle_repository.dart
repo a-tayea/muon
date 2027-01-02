@@ -58,12 +58,14 @@ class SupabaseCircleRepository implements CircleRepository {
   @override
   Future<DeleteCircleResult> deleteCircle(
     String deviceId,
-    String circleId,
-  ) async {
+    String circleId, {
+    String? moveTo,
+  }) async {
     try {
       await _call('delete_circle', {
         'p_device_id': deviceId,
         'p_circle_id': circleId,
+        'p_move_to': ?moveTo,
       });
       return DeleteCircleResult.deleted;
     } on PostgrestException catch (error) {

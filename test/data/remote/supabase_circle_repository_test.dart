@@ -225,6 +225,16 @@ void main() {
     expect(onlyBody(), {'p_device_id': 'device', 'p_circle_id': circleId});
   });
 
+  test('deleting with a move also sends where to', () async {
+    await repository.deleteCircle('device', circleId, moveTo: otherId);
+
+    expect(onlyBody(), {
+      'p_device_id': 'device',
+      'p_circle_id': circleId,
+      'p_move_to': otherId,
+    });
+  });
+
   for (final (refusal, result) in [
     ('circle_in_use', DeleteCircleResult.inUse),
     ('circle_is_main', DeleteCircleResult.isMain),

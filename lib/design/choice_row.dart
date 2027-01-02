@@ -56,12 +56,14 @@ class MuonRadioRow extends StatelessWidget {
     required this.title,
     required this.chosen,
     required this.onTap,
+    this.detail,
     this.divided = false,
     super.key,
   });
 
-  /// Pass it from [Strings].
+  /// Pass the title and the detail from [Strings].
   final String title;
+  final String? detail;
   final bool chosen;
   final bool divided;
   final VoidCallback? onTap;
@@ -71,6 +73,7 @@ class MuonRadioRow extends StatelessWidget {
     final colours = MuonColours.of(context);
     return _ChoiceRow(
       title: title,
+      detail: detail,
       divided: divided,
       onTap: onTap,
       checked: chosen,

@@ -113,4 +113,68 @@ abstract final class Strings {
   static String catchUpNextAt(String time) => 'Catch-up, next at $time';
 
   static String dontDisturbUntil(String time) => "Don't Disturb until $time";
+
+  static const moreOptions = 'More options';
+  static const deleteCircle = 'Delete circle';
+  static const rightNow = 'Right now';
+  static const availableHelper = 'Arrives with sound';
+  static const quietHelper = 'Arrives in silence';
+  static const catchUpHelper = 'Arrives at set times';
+  static const dontDisturbHelper = "Waits until you're back";
+  static const theyCanSend = 'They can send';
+  static const images = 'Images';
+  static const files = 'Files';
+  static const voiceNotes = 'Voice notes';
+  static const theyCanSee = 'They can see';
+  static const photoAndBio = 'Photo and bio';
+  static const people = 'People';
+  static const groups = 'Groups';
+  static const nobodyHere = 'Nobody here yet';
+  static const addSomeone = 'Add someone';
+  static const changePhoto = 'Change photo';
+  static const bio = 'Bio';
+  static const phoneNumber = 'Phone number';
+  static const lastSeen = 'Last seen';
+  static const whenTyping = "When I'm typing";
+  static const whenRead = "When I've read a message";
+  static const whenDontDisturbEnds = "When Don't Disturb ends";
+  static const otherCirclesSeeNothing =
+      "People in your other circles don't see any of this.";
+  static const circleNotDeleted = 'Could not delete the circle. Try again.';
+
+  static String yourProfile(String circle) =>
+      'Your ${circle.toLowerCase()} profile';
+
+  static String peopleIn(String circle) => 'People in $circle';
+
+  static String peopleCanSee(String circle) => 'People in $circle can see';
+
+  static String members(int count) =>
+      count == 1 ? '1 member' : '$count members';
+
+  static String deleteCircleQuestion(String circle) => 'Delete $circle?';
+
+  /// Where what a circle holds should go. At least one count is above zero.
+  static String chooseWhereTheyGo(int people, int groups) {
+    final held = [
+      if (people > 0) people == 1 ? '1 person' : '$people people',
+      if (groups > 0) groups == 1 ? '1 group' : '$groups groups',
+    ];
+    final go = people + groups == 1 ? 'goes' : 'go';
+    return "First choose where its ${held.join(' and ')} $go. "
+        "They aren't told.";
+  }
+
+  static String whatIsDeleted(String circle) =>
+      "Your chats stay. $circle's photo, bio and schedule are deleted and "
+      "can't be recovered.";
+
+  static String moveAndDelete(String target) => 'Move to $target and delete';
+
+  static String deleteNamed(String circle) => 'Delete $circle';
+
+  static String keepNamed(String circle) => 'Keep $circle';
+
+  static String mainCircleStays(String circle) =>
+      '$circle is your main circle. Choose another main circle first.';
 }

@@ -12,8 +12,10 @@ import 'package:muon/domain/interfaces/my_circles_repository.dart';
 /// Circles are changed only on the phone, which saves them first, so they show
 /// at once and offline. Sending all of them again covers a change made without a
 /// connection, and one whose answer was lost.
+///
+/// Runs never overlap, each other or a deletion, so the app needs one of these.
 class SyncCircles {
-  const SyncCircles({
+  SyncCircles({
     required this.accounts,
     required this.myAccount,
     required this.circles,
@@ -25,12 +27,41 @@ class SyncCircles {
   final CircleRepository circles;
   final MyCirclesRepository myCircles;
 
+  /// Ends when everything queued so far has.
+  Future<void> _last = Future<void>.value();
+
+  /// A run that is queued and has not started.
+  Future<void>? _waiting;
+
   /// Does nothing unless this phone holds the signed-in, confirmed account and
   /// its starter circles are made.
   ///
   /// Throws [Offline], [NotAllowed], [RateLimited] or [Unknown] when it could
   /// not be finished. Calling again is safe.
-  Future<void> call() async {
+  Future<void> call() {
+    // A run that has not started reads the phone when it does, so it also
+    // covers this call.
+    return _waiting ??= _queue(() {
+      _waiting = null;
+      return _send();
+    });
+  }
+
+  /// Sends, then does [work], with no other run in between.
+  Future<T> sendThen<T>(Future<T> Function() work) {
+    return _queue(() async {
+      await _send();
+      return work();
+    });
+  }
+
+  Future<T> _queue<T>(Future<T> Function() work) {
+    final result = _last.then((_) => work());
+    _last = result.then<void>((_) {}, onError: (Object _) {});
+    return result;
+  }
+
+  Future<void> _send() async {
     final account = await myAccount.read();
     if (account == null || account.phoneState != PhoneState.active) {
       return;

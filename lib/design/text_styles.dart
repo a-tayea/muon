@@ -19,6 +19,10 @@ abstract final class MuonTextStyles {
   static const fieldTextSize = 16.0;
   static const avatarInitialSize = 15.0;
   static const titleTracking = -0.2;
+  static const nestedTitleSize = 22.0;
+  static const barTitleSize = 18.0;
+  static const modeNameSize = 15.0;
+  static const profileInitialSize = 30.0;
 
   /// Roboto's own line height.
   static const normalHeight = 1.17;
@@ -156,6 +160,36 @@ abstract final class MuonTextStyles {
     return _style(
       colours.textDim,
       secondarySize,
+      regular,
+      height: normalHeight,
+    );
+  }
+
+  /// The title of a screen without tabs, next to its back icon.
+  static TextStyle nestedTitle(MuonColours colours) {
+    return _style(
+      colours.text,
+      nestedTitleSize,
+      medium,
+      height: normalHeight,
+    );
+  }
+
+  /// A circle's name in the bar of its own screen.
+  static TextStyle barTitle(MuonColours colours) {
+    return _style(
+      colours.text,
+      barTitleSize,
+      medium,
+      height: normalHeight,
+    );
+  }
+
+  /// The label of a row with a switch or a value.
+  static TextStyle setting(MuonColours colours) {
+    return _style(
+      colours.text,
+      messageSize,
       regular,
       height: normalHeight,
     );

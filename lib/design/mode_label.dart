@@ -37,7 +37,7 @@ class ModeLabel extends StatelessWidget {
 
   static const gap = 8.0;
 
-  String get words => _modeWords(mode, until: until, nextAt: nextAt);
+  String get words => modeWords(mode, until: until, nextAt: nextAt);
 
   @override
   Widget build(BuildContext context) {
@@ -107,7 +107,7 @@ class ModeRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colours = MuonColours.of(context);
-    final words = _modeWords(mode, until: until, nextAt: nextAt);
+    final words = modeWords(mode, until: until, nextAt: nextAt);
     // A Container, so the divider takes its own 1, as in the pictures.
     return Container(
       decoration: BoxDecoration(
@@ -159,7 +159,162 @@ class ModeRow extends StatelessWidget {
   }
 }
 
-String _modeWords(Mode mode, {String? until, String? nextAt}) {
+/// The bar of one circle's screen: its mode ring, its name, and the mode in
+/// words under the name.
+class ModeTitle extends StatelessWidget {
+  const ModeTitle({
+    required this.title,
+    required this.mode,
+    required this.colour,
+    this.until,
+    this.nextAt,
+    super.key,
+  });
+
+  final String title;
+  final Mode mode;
+  final Color colour;
+  final String? until;
+  final String? nextAt;
+
+  @override
+  Widget build(BuildContext context) {
+    final colours = MuonColours.of(context);
+    return MergeSemantics(
+      child: Row(
+        children: [
+          _ModeRing(mode: mode, colour: colour, size: MuonShapes.barRingSize),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: MuonTextStyles.barTitle(colours)),
+                const SizedBox(height: 1),
+                Text(
+                  modeWords(mode, until: until, nextAt: nextAt),
+                  style: MuonTextStyles.supporting(colours),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The four modes, two by two, each with what it does. It only shows the
+/// current one, dimmed: changing it comes with milestone 4.
+class ModePicker extends StatelessWidget {
+  const ModePicker({required this.selected, super.key});
+
+  final Mode selected;
+
+  static const gap = 8.0;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget row(Mode first, Mode second) {
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: _ModeTile(mode: first, selected: first == selected),
+            ),
+            const SizedBox(width: gap),
+            Expanded(
+              child: _ModeTile(mode: second, selected: second == selected),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Opacity(
+      opacity: MuonShapes.dimmed,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          row(Mode.available, Mode.quiet),
+          const SizedBox(height: gap),
+          row(Mode.catchUp, Mode.dontDisturb),
+        ],
+      ),
+    );
+  }
+}
+
+class _ModeTile extends StatelessWidget {
+  const _ModeTile({required this.mode, required this.selected});
+
+  final Mode mode;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final colours = MuonColours.of(context);
+    final helper = switch (mode) {
+      Mode.available => Strings.availableHelper,
+      Mode.quiet => Strings.quietHelper,
+      Mode.catchUp => Strings.catchUpHelper,
+      Mode.dontDisturb => Strings.dontDisturbHelper,
+    };
+    return MergeSemantics(
+      child: Semantics(
+        selected: selected,
+        enabled: false,
+        child: Container(
+          decoration: BoxDecoration(
+            color: selected ? colours.soft : colours.surface,
+            borderRadius: MuonShapes.modeTile,
+            border: Border.all(
+              color: selected ? colours.accent : colours.line,
+              width: selected ? 2 : 1,
+            ),
+          ),
+          // The Container adds the border's own width, so the words stay put.
+          padding: selected
+              ? const EdgeInsets.symmetric(horizontal: 13, vertical: 11)
+              : const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _ModeRing(
+                mode: mode,
+                colour: selected ? colours.accent : colours.textDim,
+                size: MuonShapes.tileRingSize,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                modeWords(mode),
+                style: MuonTextStyles.setting(colours).copyWith(
+                  fontSize: MuonTextStyles.modeNameSize,
+                  fontWeight: selected
+                      ? MuonTextStyles.medium
+                      : MuonTextStyles.regular,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                helper,
+                style: MuonTextStyles.small(colours).copyWith(
+                  color: selected ? colours.text : colours.textDim,
+                  height: 1.35,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A mode in words, as every ring has beside or below it.
+String modeWords(Mode mode, {String? until, String? nextAt}) {
   switch (mode) {
     case Mode.available:
       return Strings.available;

@@ -8,7 +8,11 @@ import 'package:muon/di/route_paths.dart';
 import 'package:muon/domain/interfaces/sign_in_gateway.dart';
 import 'package:muon/domain/use_cases/read_onboarding_step.dart';
 import 'package:muon/features/assistant/assistant_screen.dart';
+import 'package:muon/features/circles/circle_people_screen.dart';
+import 'package:muon/features/circles/circle_profile_screen.dart';
+import 'package:muon/features/circles/circle_screen.dart';
 import 'package:muon/features/circles/circles_screen.dart';
+import 'package:muon/features/circles/delete_circle_screen.dart';
 import 'package:muon/features/home/home_screen.dart';
 import 'package:muon/features/onboarding/email_code_screen.dart';
 import 'package:muon/features/onboarding/email_screen.dart';
@@ -26,7 +30,23 @@ class MuonRouter {
     required SignInGateway signInGateway,
     required Future<OnboardingStep> Function() readOnboardingStep,
   }) : _refresh = _GatewayRefresh(signInGateway) {
+    // Screens without the tab bar open over the tabs.
+    final root = GlobalKey<NavigatorState>();
+    GoRoute overTabs(
+      String path,
+      Widget Function(String circleId) screen, [
+      List<RouteBase> routes = const [],
+    ]) {
+      return GoRoute(
+        path: path,
+        parentNavigatorKey: root,
+        builder: (context, state) => screen(state.pathParameters['circleId']!),
+        routes: routes,
+      );
+    }
+
     router = GoRouter(
+      navigatorKey: root,
       initialLocation: RoutePaths.welcome,
       refreshListenable: _refresh,
       redirect: (context, state) {
@@ -94,6 +114,26 @@ class MuonRouter {
                 GoRoute(
                   path: RoutePaths.circles,
                   builder: (context, state) => const CirclesScreen(),
+                  routes: [
+                    overTabs(
+                      ':circleId',
+                      (id) => CircleScreen(circleId: id),
+                      [
+                        overTabs(
+                          'profile',
+                          (id) => CircleProfileScreen(circleId: id),
+                        ),
+                        overTabs(
+                          'people',
+                          (id) => CirclePeopleScreen(circleId: id),
+                        ),
+                        overTabs(
+                          'delete',
+                          (id) => DeleteCircleScreen(circleId: id),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ],
             ),

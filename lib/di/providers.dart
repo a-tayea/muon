@@ -13,8 +13,10 @@ import 'package:muon/domain/interfaces/my_circles_repository.dart';
 import 'package:muon/domain/interfaces/sign_in_gateway.dart';
 import 'package:muon/domain/interfaces/sync_handoff.dart';
 import 'package:muon/domain/interfaces/wrapped_database_key_store.dart';
+import 'package:muon/domain/use_cases/change_circle.dart';
 import 'package:muon/domain/use_cases/create_account.dart';
 import 'package:muon/domain/use_cases/create_starter_circles.dart';
+import 'package:muon/domain/use_cases/delete_circle.dart';
 import 'package:muon/domain/use_cases/read_onboarding_step.dart';
 import 'package:muon/domain/use_cases/sync_circles.dart';
 import 'package:muon/domain/use_cases/top_up_key_packages.dart';
@@ -92,6 +94,23 @@ final syncCirclesProvider = Provider<SyncCircles>(
     myAccount: ref.watch(myAccountRepositoryProvider),
     circles: ref.watch(circleRepositoryProvider),
     myCircles: ref.watch(myCirclesRepositoryProvider),
+  ),
+);
+
+final changeCircleProvider = Provider<ChangeCircle>(
+  (ref) => ChangeCircle(
+    myCircles: ref.watch(myCirclesRepositoryProvider),
+    sync: ref.watch(syncCirclesProvider),
+  ),
+);
+
+final deleteCircleProvider = Provider<DeleteCircle>(
+  (ref) => DeleteCircle(
+    accounts: ref.watch(accountRepositoryProvider),
+    myAccount: ref.watch(myAccountRepositoryProvider),
+    circles: ref.watch(circleRepositoryProvider),
+    myCircles: ref.watch(myCirclesRepositoryProvider),
+    sync: ref.watch(syncCirclesProvider),
   ),
 );
 

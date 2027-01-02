@@ -9,12 +9,14 @@ class MuonAvatar extends StatelessWidget {
     required this.colour,
     this.initials,
     this.size = defaultSize,
+    this.initialSize = MuonTextStyles.avatarInitialSize,
     super.key,
   });
 
   final Color colour;
   final String? initials;
   final double size;
+  final double initialSize;
 
   /// Home list size from the mockups.
   static const defaultSize = 44.0;
@@ -38,7 +40,7 @@ class MuonAvatar extends StatelessWidget {
                   letters,
                   style: MuonTextStyles.avatarInitial(
                     colours.avatarInitial(colour),
-                  ),
+                  ).copyWith(fontSize: initialSize),
                 ),
               ),
       ),

@@ -24,8 +24,9 @@ class UnconfiguredCircleRepository implements CircleRepository {
   @override
   Future<DeleteCircleResult> deleteCircle(
     String deviceId,
-    String circleId,
-  ) async {
+    String circleId, {
+    String? moveTo,
+  }) async {
     throw const Unknown();
   }
 

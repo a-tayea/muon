@@ -439,3 +439,41 @@ class _GoogleIconPainter extends CustomPainter {
   @override
   bool shouldRepaint(_GoogleIconPainter oldDelegate) => false;
 }
+
+/// Three dots, for the actions of a screen.
+class MuonMoreIcon extends StatelessWidget {
+  const MuonMoreIcon({required this.colour, super.key});
+
+  final Color colour;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: MuonShapes.moreIconSize,
+      child: CustomPaint(painter: _MoreIconPainter(colour)),
+    );
+  }
+}
+
+class _MoreIconPainter extends CustomPainter {
+  const _MoreIconPainter(this.colour);
+
+  final Color colour;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.shortestSide / 24;
+    canvas.save();
+    canvas.scale(scale);
+    final dot = Paint()..color = colour;
+    for (final y in [5.5, 12.0, 18.5]) {
+      canvas.drawCircle(Offset(12, y), 1.6, dot);
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_MoreIconPainter oldDelegate) {
+    return oldDelegate.colour != colour;
+  }
+}

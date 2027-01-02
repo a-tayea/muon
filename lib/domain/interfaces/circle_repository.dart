@@ -29,7 +29,13 @@ abstract class CircleRepository {
   /// `sortOrder` is taken from its place in the list.
   Future<void> reorderCircles(String deviceId, List<Circle> circles);
 
-  Future<DeleteCircleResult> deleteCircle(String deviceId, String circleId);
+  /// With [moveTo], the circle's people and groups go there in the same step.
+  /// Without it, a circle that holds any is not deleted.
+  Future<DeleteCircleResult> deleteCircle(
+    String deviceId,
+    String circleId, {
+    String? moveTo,
+  });
 
   Future<void> setMainCircle(String deviceId, String circleId);
 }

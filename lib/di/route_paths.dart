@@ -12,6 +12,12 @@ abstract final class RoutePaths {
   static const mainCircle = '$starterCircles/main';
   static const home = '/home';
   static const circles = '/circles';
+
+  /// One circle and what opens from it. Only its ID is in the address.
+  static String circle(String id) => '$circles/$id';
+  static String circleProfile(String id) => '${circle(id)}/profile';
+  static String circlePeople(String id) => '${circle(id)}/people';
+  static String deleteCircle(String id) => '${circle(id)}/delete';
   static const assistant = '/assistant';
   static const settings = '/settings';
 }

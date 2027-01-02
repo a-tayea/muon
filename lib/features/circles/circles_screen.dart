@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:muon/design/buttons.dart';
 import 'package:muon/design/card.dart';
@@ -9,7 +10,8 @@ import 'package:muon/design/screen_header.dart';
 import 'package:muon/design/spacing.dart';
 import 'package:muon/design/strings.dart';
 import 'package:muon/design/text_styles.dart';
-import 'package:muon/domain/entities/mode.dart';
+import 'package:muon/di/route_paths.dart';
+import 'package:muon/features/circles/circle_mode_times.dart';
 import 'package:muon/features/circles/state/circles_state.dart';
 
 /// The user's circles, from the phone, each with its mode and its people.
@@ -23,16 +25,6 @@ class CirclesScreen extends ConsumerWidget {
     final colours = MuonColours.of(context);
     // Empty only while the phone is still reading them.
     final circles = ref.watch(myCirclesProvider).value ?? const [];
-
-    String? timeOf(DateTime? time) {
-      if (time == null) {
-        return null;
-      }
-      return MaterialLocalizations.of(context).formatTimeOfDay(
-        TimeOfDay.fromDateTime(time.toLocal()),
-        alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-      );
-    }
 
     return KeyedSubtree(
       key: screenKey,
@@ -62,20 +54,21 @@ class CirclesScreen extends ConsumerWidget {
                       children: [
                         for (final (place, (:circle, :people))
                             in circles.indexed)
-                          ModeRow(
-                            key: ValueKey(circle.id),
-                            title: circle.name,
-                            mode: circle.mode,
-                            colour: colours.circleColour(circle.colour),
-                            people: people,
-                            until: circle.mode == Mode.dontDisturb
-                                ? timeOf(modeTime(circle))
-                                : null,
-                            nextAt: circle.mode == Mode.catchUp
-                                ? timeOf(modeTime(circle))
-                                : null,
-                            divided: place > 0,
-                          ),
+                          () {
+                            final times = circleModeTimes(context, circle);
+                            return ModeRow(
+                              key: ValueKey(circle.id),
+                              title: circle.name,
+                              mode: circle.mode,
+                              colour: colours.circleColour(circle.colour),
+                              people: people,
+                              until: times.until,
+                              nextAt: times.nextAt,
+                              divided: place > 0,
+                              onTap: () =>
+                                  context.go(RoutePaths.circle(circle.id)),
+                            );
+                          }(),
                       ],
                     ),
                   ),

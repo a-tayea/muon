@@ -5,6 +5,13 @@ import 'package:muon/domain/entities/mode.dart';
 /// One of the user's circles, with how many people are in it.
 typedef CircleWithPeople = ({Circle circle, int people});
 
+/// Someone in a circle. The name and username are null until their face is
+/// saved on the phone.
+typedef CirclePerson = ({String accountId, String? name, String? username});
+
+/// A group filed under a circle, with how many are in it.
+typedef CircleGroup = ({String chatId, String name, int members});
+
 /// A user-defined group of people. Never called a category or a bucket.
 @immutable
 class Circle {
@@ -59,6 +66,47 @@ class Circle {
   final Mode? overrideMode;
   final DateTime? overrideEndsAt;
   final DateTime? nextChangeAt;
+
+  /// The same circle with what its owner can switch or write changed. A value
+  /// left out stays, and an empty [bio] removes it.
+  Circle copyWith({
+    String? bio,
+    bool? showPhone,
+    bool? showLastSeen,
+    bool? showTyping,
+    bool? showReadReceipts,
+    bool? showHoldUntil,
+    bool? allowVoice,
+    bool? allowImage,
+    bool? allowFile,
+  }) {
+    return Circle(
+      id: id,
+      name: name,
+      colour: colour,
+      icon: icon,
+      sortOrder: sortOrder,
+      isMain: isMain,
+      bio: bio == null ? this.bio : (bio.isEmpty ? null : bio),
+      photoPath: photoPath,
+      photoLocalPath: photoLocalPath,
+      photoPublic: photoPublic,
+      showPhone: showPhone ?? this.showPhone,
+      showLastSeen: showLastSeen ?? this.showLastSeen,
+      showTyping: showTyping ?? this.showTyping,
+      showReadReceipts: showReadReceipts ?? this.showReadReceipts,
+      showHoldUntil: showHoldUntil ?? this.showHoldUntil,
+      allowVoice: allowVoice ?? this.allowVoice,
+      allowImage: allowImage ?? this.allowImage,
+      allowFile: allowFile ?? this.allowFile,
+      autoDownloadImages: autoDownloadImages,
+      autoDownloadFiles: autoDownloadFiles,
+      mode: mode,
+      overrideMode: overrideMode,
+      overrideEndsAt: overrideEndsAt,
+      nextChangeAt: nextChangeAt,
+    );
+  }
 
   @override
   bool operator ==(Object other) {

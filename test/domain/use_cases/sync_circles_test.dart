@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:muon/domain/entities/circle.dart';
@@ -80,6 +82,52 @@ void main() {
     await sync();
 
     expect(server.names, ['Home']);
+  });
+
+  test('a second run waits for the first, and sends what it missed', () async {
+    final gate = Completer<void>();
+    var held = true;
+    server.beforeAnswer = () async {
+      if (held) {
+        held = false;
+        await gate.future;
+      }
+    };
+    phone.circles = [family()];
+    final first = sync();
+    await pumpEventQueue();
+
+    await phone.replaceAll([family(name: 'Home')]);
+    final second = sync();
+    final third = sync();
+    await pumpEventQueue();
+
+    expect(server.calls, ['create Family']);
+
+    gate.complete();
+    await Future.wait([first, second, third]);
+
+    // Calls made while one run waits to start share that run.
+    expect(server.calls, [
+      'create Family',
+      'update Family',
+      'main Family',
+      'create Home',
+      'update Home',
+      'main Home',
+    ]);
+    expect(server.names, ['Home']);
+  });
+
+  test('a failed run does not stop the next one', () async {
+    server.failures['create Family'] = const Offline();
+    phone.circles = [family()];
+    await expectLater(sync(), throwsA(const Offline()));
+
+    server.failures.clear();
+    await sync();
+
+    expect(server.names, ['Family']);
   });
 
   test('sends nothing before the starter circles are made', () async {

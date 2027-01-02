@@ -38,6 +38,19 @@ abstract final class MuonShapes {
   static const listRingSize = 36.0;
   static const listRingColumn = 44.0;
 
+  static const moreIconSize = 24.0;
+
+  /// A mode ring in the bar of one circle, and on a mode tile.
+  static const barRingSize = 28.0;
+  static const tileRingSize = 24.0;
+  static const modeTile = BorderRadius.all(Radius.circular(18));
+
+  /// A tile that cannot be used yet.
+  static const dimmed = 0.5;
+
+  static const textAreaHeight = 92.0;
+  static const profileAvatarSize = 84.0;
+
   /// The checkbox and the radio of a choice row.
   static const choiceMarkSize = 22.0;
   static const checkCorner = 7.0;
